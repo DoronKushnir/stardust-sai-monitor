@@ -559,3 +559,11 @@ unidentifiable (thresholds of order 1e5-1e6 Tg), which differ by 2-7 % with the
 BLAS library. `compare_reference.py` labels those two fields as diagnostics,
 and the manuscript reports them only as unidentifiable.
 
+
+RC10 validation used a fresh clone of the committed candidate, without
+untracked working-checkout caches. All 3999 checksums passed, all 49 fast steps
+passed, all 75 tests passed, and the comparison passed all 56 products (27 with
+matching regeneration receipts, 29 archive-consistency checks). Every
+manuscript table and figure that the fast workflow writes regenerated
+byte-identical to the committed file. The full optimization ensembles, maps
+and far-infrared forward models were not rerun in this validation.
