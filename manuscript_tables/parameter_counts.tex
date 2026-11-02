@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Fitted parameters of the configurations used in this paper. The sulfate background contributes six nuisance parameters; the injected material contributes one target amplitude. The aerosol-only comparison analyses (Appendix~\ref{app:fisher}) fit seven parameters; the ACE-FTS null, injection-recovery and composition tests (Sect.~\ref{sec:demo}) add a self-calibration constant and fit eight, and the ash positive control adds an ash column and fits nine; the gray mid-infrared offset is a nuisance parameter added only in the robustness tests of Appendix~\ref{app:sensitivity}. The joint retrieval that gives the adopted sensitivities (Appendix~\ref{app:tracegas_element}) fits the same seven aerosol parameters together with 39 gas, temperature, database and instrument-response parameters, 46 in all (Table~\ref{tab:element_closure}).}
+\label{tab:parameter_counts}
+\small
+\begin{tabular}{llcc}
+\toprule
+Parameter & Role & Thresholds & ACE-FTS tests \\
+\midrule
+$A_\text{f}$, $A_\text{c}$ (fine and coarse sulfate amplitudes) & nuisance & 2 & 2 \\
+$r_\text{med}^\text{f}$, $\sigma_\text{psd}^\text{f}$ (fine-mode size distribution) & nuisance & 2 & 2 \\
+$r_\text{med}^\text{c}$, $\sigma_\text{psd}^\text{c}$ (coarse-mode size distribution) & nuisance & 2 & 2 \\
+$A_\text{sil}$ (injected-material amplitude, Tg) & target & 1 & 1 \\
+self-calibration constant (Sect.~\ref{sec:scisat_residuals}) & nuisance & -- & 1 \\
+ash column (positive control only, Sect.~\ref{sec:demo}) & nuisance & -- & (1) \\
+gray mid-infrared offset (robustness test only) & nuisance & (1) & -- \\
+gas, temperature, database and response parameters of the joint retrieval (Appendix~\ref{app:tracegas_element}) & nuisance & (39) & --  \\
+\midrule
+aerosol-only comparison total & & 7 & 8 \\
+adopted joint-retrieval total & & 46 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

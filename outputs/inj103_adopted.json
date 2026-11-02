@@ -1,0 +1,26 @@
+{
+ "script": "reproduce/inj103_adopted.py",
+ "round": 81,
+ "level_km": 20.465590299712925,
+ "models": {
+  "band_adopted_const": {
+   "fixed_level_best_tg": 2.284788481093268,
+   "best_bin_core_tg": 0.015417270867178527,
+   "core_lat_deg": 41.000000000000014,
+   "core_best_altitude_km": 16.059302287739364
+  },
+  "band_adopted_atlas": {
+   "fixed_level_best_tg": 2.284788481093268,
+   "best_bin_core_tg": 0.03466900963722675,
+   "core_lat_deg": 41.000000000000014,
+   "core_best_altitude_km": 16.059302287739364
+  },
+  "window_adopted_const": {
+   "fixed_level_best_tg": 3.171236167399143,
+   "best_bin_core_tg": 0.02341868781341758,
+   "core_lat_deg": 41.000000000000014,
+   "core_best_altitude_km": 16.059302287739364
+  }
+ },
+ "check_51hPa_core_tg": 0.031069710325520382
+}

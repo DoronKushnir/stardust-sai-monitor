@@ -272,8 +272,8 @@ def plot(arch):
                            ms=4, capsize=2)
             ax[1].plot(xe, [E[d]["mmin_formal_shell"] for d in E], "s--", color=col[r],
                        ms=3.5, lw=1.2)
-    ax[0].set_title("(a) linearized, triplet + elements")
-    ax[1].set_title("(b) ACE null test, MIR alone")
+    ax[0].set_title("(a) diagonal-floor comparison,\ntriplet + elements")
+    ax[1].set_title("(b) ACE-FTS null test,\nmid-infrared alone")
     dec = FuncFormatter(lambda v, _: f"{v:g}")
     for a in ax:
         a.set_xlabel(r"element width $\Delta\lambda$ [$\mu$m]")
@@ -290,7 +290,7 @@ def plot(arch):
                Line2D([], [], color="0.35", marker="o", ms=4, lw=1.6,
                       label="(a) independent floors; (b) empirical scatter"),
                Line2D([], [], color="0.35", marker="s", ms=3.5, ls="--", lw=1.2,
-                      label=r"(a) floors correlated, $\ell=0.25\,\mu$m; (b) formal error"),
+                      label=r"(a) floors correlated, $\ell_\lambda=0.25\,\mu$m; (b) formal error"),
                Line2D([], [], color="0.35", ls=":", lw=1.4, label="(a) + fully correlated offset")]
     fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False,
                bbox_to_anchor=(0.5, -0.02), handlelength=2.2, columnspacing=1.5)

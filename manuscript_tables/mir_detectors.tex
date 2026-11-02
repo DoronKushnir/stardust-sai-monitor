@@ -1,0 +1,23 @@
+\begin{table*}[tp]
+\caption{ Candidate mid-infrared detectors for the reststrahlen channels. Here $T$ is the operating temperature and $R_\mathrm{spec}$ is the spectral resolving power. PT denotes pulse-tube cooling; JT, Joule--Thomson cooling; FTS, Fourier transform spectrometer; DLATGS, deuterated L-alanine-doped triglycine sulfate; IBC, impurity-band conduction; BIB, blocked-impurity-band. InSb is indium antimonide, and Si:As and Si:Sb are arsenic- and antimony-doped silicon. OSIRIS-REx stands for Origins, Spectral Interpretation, Resource Identification, and Security--Regolith Explorer. Heritage instruments are the Europa Thermal Emission Imaging System (E-THEMIS), Mars Climate Sounder (MCS), Miniature Thermal Emission Spectrometer (Mini-TES), OSIRIS-REx Thermal Emission Spectrometer (OTES), Lucy Thermal Emission Spectrometer (L'TES), and Michelson Interferometer for Passive Atmospheric Sounding (MIPAS). The James Webb Space Telescope (JWST) carries the Mid-Infrared Instrument (MIRI); IRS denotes Spitzer's Infrared Spectrograph.  The thermal detectors (top three) operate uncooled; only the extrinsic-silicon photon detectors (Si:As, Si:Sb) needed for a \emph{photon}-detector approach at $20$--$29~\mu$m demand sub-$10$~K cooling. E-THEMIS on Europa Clipper \citep{Christensen2024} flies uncooled microbolometer bands at $14$--$28$ and $28$--$80~\mu$m, demonstrating useful microbolometer response across the long-wave bands considered here; it does not verify the signal-to-noise ratio of a solar-occultation instrument. OTES and L'TES use a single DLATGS pyroelectric detector \citep{Christensen2018,Christensen2024ltes}; the thermopile heritage is Diviner and MCS \citep{Foote2003}; and the photon-detector statement refers to the candidates in this table.}
+\label{tab:mir_detectors}
+
+\centering
+\footnotesize
+\begin{tabular}{lccl}
+\toprule
+Detector & Range & Operating $T$ / cooling & Delivered $R_\mathrm{spec}$ (heritage) \\
+ & ($\mu$m) & & \\
+\midrule
+Uncooled microbolometer (VO$_x$) & 7.5--40 & $\sim$300~K; none/thermal trim & 10--300 disperser (THEMIS; E-THEMIS) \\
+Uncooled thermopile array & 2--45 & $\sim$300~K; none & 10--100 (Diviner, MCS) \\
+Pyroelectric (DLATGS) & 2--40 & $\sim$300~K & high-$R_\mathrm{spec}$ in FTS; modulated signal (Mini-TES, OTES, L'TES) \\
+InSb & 1--5.5 & 15--80~K; passive/Stirling & $\le\!10^5$ FTS \\
+HgCdTe, long-wave & 3--12 & 40--80~K; passive/Stirling & $10^4$--$10^5$ FTS (ACE-FTS, MIPAS) \\
+HgCdTe, very-long-wave & 3--16 & $\sim$50~K; Stirling/PT & $10^3$--$10^4$ (cutoff $<\!20.4~\mu$m) \\
+Si:As IBC/BIB & 5--28 & $\sim$6--7~K; PT+JT/stored & 100--3500 (JWST MIRI; Spitzer) \\
+Si:Sb BIB & 14--40 & $\sim$4--10~K; PT+JT/stored & 60--600 (Spitzer IRS) \\
+Type-II superlattice & 3--$\sim$15 & $\le\!90$~K; Stirling/PT & $\sim\!10^3$ (no very-long-wave flight heritage) \\
+\bottomrule
+\end{tabular}
+\end{table*}

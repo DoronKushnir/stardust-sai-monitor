@@ -292,6 +292,14 @@ for snr in (400.0, 1000.0, 2000.0, 1e4, 1e9):
     scan[f"{snr:.0f}"] = 3 * joint_sigma(S, "window", True)[0] * RHO
 res_models["B_snr_scan_window_triplet"] = scan
 log("   primary SNR scan: " + ", ".join(f"S={k}: {v:.4f}" for k, v in scan.items()))
+# round 82 (paper 1, window option removed): the same scan for the band with the triplet, so that the
+# radiometric-term statement of Sect. 3.3 / App. H refers to the adopted band configuration
+scan_b = {}
+for snr in (400.0, 1000.0, 2000.0, 1e4, 1e9):
+    S = noise_cov("round70", snr) + line_cov() + disc_cov("measured", "gauss")
+    scan_b[f"{snr:.0f}"] = 3 * joint_sigma(S, "band", True)[0] * RHO
+res_models["B_snr_scan_band_triplet"] = scan_b
+log("   primary SNR scan, band: " + ", ".join(f"S={k}: {v:.4f}" for k, v in scan_b.items()))
 arch["models"] = res_models
 
 # ---------------------------------------------------------------- 2. audit of the joint retrieval (primary model)

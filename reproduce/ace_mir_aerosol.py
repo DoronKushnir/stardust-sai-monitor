@@ -942,17 +942,13 @@ def main():
     # prediction errors (verified archive record)
     ax = axC
     ax.hist(err * 1e3, bins=30, color="0.75", edgecolor="k", lw=0.3)
-    BUDGET_MOD = 2.47   # round 45: the calculated OE budget at the 8.80-um element (1e-3 OD; was 2.0 at 8.74)
-    ax.axvline(-BUDGET_MOD, color="red", lw=2.0, ls="--",   # round 44 (Doron): magenta -> red
-               label=r"trace-gas budget $\pm\sigma(\tau_{\rm gas})"
-                     r"=2.5\times10^{-3}$")
-    ax.axvline(BUDGET_MOD, color="red", lw=2.0, ls="--", label="_nolegend_")
+    # round 81 (paper 1): the mean-optical-depth budget lines (+-2.47e-3) removed with that budget
+    # round 93 (Doron): SD quoted with approx, colon removed from the title
     ax.set_xlabel(r"held-year element prediction error [$10^{-3}$ OD]")
     ax.set_ylabel("count")
-    ax.set_title(f"(d) {SILICA_UM:.2f} $\\mu$m element held-year errors: "
-                 f"SD = {sd_floor*1e3:.2f}$\\times10^{{-3}}$ OD",
+    ax.set_title(f"(d) {SILICA_UM:.2f} $\\mu$m element held-year errors, "
+                 f"SD $\\approx$ {sd_floor*1e3:.2f}$\\times10^{{-3}}$ OD",
                  fontsize=15)
-    ax.legend(fontsize=12)
     ax.grid(alpha=0.3)
 
     # panel (a), round-18/19: full ACE range, two-mode ensemble

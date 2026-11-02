@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from saimon.texmarkers import strip_markers  # noqa: E402  (submitted tables carry no review markers)
 from saimon.onion_peel import G_ONION, P_KK_M   # noqa: E402
 
 SNR, EPS_R = 2000.0, 0.004
@@ -40,5 +41,5 @@ for nm, a, t in rows:
     m = pat.search(s); assert m, nm
     s = s[:m.start(2)] + f"{new[nm]:.1f}" + s[m.end(2):]
 s = s.replace("$\\mathrm{SNR}=2000$, $\\varepsilon_R=0.4\\%$, $P_{kk}=160$~km)",
-              "$\\mathrm{SNR}=2000$, $\\varepsilon_R=0.4\\%$, $P_{kk}=160$~km, $g=1.10$)") if "$g=1.10$" not in s else s
-TABLE.write_text(s); print("table rewritten:", TABLE)
+              "$\\mathrm{SNR}=2000$, $\\varepsilon_R=0.4\\%$, $P_{kk}=160$~km, \\ClaudeText{$g_\\mathrm{peel}=1.10$})") if "\\ClaudeText{$g_\\mathrm{peel}=1.10$}" not in s else s
+TABLE.write_text(strip_markers(s)); print("table rewritten:", TABLE)

@@ -533,6 +533,13 @@
    "2000": 0.16779798357051717,
    "10000": 0.16173125624764548,
    "1000000000": 0.16145932925062773
+  },
+  "B_snr_scan_band_triplet": {
+   "400": 0.1959273091764504,
+   "1000": 0.1360837859849545,
+   "2000": 0.11872439962296334,
+   "10000": 0.11052711386047076,
+   "1000000000": 0.11012829713760194
   }
  },
  "audit": {
@@ -8913,5 +8920,5 @@
   },
   "note": "the paper's '+7 to +23 %' mixed the fine-grid correlated values with the design-grid baselines; on the common fine grid the ratios are those listed"
  },
- "runtime_s": 9.135395050048828
+ "runtime_s": 9.30823278427124
 }

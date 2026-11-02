@@ -1,0 +1,104 @@
+\begin{table*}[tp]
+\centering
+\caption{The joint element-observable retrieval of Appendix~\ref{app:tracegas_element} ($20$-km tangent, per-sample transmission signal-to-noise ratio $2000$, independent per-line intensity scatter $\sigma_\eta=2\,\%$ unless stated). The state and its priors, and the gas-prediction and removal diagnostics at the $8.80$-$\mu$m element via its propagation; the sensitivities and scans follow in Table~\ref{tab:element_closure_sens}. All diagnostic values, including the parenthesized parts, are rounded model results.}
+\label{tab:element_closure}
+\footnotesize
+\begin{tabular}{p{6.4cm}p{10.2cm}}
+\toprule
+\multicolumn{2}{l}{Joint state (46 parameters) and priors; units in parentheses} \\
+\midrule
+Gas profile multipliers, five nodes ($14$--$40$~km) (dimensionless) & O$_3$ $30\,\%$, N$_2$O $5\,\%$, CH$_4$ $10\,\%$, H$_2$O $30\,\%$ per node, $6$-km correlation length \\
+Shared temperature offset (K); CFC-12 amplitude (dimensionless) & $2$~K; $3\,\%$ \\
+Source-group intensity scalings, 15 (five O$_3$, two N$_2$O, two CH$_4$, six H$_2$O; dimensionless) & HITRAN code midpoint per group (O$_3$ $7.5\,\%$ for the dominant group; N$_2$O $3.5\,\%$) \\
+Silica amplitude (Tg of the prescribed profile); fine and coarse sulfate amplitudes (dimensionless), median radii (nm), geometric widths (dimensionless) & the final retrieval uses an effectively flat prior on the seven aerosol parameters; a coarse-radius prior of $1000$~nm, a comparison that quantifies the sensitivity to regularization, changes the band value by less than $0.1\,\%$ under the adopted covariance ($\approx0.1186$ against $\approx0.1187$~Tg) \\
+Wavelength registration; edge softness ($\mu$m) & $0.005~\mu$m; $0.002~\mu$m about the declared $0.005~\mu$m \\
+Measurement covariance (Table~\ref{tab:error_budget}) & radiometric term $e^{y/2}/S_\mathrm{ref}$ per element; per-line scatter $\sigma_\eta^{2}\sum_l a_{li}a_{lj}$ on the $7.8$--$9.3~\mu$m elements; discrepancy term $\sigma_{\mathrm{disc},i} \sigma_{\mathrm{disc},j}\exp[-(\lambda_i-\lambda_j)^2/\ell_\lambda^2]$ with the measured $\sigma_{\mathrm{disc},i}$ and $\ell_\lambda=0.14~\mu$m; triplet rows with the Level-2 fractional errors \\
+Rows & 47 mid-infrared elements as slant optical depths at the $20$-km tangent (the 15 of $7.8$--$9.3~\mu$m with the gas state, the 32 beyond the ozone core with the aerosol columns only) and the three visible/NIR channels as per-shell extinctions; Jacobians, covariances, gain and averaging kernel archived with the analysis code \\
+Degrees of freedom for signal; averaging kernel of the silica amplitude & $\approx13.1$ of 46; $\approx1.00$ (the largest cross-term, $\approx0.14$, is the edge softness) \\
+\midrule
+\multicolumn{2}{l}{Gas prediction and removal diagnostics at the $8.80$-$\mu$m element, uncertainty [OD], by its conditioning} \\
+\midrule
+Known-aerosol removal diagnostic ($7.8$--$9.3~\mu$m rows, spectroscopic covariance, gas, temperature, CFC and source-group priors listed above; the seven aerosol and two response parameters held known) (photon-, line-, prior-driven) & $\approx5.12\times10^{-4}$ ($4.08$, $2.29$, $2.06\times10^{-4}$) \\
+The same diagnostic with the aerosol and response parameters in the state (coarse-radius prior $1000$~nm) & $\approx4.64\times10^{-3}$ ($3.34$, $1.89$, $2.61\times10^{-3}$) \\
+Through the gain of the final retrieval (47 rows, triplet, adopted covariance, flat aerosol prior; aerosol and response parameters co-retrieved). Posterior uncertainty of the gas part of the observable & $\approx3.10\times10^{-3}$; propagated measurement covariance $\approx2.67\times10^{-3}$ (discrepancy term $2.52$, radiometric $0.75$, line $0.397$, triplet $0.25\times10^{-3}$), prior contribution $\approx1.56\times10^{-3}$ \\
+Line contribution to the removal residual, $\sqrt{(\bm{h}_\mathrm{gas}-\bm{u}_i)\mathbf{C}_\mathrm{line}(\bm{h}_\mathrm{gas}-\bm{u}_i)^\top}$, separate from the prediction decomposition & $\approx0.563\times10^{-3}$~OD \\
+Measured ACE-FTS scatter at the element (the discrepancy term) & $\approx1.86\times10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[tp]
+\centering
+\caption{The joint retrieval of Table~\ref{tab:element_closure}, continued. The symbol $\oplus$ denotes addition in quadrature. The marginal silica uncertainty under the adopted measurement model of Table~\ref{tab:error_budget} and under the spectroscopic model alone, the signal-to-noise scan, the prior-width scan, and the registration sensitivity. Masses are $3\sigma$ per $0.5$-km shell at $20$~km, the slant amplitude of the prescribed profile times the slant-to-shell factor $\approx2.61$ (a shell-equivalent normalization for that profile, Appendix~\ref{app:tracegas_geometry}). All entries are rounded model results.}
+\label{tab:element_closure_sens}
+\footnotesize
+\begin{tabular}{p{6.4cm}p{10.2cm}}
+\toprule
+\multicolumn{2}{l}{Marginal silica uncertainty and its sensitivities, band with the triplet unless stated; masses in Tg per shell, $3\sigma$ unless stated} \\
+\midrule
+Posterior $1\sigma$ per shell, band, propagated measurement covariance $\oplus$ prior contribution (discrepancy, radiometric, line, triplet parts of the first) & $0.0395 \approx 0.0356\oplus0.0172$ ($0.0318$, $0.0140$, $0.0075$, $0.0014$) \\
+Adopted model, band, with the triplet / alone & $0.119$ / $0.173$ \\
+Spectroscopic model alone (no discrepancy term), band with the elements beyond the ozone core on the adopted floors & $0.061$ \\
+Signal-to-noise scan, adopted model (band with the triplet), $S_\mathrm{ref}=400$, $1000$, $2000$, $10^{4}$, $\infty$ & $0.196, 0.136, 0.119, 0.111, 0.110$ \\
+Prior widths halved / doubled (all gases; temperature $1$ / $4$~K; source groups; response), band & $0.117$ / $0.124$, $0.111$ / $0.128$, $0.118$ / $0.120$, $0.119$ / $0.119$ \\
+% round 82 (window option removed): The same, window & $0.161$ / $0.183$, $0.161$ / $0.176$, $0.158$ / $0.181$, $0.165$ / $0.169$ \\
+Gas correlation length $3$ / $12$~km, band & $0.119$ / $0.118$ \\
+Unretrieved registration error $0.001$ / $0.003$ / $0.01~\mu$m, silica bias & $+0.009$ / $+0.021$ / $+0.075$; retrieved registration $\sigma\approx0.35$~nm \\
+Element observable versus mean optical depth of the gas at $8.80~\mu$m & $0.406$ against $1.186$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[tp]
+\centering
+\caption{Synthetic-truth closure test of the final retrieval (Appendix~\ref{app:tracegas_element}). The 47 design elements and the triplet, the adopted covariance of Table~\ref{tab:error_budget} and the flat aerosol prior, i.e., the estimator that gives the quoted sensitivities; and the spectroscopic-only diagnostic ($7.8$--$9.3~\mu$m rows, radiometric and line terms only, flat aerosol prior). Truths are drawn as described in the text, the per-line scatter through the line profiles, the radiometric noise per element, and the discrepancy term from its declared Gaussian covariance, so the test closes the implementation of the declared model, not an independent discrepancy model; seed $76$, $100$ draws per injected mass, damped Gauss--Newton from the prior state. Here $M$ is the injected silica mass per shell. The columns give median bias and standard deviation of the retrieved mass per $0.5$-km shell, median posterior mass standard deviation $\sigma$, the fraction of draws within $1\sigma$ and $2\sigma$ of the truth (Gaussian $68$ and $95\,\%$), the fraction detected above $3\sigma$ and above the $4.54\sigma$ decision rule of Sect.~\ref{sec:design_far}, each with its two-sided Clopper--Pearson $95\,\%$ interval as the offsets above and below the value, and the number of draws satisfying the initial gas-step and silica-step rule within 25 iterations. Every summary includes all draws, including those not satisfying that rule. The per-draw uncertainty and convergence flags are archived. All entries are rounded statistics of the synthetic draws.}
+\label{tab:element_mc}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}ccccccccc}
+\toprule
+Closure test & $M$ [Tg] & bias [Tg] & SD [Tg] & post.\ $\sigma$ [Tg] & $\le1\sigma$ [\%] & $\le2\sigma$ [\%] & $>3\sigma$ [\%] & $>4.54\sigma$ [\%] & initial \\
+\midrule
+final estimator, band, adopted covariance, flat aerosol prior & 0.0 & +0.0026 & 0.0405 & 0.0401 & 69$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 0$^{+4}_{-0}$ & 0$^{+4}_{-0}$ & 98/100 \\
+ & 0.05 & +0.0062 & 0.0423 & 0.0403 & 66$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 8$^{+7}_{-4}$ & 0$^{+4}_{-0}$ & 98/100 \\
+ & 0.1 & +0.0030 & 0.0379 & 0.0402 & 66$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 30$^{+10}_{-9}$ & 1$^{+4}_{-1}$ & 97/100 \\
+ & 0.2 & -0.0078 & 0.0393 & 0.0400 & 65$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 99$^{+1}_{-4}$ & 55$^{+10}_{-10}$ & 98/100 \\
+\midrule
+spectroscopic-only diagnostic, $7.8$--$9.3~\mu$m rows, flat aerosol prior & 0.0 & +0.0069 & 0.0270 & 0.0304 & 74$^{+8}_{-10}$ & 99$^{+1}_{-4}$ & 0$^{+4}_{-0}$ & 0$^{+4}_{-0}$ & 95/100 \\
+ & 0.05 & +0.0038 & 0.0305 & 0.0302 & 64$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 13$^{+8}_{-6}$ & 0$^{+4}_{-0}$ & 99/100 \\
+ & 0.1 & +0.0028 & 0.0281 & 0.0302 & 72$^{+9}_{-10}$ & 95$^{+3}_{-6}$ & 69$^{+9}_{-10}$ & 9$^{+7}_{-5}$ & 97/100 \\
+ & 0.2 & +0.0097 & 0.0282 & 0.0304 & 77$^{+8}_{-9}$ & 96$^{+3}_{-6}$ & 100$^{+0}_{-4}$ & 99$^{+1}_{-4}$ & 97/100 \\
+\midrule
+\multicolumn{10}{>{\raggedright\arraybackslash}p{16.2cm}}{Zero exceedances above $3\sigma$ in the $100$ null draws of the final band estimator bound the exceedance probability below $3.0\,\%$ (exact one-sided $95\,\%$ bound); this is not a test of the $4.54\sigma$ tail.} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\begin{table*}[tp]
+\centering
+\caption{Model-misspecification tests of the final band estimator of Table~\ref{tab:element_mc} ($33$ draws per row; the number satisfying the initial stopping rule in the last column; all draws included). Truths drawn at twice the prior widths, the Biermann $70$~wt\,\% member optics in the truth, air-broadening widths $1.1$ times the database's in the truth, and three fixed realizations of the spectroscopic database held over all draws. Columns as in Table~\ref{tab:element_mc}; the two rows of each test are the null and the $0.1$-Tg injection. All entries are rounded statistics of the synthetic draws.}
+\label{tab:element_mc_variants}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}ccccccccc}
+\toprule
+Closure test & $M$ [Tg] & bias [Tg] & SD [Tg] & post.\ $\sigma$ [Tg] & $\le1\sigma$ [\%] & $\le2\sigma$ [\%] & $>3\sigma$ [\%] & $>4.54\sigma$ [\%] & initial \\
+\midrule
+truths at $2\times$ the prior widths & 0.0 & -0.0068 & 0.0496 & 0.0401 & 58$^{+17}_{-18}$ & 85$^{+10}_{-17}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 32/33 \\
+ & 0.1 & -0.0078 & 0.0521 & 0.0404 & 55$^{+17}_{-18}$ & 88$^{+9}_{-16}$ & 27$^{+18}_{-14}$ & 3$^{+13}_{-3}$ & 32/33 \\
+Biermann member in the truth & 0.0 & +0.0155 & 0.0438 & 0.0400 & 58$^{+17}_{-18}$ & 91$^{+7}_{-15}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 31/33 \\
+ & 0.1 & +0.0223 & 0.0460 & 0.0403 & 70$^{+15}_{-18}$ & 94$^{+5}_{-14}$ & 58$^{+17}_{-18}$ & 9$^{+15}_{-7}$ & 32/33 \\
+air-broadening widths $\times1.1$ & 0.0 & +0.0168 & 0.0404 & 0.0405 & 70$^{+15}_{-18}$ & 94$^{+5}_{-14}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 29/33 \\
+ & 0.1 & +0.0137 & 0.0381 & 0.0403 & 73$^{+14}_{-18}$ & 85$^{+10}_{-17}$ & 36$^{+19}_{-16}$ & 12$^{+16}_{-9}$ & 29/33 \\
+fixed database 1 & 0.0 & +0.0129 & 0.0435 & 0.0404 & 61$^{+16}_{-18}$ & 100$^{+0}_{-11}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 32/33 \\
+ & 0.1 & +0.0104 & 0.0363 & 0.0400 & 67$^{+15}_{-18}$ & 100$^{+0}_{-11}$ & 39$^{+18}_{-16}$ & 0$^{+11}_{-0}$ & 32/33 \\
+fixed database 2 & 0.0 & -0.0057 & 0.0370 & 0.0403 & 73$^{+14}_{-18}$ & 97$^{+3}_{-13}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 30/33 \\
+ & 0.1 & +0.0238 & 0.0386 & 0.0404 & 64$^{+16}_{-19}$ & 100$^{+0}_{-11}$ & 48$^{+18}_{-18}$ & 0$^{+11}_{-0}$ & 29/33 \\
+fixed database 3 & 0.0 & -0.0210 & 0.0417 & 0.0396 & 64$^{+16}_{-19}$ & 94$^{+5}_{-14}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 30/33 \\
+ & 0.1 & -0.0117 & 0.0326 & 0.0399 & 82$^{+11}_{-17}$ & 100$^{+0}_{-11}$ & 24$^{+18}_{-13}$ & 0$^{+11}_{-0}$ & 30/33 \\
+\midrule
+\multicolumn{10}{>{\raggedright\arraybackslash}p{16.2cm}}{Observed across the three fixed-database tests, spread of the per-database mean of the null $\approx0.0096$~Tg; within-database SD $\approx0.0417$~Tg.} \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,44 @@
+{
+ "script": "reproduce/silica_layer_normalization.py",
+ "rounds": [
+  92,
+  97
+ ],
+ "grid_top_m": 60000.0,
+ "grids": [
+  {
+   "dz_m": 2.0,
+   "n_p_20km_m3_per_tg": 932696.9558179737,
+   "kappa_per_tg": 5.045333472149188e-19,
+   "mass_check_tg": 1.0
+  },
+  {
+   "dz_m": 10.0,
+   "n_p_20km_m3_per_tg": 932344.8347053552,
+   "kappa_per_tg": 5.043428707236359e-19,
+   "mass_check_tg": 1.0000000000000002
+  },
+  {
+   "dz_m": 100.0,
+   "n_p_20km_m3_per_tg": 932021.9298264021,
+   "kappa_per_tg": 5.0416819846980895e-19,
+   "mass_check_tg": 1.0
+  },
+  {
+   "dz_m": 500.0,
+   "n_p_20km_m3_per_tg": 914482.457806265,
+   "kappa_per_tg": 4.946803916623541e-19,
+   "mass_check_tg": 1.0
+  }
+ ],
+ "converged": {
+  "kappa_per_tg": 5.045333472149188e-19,
+  "n_p_20km_m3_per_tg": 932696.9558179737,
+  "n_p_20km_cm3_at_0p1tg": 0.09326969558179737,
+  "n_p_20km_cm3_at_0p12tg": 0.11192363469815683
+ },
+ "quoted": {
+  "kappa_per_tg": "5.0e-19",
+  "n_p_20km_m3_per_tg": "9.3e5"
+ }
+}

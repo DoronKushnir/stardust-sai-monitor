@@ -72,9 +72,21 @@ PAIRS = [
     ("outputs/closure_stability.json", "outputs/closure_stability.json"),
     ("outputs/closure_stability_summary.json", "outputs/closure_stability_summary.json"),
     ("outputs/closure_stability_summary.csv", "outputs/closure_stability_summary.csv"),
+    # RC10 (paper 1 rounds 81-97)
+    ("outputs/atlas_figure.json", "outputs/atlas_figure.json"),
+    ("outputs/inj103_adopted.json", "outputs/inj103_adopted.json"),
+    ("outputs/restored_results_adopted.json", "outputs/restored_results_adopted.json"),
+    ("outputs/outer_elements_gas.json", "outputs/outer_elements_gas.json"),
+    ("outputs/silica_layer_normalization.json", "outputs/silica_layer_normalization.json"),
 ]
 
+UNIDENTIFIABLE_RC10 = {"/channels/single_element/triplet/six_free/mmin_tg", "/channels/continuum/triplet + 3.8/mmin_tg"}
+
+
 def diagnostic_reason(product, path):
+    if product == "outputs/restored_results_adopted.json" and path in UNIDENTIFIABLE_RC10:
+        return ("Unidentifiable configuration (threshold ~1e5-1e6 Tg): the value is set by a near-singular Fisher matrix "
+                "and varies by a few per cent with the BLAS library; the paper reports these configurations only as unidentifiable.")
     if product == "outputs/marginal_rank.json" and path == "/summary/n_bit_identical_new_vs_old":
         return "Bit identity depends on floating-point library/platform; numerical rank and thresholds remain checked."
     if product.startswith("outputs/closure_stability") and (

@@ -9,8 +9,10 @@ Writes tables/element_closure.tex.  Run from the repo root.
 """
 from __future__ import annotations
 
+import sys
 import json
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from saimon.texmarkers import strip_markers  # noqa: E402  (submitted tables carry no review markers)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "tables/element_closure.tex"
@@ -55,9 +57,10 @@ L.append(r"\midrule")
 L.append(r"Gas profile multipliers, five nodes ($14$--$40$~km) (dimensionless) & O$_3$ $30\,\%$, N$_2$O $5\,\%$, CH$_4$ $10\,\%$, H$_2$O $30\,\%$ per node, $6$-km correlation length \\")
 L.append(r"Shared temperature offset (K); CFC-12 amplitude (dimensionless) & $2$~K; $3\,\%$ \\")
 L.append(r"Source-group intensity scalings, 15 (five O$_3$, two N$_2$O, two CH$_4$, six H$_2$O; dimensionless) & HITRAN code midpoint per group (O$_3$ $7.5\,\%$ for the dominant group; N$_2$O $3.5\,\%$) \\")
-L.append(r"Silica amplitude (Tg of the prescribed profile); fine and coarse sulfate amplitudes (dimensionless), median radii (nm), geometric widths (dimensionless) & \ClaudeText{the final retrieval uses an effectively flat prior on the seven aerosol parameters; a coarse-radius prior of $1000$~nm, a comparison that quantifies the sensitivity to regularization, lowers the window value by $" + f"{100 * (1 - M['B_primary']['window_triplet_aerosol_prior_1e3'] / M['B_primary']['window_triplet']):.0f}" + r"\,\%$ under the adopted covariance ($" + f3(M['B_primary']['window_triplet_aerosol_prior_1e3']) + r"$ against $" + f3(M['B_primary']['window_triplet']) + r"$~Tg) and by $" + f"{100 * (1 - F['round70_window_3sig_prior1e3'] / F['round70_window_3sig_flat']):.0f}" + r"\,\%$ under the spectroscopic model ($" + f3(F['round70_window_3sig_prior1e3']) + r"$ against $" + f3(F['round70_window_3sig_flat']) + r"$~Tg)}\Claude{Round 76 (T2, T3, editorial suggestion 2).} \\")
+PW = U["audit"]["prior_width_scan"]   # round 82: the window option was removed; the band with the triplet is the adopted configuration
+L.append(r"Silica amplitude (Tg of the prescribed profile); fine and coarse sulfate amplitudes (dimensionless), median radii (nm), geometric widths (dimensionless) & the final retrieval uses an effectively flat prior on the seven aerosol parameters; a coarse-radius prior of $1000$~nm, a comparison that quantifies the sensitivity to regularization, changes the band value by less than $" + f"{max(0.1, round(100 * abs(1 - PW['r_c_prior_1e3_only']['band_triplet'] / PW['baseline']['band_triplet']), 1)):g}" + r"\,\%$ under the adopted covariance ($\approx" + f"{PW['r_c_prior_1e3_only']['band_triplet']:.4f}" + r"$ against $\approx" + f"{PW['baseline']['band_triplet']:.4f}" + r"$~Tg) \\")
 L.append(r"Wavelength registration; edge softness ($\mu$m) & $0.005~\mu$m; $0.002~\mu$m about the declared $0.005~\mu$m \\")
-L.append(r"Measurement covariance (Table~\ref{tab:error_budget}) & radiometric term $e^{y/2}/S$ per element; per-line scatter $\sigma_\eta^{2}\sum_l a_{li}a_{lj}$ on the window elements; discrepancy term $s_i s_j\exp[-(\lambda_i-\lambda_j)^2/\ell^2]$ with the measured $s_i$ and $\ell=0.14~\mu$m; triplet rows with the Level-2 fractional errors \\")
+L.append(r"Measurement covariance (Table~\ref{tab:error_budget}) & radiometric term \ClaudeText{$e^{y/2}/S_\mathrm{ref}$} per element; per-line scatter $\sigma_\eta^{2}\sum_l a_{li}a_{lj}$ on the window elements; discrepancy term \ClaudeText{$\sigma_{\mathrm{disc},i} \sigma_{\mathrm{disc},j}\exp[-(\lambda_i-\lambda_j)^2/\ell_\lambda^2]$} with the measured \ClaudeText{$\sigma_{\mathrm{disc},i}$} and \ClaudeText{$\ell_\lambda=0.14~\mu$}m; triplet rows with the Level-2 fractional errors \\")
 L.append(r"Rows & 47 mid-infrared elements as slant optical depths at the $20$-km tangent (the 15 window elements with the gas state, the 32 outer elements with the aerosol columns only) and the three visible/NIR channels as per-shell extinctions; Jacobians, covariances, gain and averaging kernel archived with the analysis code \\")
 L.append(r"Degrees of freedom for signal; averaging kernel of the silica amplitude & " + f"{U['audit']['dofs_total']:.1f}" + r" of 46; $1.00$ (the largest cross-term, $0.14$, is the edge softness) \\")
 L.append(r"\midrule")
@@ -90,8 +93,8 @@ L.append(r"Spectroscopic model alone (no discrepancy term), window / band with t
 L.append(r"Two-stage on the adopted floors (the diagonal-floor scenario), band / window & $" + f3(M['two_stage_diagonal']['adopted_2p47_band_triplet']['mmin_3sig_shell']) + r"$ / $" + f3(M['two_stage_diagonal']['adopted_2p47_band_alone']['mmin_3sig_shell']) + r"$; $" + f3(M['two_stage_diagonal']['adopted_2p47_window_triplet']['mmin_3sig_shell']) + r"$ / $" + f3(M['two_stage_diagonal']['adopted_2p47_window_alone']['mmin_3sig_shell']) + r"$ \\")
 L.append(r"Two-stage on the measured scatter as independent floors, band / window & $" + f3(M['two_stage_diagonal']['measured_1p86_band_triplet']['mmin_3sig_shell']) + r"$ / $" + f3(M['two_stage_diagonal']['measured_1p86_band_alone']['mmin_3sig_shell']) + r"$; $" + f3(M['two_stage_diagonal']['measured_1p86_window_triplet']['mmin_3sig_shell']) + r"$ / $" + f3(M['two_stage_diagonal']['measured_1p86_window_alone']['mmin_3sig_shell']) + r"$ \\")
 L.append(r"Joint fit with the adopted floors as the covariance and the gas state free, window & $" + f3(F['paper_floors_joint_window_flat']) + r"$ \\")
-sc = M["B_snr_scan_window_triplet"]
-L.append(r"Signal-to-noise scan, adopted model (window with the triplet): $S=400$, $1000$, $2000$, $10^{4}$, $\infty$ & $" + ", ".join(f3(sc[k]) for k in ("400", "1000", "2000", "10000", "1000000000")) + r"$ \\")
+sc = M["B_snr_scan_band_triplet"]   # round 82: band with the triplet
+L.append(r"Signal-to-noise scan, adopted model (band with the triplet), \ClaudeText{$S_\mathrm{ref}=400$}, $1000$, $2000$, $10^{4}$, $\infty$ & $" + ", ".join(f3(sc[k]) for k in ("400", "1000", "2000", "10000", "1000000000")) + r"$ \\")
 ps = U["audit"]["prior_width_scan"]
 L.append(r"Prior widths halved / doubled (all gases; temperature $1$ / $4$~K; source groups; response): band & $" + "$, $".join(f3(ps[a]['band_triplet']) + "$ / $" + f3(ps[b_]['band_triplet']) for a, b_ in (("gas_priors_x0.5", "gas_priors_x2"), ("T_prior_1K", "T_prior_4K"), ("group_priors_x0.5", "group_priors_x2"), ("response_priors_x0.5", "response_priors_x2"))) + r"$ \\")
 L.append(r"The same, window & $" + "$, $".join(f3(ps[a]['window_triplet']) + "$ / $" + f3(ps[b_]['window_triplet']) for a, b_ in (("gas_priors_x0.5", "gas_priors_x2"), ("T_prior_1K", "T_prior_4K"), ("group_priors_x0.5", "group_priors_x2"), ("response_priors_x0.5", "response_priors_x2"))) + r"$ \\")
@@ -194,7 +197,7 @@ for line in clean.splitlines():
     lines.append(line)
 pos = next(i for i, line in enumerate(lines) if line.startswith("Measured ACE scatter"))
 removal = B76['gas_budget_880']['final_retrieval_gain']['line_term_including_the_elements_own_error']
-lines.insert(pos, r"\ClaudeText{Line contribution to the removal residual, $\sqrt{(g-e_i)C_\mathrm{line}(g-e_i)^\top}$, separate from the prediction decomposition} & \ClaudeText{$" + f"{removal*1e3:.3f}" + r"\times10^{-3}$~OD} \\")
+lines.insert(pos, r"\ClaudeText{Line contribution to the removal residual, \ClaudeText{$\sqrt{(\bm{h}_\mathrm{gas}-\bm{u}_i)\mathbf{C}_\mathrm{line}(\bm{h}_\mathrm{gas}-\bm{u}_i)^\top}$}, separate from the prediction decomposition} & \ClaudeText{$" + f"{removal*1e3:.3f}" + r"\times10^{-3}$~OD} \\")
 # Keep the gas-budget float clear of the page footer. Numerical forward/grid
 # diagnostics belong with the sensitivity checks in the following table.
 moved = [line for line in lines if line.startswith(("Element observable versus", "Spectral-grid convergence"))]
@@ -205,5 +208,5 @@ for line in reversed(moved):
     cells = line.removesuffix(r" \\").split(" & ")
     lines.insert(end, " & ".join(r"\ClaudeText{" + c + "}" for c in cells) + r" \\")
 lines = [line.replace("the sensitivities and scans follow", r"\ClaudeText{the sensitivities, scans and numerical checks follow}") for line in lines]
-OUT.write_text("\n".join(lines) + "\n")
+OUT.write_text(strip_markers("\n".join(lines) + "\n"))
 print("wrote", OUT)

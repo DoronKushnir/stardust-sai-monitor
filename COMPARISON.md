@@ -1,7 +1,7 @@
 # What the reference comparison establishes
 
 Run `python reproduce/compare_reference.py --json outputs/reference_comparison.json`
-after `python make_all.py --fast` or a selected/full run. The command checks 51
+after `python make_all.py --fast` or a selected/full run. The command checks 56
 JSON/CSV products, including the frozen-trend seasonal statistics, gas budget,
 initial closure fits, every initial/refined closure draw, and the closure summary
 in both JSON and CSV. It exits nonzero for missing products/references, changed
@@ -79,3 +79,15 @@ predictions, following the existing producer's quadratic-free ratio calculation.
 This is a reconciliation of reference diagnostics, not a new far-infrared forward
 run. Scientific prediction fields are unchanged. `reference_reconciliation_rc9.json`
 records the exact before/after fields, inputs and hashes.
+
+## RC10 diagnostic exclusion
+
+`outputs/restored_results_adopted.json`, fields
+`/channels/single_element/triplet/six_free/mmin_tg` and
+`/channels/continuum/triplet + 3.8/mmin_tg`: the silica amplitude is
+unidentifiable in these two configurations (thresholds of order 1e5-1e6 Tg).
+The value is set by a near-singular Fisher matrix and differs by a few per
+cent between BLAS libraries; the manuscript reports both only as
+unidentifiable. Every other field of the five RC10 archives is checked with
+the default tolerance.
+

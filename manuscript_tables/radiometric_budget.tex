@@ -1,0 +1,27 @@
+\begin{table*}[tp]
+\caption{ Radiometric budget per $0.5$-km sample at a $20$-km tangent, with units in the row labels. The $8.80$-$\mu$m attenuation is $y=-\ln\langle\mathcal{T}\rangle$ including sulfate; the other two columns use the mean optical depth as an upper bound. This hardware comparison uses $S_\mathrm{att}=\mathcal{T}/\sigma_{\mathcal{T}}$ at the attenuated sample and a constant fractional systematic floor of $5\times10^{-4}$, applied only in the net-SNR row. It is separate from the adopted retrieval surrogate $e^{y/2}/S_\mathrm{ref}$ at $S_\mathrm{ref}=2000$. Assumptions are $D^*=10^9$~cm\,Hz$^{1/2}$\,W$^{-1}$, $2\times112$ pixels per element, bandwidth $1/(2t)$ for dwell time $t$, a mean reference of $100$ samples above $80$~km, and an uncalibrated covariance for the per-element systematic floor. The dwell values bracket tangent descent speeds of $1$--$3$~km\,s$^{-1}$. Appendix~\ref{sec:mir_detectors} specifies the source, optical power, sampling, stability and saturation assumptions. All entries except the assumed systematic floor are rounded model results.}
+\label{tab:radiometric_budget}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Quantity & $8.80~\mu$m & $11.40~\mu$m & $20.40~\mu$m \\
+\midrule
+Solar irradiance used (W\,m$^{-2}\mu$m$^{-1}$) & $0.393$ & $0.144$ & $0.0148$ \\
+Element optical depth $y$ at $20$~km (gas; with sulfate) & $0.406$; $0.491$ & $0.258$; $0.317$ & $0.0861$; $0.122$ \\
+Power on the element, exo-atmospheric ($\mu$W) & $2.11$ & $0.776$ & $0.0795$ \\
+Power on the element, attenuated ($\mu$W) & $1.29$ & $0.565$ & $0.0704$ \\
+Warm-optics ($300$~K) power per pixel relative to the attenuated solar power per pixel & $4.6\times10^{-3}$ & $0.0101$ & $0.0307$ \\
+Detector noise per sample, $t=0.5$~s (pW) & $25.4$ & $25.4$ & $25.4$ \\
+Shot-noise fractional error, attenuated sample, $t=0.5$~s ($\propto e^{y/2}$) & $2.1\times10^{-7}$ & $2.8\times10^{-7}$ & $6.0\times10^{-7}$ \\
+Detector-noise fractional error, attenuated sample, $t=0.5$~s ($\propto e^{y}$) & $2.0\times10^{-5}$ & $4.5\times10^{-5}$ & $3.6\times10^{-4}$ \\
+Shared-reference fractional error ($100$ samples) & $1.2\times10^{-6}$ & $3.3\times10^{-6}$ & $3.2\times10^{-5}$ \\
+Systematic transmission floor (per sample and element) & $5.0\times10^{-4}$ & $5.0\times10^{-4}$ & $5.0\times10^{-4}$ \\
+Transmission SNR $\mathcal{T}/\sigma_{\mathcal{T}}$ of the ratio, random terms, $t=0.5$~s & $5.1\times10^{4}$ & $2.2\times10^{4}$ & $2762$ \\
+Transmission SNR $\mathcal{T}/\sigma_{\mathcal{T}}$ of the ratio, random terms, $t=0.17$~s & $2.9\times10^{4}$ & $1.3\times10^{4}$ & $1595$ \\
+Net SNR with the systematic floor, $t=0.17$~s & $1995$ & $1976$ & $1247$ \\
+Random $\sigma_\alpha$, $t=0.17$~s ($10^{-9}$~m$^{-1}$) & $0.234$ & $0.537$ & $4.31$ \\
+% R81: Gas-removal floor adopted in the diagonal-floor scenario ($10^{-9}$~m$^{-1}$) & $16.9$ & $12$ & $3.4$ \\
+Calculated far-infrared gas-removal floor ($10^{-9}$~m$^{-1}$) & -- & -- & $3.4$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -108,11 +108,11 @@ ax.plot(wl_um, norm(alpha_sil_franta), color='red', lw=2.2, ls=(0, (4, 2)),
 ax.plot(wl_um, norm(alpha_sulf), color='tab:blue', lw=2.6, ls='-',
         label='Sulfate (calibrated two-component background)')
 ax.plot(wl_um, norm_tot(alpha_fine), color='tab:blue', lw=1.8, ls=':',
-        label=r'fine mode (60 nm, $\sigma=1.6$; 82\% of 525 nm)'
+        label=r'fine mode (60 nm, $\sigma_\mathrm{psd}=1.6$; 82\% of 525 nm)'
         .replace(r'\%', '%'))
 ax.plot(wl_um, norm_tot(alpha_coarse), color='tab:blue', lw=1.8,
         ls=(0, (5, 2, 1, 2)),
-        label=r'coarse mode (1.5 $\mu$m, $\sigma=1.8$; 18% of 525 nm)')
+        label=r'coarse mode (1.5 $\mu$m, $\sigma_\mathrm{psd}=1.8$; 18% of 525 nm)')
 
 # Channel markers: same five channels as the refractive-index figure
 # (round 3): three Wrana channels + two reststrahlen channels, all dashed

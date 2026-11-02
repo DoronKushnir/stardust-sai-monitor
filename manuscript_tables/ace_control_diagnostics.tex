@@ -1,0 +1,18 @@
+\begin{table*}[tp]
+\caption{The ACE-FTS control tests of the composition fit (six background parameters, the silica amplitude and a self-calibration constant, plus an ash column in the positive control; masses in the slant convention of the fits unless stated). Each row states what the test establishes and what it does not. For the uncertainties, $\sigma(M)$ is the robust scatter across occultations; $\pm$ values on single fits are formal propagated errors; the ash-column ratio carries the error of the mean over the nine matched spectra.}
+\label{tab:ace_control_detailed}
+\centering
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{3.0cm}p{3.6cm}p{5.2cm}p{4.6cm}}
+\toprule
+Sample & What is tested & Result & Not established \\
+\midrule
+Null, 101 occultations near $20.5$~km, 2004--2024 (21 seasons, effective 36 independent samples for the level) & Retrieved silica with no silica present; scatter as the empirical sensitivity & $\sigma(M)\approx0.026$~Tg, median $\approx+0.011$~Tg; $M_{\min}^{(3\sigma)}\approx0.078$~Tg (slant), $\approx0.18$~Tg per $0.5$-km shell; null level drifts $\approx+0.023$~Tg per decade, within-epoch scatter $\approx0.013$--$0.015$~Tg & The adopted $\approx0.119$-Tg baseline (needs the visible/NIR triplet; band alone $\approx0.173$~Tg); the $R_\mathrm{spec}\sim100$ gas co-retrieval; the $4.5\sigma$ tail \\
+Injection recovery, the same 101 with $0.05$--$0.3$~Tg of synthetic silica & Incremental recovery and linearity of the pipeline & Median rises by the injected mass (exactly for native bins; $\approx3\times10^{-4}$~Tg at $0.3$~Tg on the fifteen elements); scatter unchanged ($\approx0.026$~Tg) & Absolute offsets ($\approx+0.011$, $\approx-0.046$, $\approx-0.038$~Tg) are retained; gas removal; behaviour of a real, non-synthetic signal \\
+Ruang 2024, seven June--August 2024 occultations, $\Delta\tau_{8.80}\approx+0.038$ & A real factor-two sulfate increment read by the discriminator & Read as sulfate, with silica $-0.025\pm0.009$~Tg, ash $\lesssim0.03$~Tg; without shape terms a spurious $\approx2.7\sigma$ silica residual & Discrimination of a solid against sulfate (the increment is sulfate) \\
+Ash positive control, 56 spectra of 41 occultations flagged by \citet{Lecours2026}, $9$--$14.5$~km & A real solid component read with the background free & Ash above $3\sigma$ in 53/56 (1/101 in the null sample); ash shape preferred in 54/56; column $\approx2.3\times$ ($95\,\%$ interval $\approx1.6$--$3.6$) the published value for the 9 matched spectra, 6/9 within the combined errors, $\chi^{2}\approx50$ for 9 d.o.f.; silica with ash co-fitted $-0.01\pm0.10$~Tg-eq & Detection completeness, column agreement at the formal-error level, a mission false-positive rate, given the selected positive sample, lower altitudes, shared ACE-FTS source observations \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

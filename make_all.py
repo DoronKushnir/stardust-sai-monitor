@@ -32,7 +32,7 @@ STEPS = [
     ("fig1",   ["plot_slant_od_landscape_paper.py"],     "figures/slant_od_landscape.png (Fig. 1)", "1 min", False),
     ("fig2",   ["plot_refractive_index_paper.py"],       "figures/refractive_index_problem.png (Fig. 2)", "1 min", False),
     ("fig3",   ["plot_spectral_shapes_paper.py"],        "figures/spectral_shapes_problem.png (Fig. 3)", "1 min", False),
-    ("fig4",   ["plot_ace_atlas_element.py"],            "figures/scisat_ace_atlas_874.png (Fig. 3; since round 70 both sides in the element observable, drawn from the closure archive; plot_ace_atlas_paper.py draws the superseded mean-optical-depth version)", "s", False),
+    ("fig4",   ["plot_ace_atlas_figure.py"],             "figures/scisat_ace_atlas_874.png, outputs/atlas_figure.json (Fig. 3: the ACE-FTS atlas at native sampling with the individual gases and the element observable, from the closure archive; round-72 layout, ported in RC10; plot_ace_atlas_element.py draws the earlier element-only version)", "10 s", False),
     ("fig5",   ["ace_mir_aerosol.py"],                   "figures/ace_mir_aerosol.png (Fig. 5), outputs/ace_v52/*", "3 min", False),
     ("null",   ["ace_fullspectrum_retrieval.py"],        "outputs/ace_v52/fullspectrum*.json (Sect. 4.3 null test)", "5 min", False),
     ("roster", ["window_vis_roster_sweep.py"],           "outputs/window_vis_roster_sweep.json (Sect. 3.2 roster variants)", "10 min", True),
@@ -109,6 +109,12 @@ STEPS = [
     ("lattab",  ["adopted_latitude.py", "--table"],       "tables/latitude_scenarios.tex (Table 8 with contiguous latitude intervals, from the archived maps; round 76 item 5)", "s", False),
     ("stable78", ["closure_stability.py"], "outputs/closure_stability.json (all-draw convergence audit and refinement)", "40 min", True),
     ("tabD2",  ["element_closure_table.py"],              "tables/element_closure.tex (Tables D2-D3) from the closure archive", "s", False),
+    # paper 1 rounds 81-97 (manuscript restructured into Sects. 1-9 and Appendices A-M, window option removed; RC10)
+    ("figlat",  ["adopted_latitude.py", "--figure"],      "figures/detectability_2d_mass_contours_adopted.png (Fig. 4, band curves only) redrawn from the archived adopted map", "s", False),
+    ("inj103",  ["inj103_adopted.py"],                    "outputs/inj103_adopted.json (App. M: the 103-hPa injection under the adopted model)", "s", False),
+    ("restored",["restored_results_adopted.py"],          "outputs/restored_results_adopted.json (Sects. 5, 7; Apps. D, K, L: coating, composite, optical-constant perturbations, agglomeration readability and channel choices under the adopted model; reads the shipped profile cache, ~1 h of Mie integrals without it)", "1 min", False),
+    ("outer",   ["outer_elements_gas.py"],                "outputs/outer_elements_gas.json (Sect. 3, App. K: what the 32 outer elements carry, their gas-removal tolerance and a proxy explicit gas model)", "10 s", False),
+    ("norm",    ["silica_layer_normalization.py"],        "outputs/silica_layer_normalization.json (App. B: mass-closure constant kappa and n_p(20 km) per Tg, converged in the altitude grid)", "s", False),
 ]
 
 FAST = [k for k, *_ in STEPS if not [s for s in STEPS if s[0] == k][0][4]]

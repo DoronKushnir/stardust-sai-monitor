@@ -151,7 +151,7 @@ def paper_figure():
     print(f"  post-Hunga Tonga tropical peak: {time[i_ht]}  SAOD525 = {saod_525[i_ht]:.4f}")
     ax.set_xlim(1985, years[-1]); ax.set_ylim(1e-3, 0.5)
     ax.set_xlabel("Year")
-    ax.set_ylabel("Stratospheric AOD at 525 nm")
+    ax.set_ylabel("SAOD at 525 nm")
     ax.grid(True, which="both", alpha=0.25, lw=0.5)
     ax.legend(loc="upper right", frameon=False)
     fig.tight_layout()

@@ -1,0 +1,44 @@
+\begin{table*}[tp]
+\centering\footnotesize
+\caption{Retrieval and diagnostic notation. OD is dimensionless. Mixed optical-depth and extinction rows retain their own units, so a covariance entry has the product of its row and column units. The units of a gain entry are output units divided by input units. Table-specific symbols retain the same definitions in the text.}
+\label{tab:notation_retrieval}
+\begin{tabular}{p{7.0cm}p{5.5cm}p{3.4cm}}
+\toprule
+Quantity & Symbol & Units \\
+\midrule
+Reference SNR of adopted radiometric surrogate & $S_\mathrm{ref}$ & 1 \\
+Attenuated-sample SNR, hardware comparison & $S_\mathrm{att}=\mathcal{T}/\sigma_{\mathcal{T}}$ & 1 \\
+Attenuated SNR of photon-like term alone & $S_{\mathrm{att,rad}}=S_\mathrm{ref}e^{-y/2}$ & 1 \\
+Detector-only SNR & $S_\mathrm{det}$ & 1 \\
+Onion-peeling noise amplification & $g_\mathrm{peel}$ & 1 \\
+Gas-prediction gain row & $\bm h_\mathrm{gas}$ & output/input units \\
+Unit selector row for element $i$ & $\bm u_i$ & 1 \\
+Visible/NIR noise multiplier & $c_\mathrm{vis}$ & 1 \\
+Fractional line-intensity error & $\epsilon_\mathrm{line}$ & 1 \\
+Fractional visible/NIR extinction error & $\epsilon_\mathrm{vis}(\lambda)$, $\epsilon_{\mathrm{vis},k}$ & 1 \\
+Measured discrepancy scatter at element $i$ & $\sigma_{\mathrm{disc},i}$ & OD \\
+Independent per-line intensity scatter & $\sigma_\eta$ & 1 \\
+Line-error covariance; entries & $\mathbf C_\mathrm{line}$; $C_{\mathrm{line},ij}$ & row-unit products \\
+Discrepancy covariance entries & $C_{\mathrm{disc},ij}$ & OD$^2$ \\
+Empirical spectral covariance & $\mathbf C_\mathrm{emp}$ & OD$^2$ \\
+Spectral correlation length & $\ell_\lambda$ & $\mu$m \\
+Empirical prediction error & $\epsilon_{\mathrm{pred},i}$ & OD \\
+Ozone-profile scale & $a_{\mathrm{O}_3}$ & 1 \\
+Empirical slant-to-shell conversion & $c_\mathrm{sh}$ & 1 \\
+Detection significance multiplier & $z_\mathrm{det}$ & 1 \\
+State and nuisance dimensions & $N_\mathrm{state}$, $N_\mathrm{nuis}$ & counts \\
+Channel and spectral-element counts & $N_\mathrm{ch}$, $N_\mathrm{el}$ & counts \\
+Occultations contributing to a floor estimate & $N_\mathrm{occ}$ & count \\
+Soundings contributing to a seasonal statistic & $N_\mathrm{season}$ & count \\
+Spectral resolving power & $R_\mathrm{spec}$ & 1 \\
+Squared multiple correlation with background & $R_\mathrm{bg}^2$ & 1 \\
+Silica/sulfate extinction contrast per burden & $\chi_k=t_k/s_k$ & Tg$^{-1}$ \\
+Element spectral response & $w_i(\lambda)$ & relative response \\
+Normalized spectral-bin weights & $\bm\omega_\mathrm{bin}$ & 1 \\
+Normalized seasonal weights & $\bm\omega_\mathrm{season}$ & 1 \\
+Mass standard deviation for occultation event $e$ & $\sigma_{M,e}$ & Tg \\
+Standard deviations of mass, extinction, transmission & $\sigma(M)$, $\sigma_\alpha$, $\sigma_{\mathcal{T}}$ & Tg, m$^{-1}$, 1 \\
+General retrieved parameter; transpose & $\theta$; $\top$ & parameter units; operator \\
+\bottomrule
+\end{tabular}
+\end{table*}

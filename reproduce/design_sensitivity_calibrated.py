@@ -361,7 +361,7 @@ def plot(arch):
     ax[0, 1].set_title("(b) injected median radius")
     ax[1, 0].set_xlabel("tangent altitude $z$ [km]")
     ax[1, 0].set_title("(c) measurement altitude")
-    ax[1, 1].set_xlabel("visible/NIR noise scale $g$")
+    ax[1, 1].set_xlabel(r"visible/NIR noise scale $c_\mathrm{vis}$")
     ax[1, 1].set_xscale("log", base=2)
     ax[1, 1].set_title("(d) visible/NIR channel noise")
     from matplotlib.ticker import FuncFormatter, FixedLocator, NullFormatter
