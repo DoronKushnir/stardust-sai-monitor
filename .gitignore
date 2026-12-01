@@ -27,3 +27,7 @@ outputs/element_observable_closure_coarse.*
 # Local run evidence, never shipped as evidence of regeneration on another machine.
 outputs/reproduction_run.json
 outputs/reference_comparison.json
+
+# ACE-FTS release extracts: not redistributed, rebuilt locally by fetch/reduce_ace_*.py (fetch/README.md)
+data/ace/v52_subset/
+data/ace/o3_l2_v52/

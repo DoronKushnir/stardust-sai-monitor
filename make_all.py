@@ -10,7 +10,11 @@ Every step is a script in reproduce/; run one directly to see its options.
 --fast reads the archived intermediate results in outputs/ (the state they
 had when the paper was compiled) and redraws every figure and table from
 them.  --full recomputes those archives first, in dependency order, from the
-data in data/.  Steps marked HITRAN need the HITRAN-derived cross-section
+data in data/.  Steps marked ACE read the ACE-FTS v5.2 release extracts
+(data/ace/v52_subset/, data/ace/o3_l2_v52/), which are not shipped: obtain the
+release from the ACE team and run the two fetch/reduce_ace_*.py scripts
+(fetch/README.md).  Without them these steps are skipped and their archived
+results in outputs/ and figures/ are used.  Steps marked HITRAN need the HITRAN-derived cross-section
 cache (data/trace_gases/xsec_cache/), which is shipped for the bands used.
 """
 import argparse, subprocess, sys, time
@@ -117,6 +121,17 @@ STEPS = [
     ("norm",    ["silica_layer_normalization.py"],        "outputs/silica_layer_normalization.json (App. B: mass-closure constant kappa and n_p(20 km) per Tg, converged in the altitude grid)", "s", False),
 ]
 
+# Steps that read the ACE-FTS release extracts, which are not shipped (fetch/README.md).
+NEEDS_ACE = {"fig5", "null", "spike", "ruang", "ash", "floor1", "floor25", "floorc", "nullr", "nulld", "nlrefit"}
+NEEDS_ACE_O3 = {"o3meas"}
+ACE_RESIDUAL = ROOT / "data" / "ace" / "v52_subset" / "residual"
+ACE_O3 = ROOT / "data" / "ace" / "o3_l2_v52" / "o3_profiles_v52.csv.gz"
+
+
+def missing_ace(key):
+    return (key in NEEDS_ACE and not ACE_RESIDUAL.is_dir()) or (key in NEEDS_ACE_O3 and not ACE_O3.exists())
+
+
 FAST = [k for k, *_ in STEPS if not [s for s in STEPS if s[0] == k][0][4]]
 
 
@@ -160,7 +175,8 @@ def main():
     a = ap.parse_args()
     if a.list:
         for k, args, prod, note, heavy in STEPS:
-            print(f"{k:8s} {'FULL ' if heavy else 'fast '} {note:10s} {args[0]:42s} {prod}")
+            ace = "ACE " if k in NEEDS_ACE | NEEDS_ACE_O3 else "    "
+            print(f"{k:8s} {'FULL ' if heavy else 'fast '} {ace}{note:10s} {args[0]:42s} {prod}")
         return
     keys = a.only or ([s[0] for s in STEPS] if a.full else FAST)
     unknown = set(keys)-{s[0] for s in STEPS}
@@ -168,8 +184,12 @@ def main():
         ap.error(f"unknown step(s): {sorted(unknown)}")
     receipt = dict(requested_steps=keys, steps=[], products={},
                    note="Products rewritten by successful steps in this invocation; hashes tie this receipt to current files. Archives not touched are not regenerated.")
-    failed = [s[0] for s in STEPS if s[0] in keys and run(s, receipt) != 0]
-    print("\nDONE" + (f" (failed: {failed})" if failed else ""))
+    skipped = [k for k in keys if missing_ace(k)]
+    for k in skipped:
+        print(f"=== {k}: skipped, the ACE-FTS release extracts are not present (fetch/README.md); the archived result is kept", flush=True)
+    receipt["skipped_no_ace_data"] = skipped
+    failed = [s[0] for s in STEPS if s[0] in keys and s[0] not in skipped and run(s, receipt) != 0]
+    print("\nDONE" + (f" (skipped, no ACE-FTS data: {skipped})" if skipped else "") + (f" (failed: {failed})" if failed else ""))
     sys.exit(1 if failed else 0)
 
 

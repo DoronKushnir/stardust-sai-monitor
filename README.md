@@ -7,12 +7,23 @@ Code, derived data and reproduction scripts for
 > Tech. (in review).
 
 Every figure, table and quoted number in the paper regenerates from this
-repository **without downloading any external data**: the third-party
-datasets the analysis rests on (GloSSAC, ACE-FTS residual spectra, the ACE
+repository. The third-party datasets the analysis rests on (GloSSAC, the ACE
 atlas, HITRAN) are shipped only as the small derived extracts the paper
 actually uses, each documented in `data/PROVENANCE.md`, and the scripts in
 `fetch/` rebuild those extracts from the originals for anyone who wants the
 full chain.
+
+**ACE-FTS data are not redistributed.** The ACE-FTS v5.2 Level-2 release
+(residual spectra and ozone profiles; FRDR, doi:10.20383/103.01245) must be
+obtained from the ACE team with a registered account
+(https://databace.scisat.ca), as the ACE data-user instructions ask. The
+repository ships the occultation lists, the scripts that rebuild the extracts
+from the release (`fetch/README.md`), and the derived products of our analysis
+(`data/ace_floor/`, `data/ace/revision20260909/`, `outputs/ace_v52/`). The
+steps that read the release files (marked ACE in `python make_all.py --list`)
+are skipped when the extracts are absent, and their archived results are
+used. Earlier tags of this repository included the extracts; they were
+removed in December 2026.
 
 ## Install
 
@@ -226,6 +237,9 @@ with the source citations of `data/PROVENANCE.md`.
 
 The RC9 candidate `rc9-round80` adds the comparison/provenance corrections and
 stable chronological ordering of the quick persistence diagnostic. The scientific
-retrieval and its headline sensitivities are unchanged. Publication of the candidate
-and a persistent archive DOI remain pending; historical release notes above do not
-assert a new run of every heavy analysis.
+retrieval and its headline sensitivities are unchanged. The current candidate is `rc10-round97`. A persistent
+archive DOI remains pending; historical release notes above do not assert a new run of
+every heavy analysis.
+
+The Atmospheric Chemistry Experiment (ACE), also known as SCISAT, is a Canadian-led
+mission mainly supported by the Canadian Space Agency.

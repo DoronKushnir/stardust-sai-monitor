@@ -1,4 +1,7 @@
-"""Write the ACE-FTS v5.2 Level-2 ozone-profile extract shipped with this repository.
+"""Write the ACE-FTS v5.2 Level-2 ozone-profile extract read by step o3meas.
+
+The extract is not redistributed with this repository; the 192 occultations it
+holds are listed in data/ace/o3_l2_occultations_v52.txt.
 
 Referee round RC2 (S1) asked for the latitude dependence of the trace-gas floor
 to be established from measured ozone.  reproduce/o3_slant_latitude_measured.py

@@ -1,4 +1,4 @@
-"""Write the ACE-FTS v5.2 residual-spectrum subset shipped with this repository.
+"""Write the ACE-FTS v5.2 residual-spectrum subset that the ACE steps read.
 
 The paper's ACE analyses use the 143 occultations of the curated public
 residual release that fall at 20.1-25.0 N in June-August (the sample of
@@ -15,8 +15,9 @@ package's readers open the .gz files transparently.
     python fetch/reduce_ace_v52.py /path/to/ace_v52
 
 The residual spectra are ACE-FTS data (Bernath et al., 2005; Boone et al.,
-2020); redistribution of this reduced subset is with the ACE team's
-knowledge -- see data/PROVENANCE.md.
+2020).  The subset is not redistributed with this repository: obtain the
+release from the ACE team with a registered account and run this script
+(see fetch/README.md and data/PROVENANCE.md).
 """
 import csv, gzip, sys
 from pathlib import Path

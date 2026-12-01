@@ -17,7 +17,7 @@ from saimon.config import DATA, OUT, OPTICS, GLOSSAC_NC   # noqa: E402
 
 
 def test_layout():
-    for p in [OPTICS / "SiO2_KitamuraPopova.yml", GLOSSAC_NC, DATA / "ace" / "v52_subset" / "occultationlist.csv",
+    for p in [OPTICS / "SiO2_KitamuraPopova.yml", GLOSSAC_NC, DATA / "ace_floor" / "sample.csv", DATA / "ace" / "o3_l2_occultations_v52.txt",
               DATA / "ace_floor" / "w0p1" / "atlas.json", DATA / "trace_gases" / "afgl", OUT / "calibrated_background_thresholds.json"]:
         assert p.exists(), p
 
@@ -100,7 +100,9 @@ def test_c880_archive_anchor():
 
 
 def test_ace_subset_round_trip():
-    import gzip
+    import gzip, pytest
+    if not (ROOT / "data" / "ace" / "v52_subset" / "residual").is_dir():
+        pytest.skip("ACE-FTS release extract not present (not redistributed; fetch/README.md)")
     occ = ROOT / "data" / "ace" / "v52_subset" / "residual" / "sr101445"
     files = sorted(occ.iterdir())
     assert len(files) == 21
@@ -111,9 +113,12 @@ def test_ace_subset_round_trip():
 def test_o3_latitude_measured_extract():
     """RC2 S1: the ACE v5.2 O3 extract carries 192 profiles and the archived slant ratios at 20 km read 0.92/0.94/0.50."""
     import csv, gzip
-    with gzip.open(ROOT / "data" / "ace" / "o3_l2_v52" / "o3_profiles_v52.csv.gz", "rt") as fh:
-        occs = {r["occultation"] for r in csv.DictReader(fh)}
-    assert len(occs) == 192
+    assert len((DATA / "ace" / "o3_l2_occultations_v52.txt").read_text().split()) == 192
+    extract = ROOT / "data" / "ace" / "o3_l2_v52" / "o3_profiles_v52.csv.gz"
+    if extract.exists():       # not redistributed; present only after fetch/reduce_ace_o3_l2.py
+        with gzip.open(extract, "rt") as fh:
+            occs = {r["occultation"] for r in csv.DictReader(fh)}
+        assert len(occs) == 192
     d = json.loads((OUT / "o3_slant_latitude_measured.json").read_text())
     j20 = d["h_tan_km"].index(20.0)
     r = {k: round(v["ratio_median"][j20], 2) for k, v in d["bands"].items()}
@@ -170,7 +175,9 @@ def test_ash_positive_control_archive():
 
 def test_ash_occultations_shipped():
     man = (DATA / "ace" / "ash_lecours2026" / "ash_manifest_v52.txt").read_text().split()
-    assert len(man) == 42 and all((DATA / "ace" / "v52_subset" / "residual" / o).is_dir() for o in man)
+    assert len(man) == 42
+    res = DATA / "ace" / "v52_subset" / "residual"
+    assert not res.is_dir() or all((res / o).is_dir() for o in man)   # extract not redistributed
     assert (OPTICS / "ash_deguine2020" / "calbuco_ash_Deguine_2020.ri").exists()
 
 

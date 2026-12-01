@@ -99,9 +99,10 @@ silica field and orbit sampling.
 
 ## 5. Data (see `data/PROVENANCE.md`)
 
-Nothing shipped is a third-party database. The ACE subset is 143
-occultations of the public v5.2 residual release (with the ACE team's
-knowledge); GloSSAC is a 2-MB slice of the NASA file; the HITRAN-derived
+Nothing shipped is a third-party database. The ACE-FTS v5.2 release
+extracts (143 + 42 occultations of residual spectra, 192 ozone profiles) are
+not redistributed; they are rebuilt from the ACE team's release by
+`fetch/reduce_ace_v52.py` and `fetch/reduce_ace_o3_l2.py`. GloSSAC is a 2-MB slice of the NASA file; the HITRAN-derived
 cross-section grids are our computed products for the paper's bands.
 `fetch/README.md` explains how to rebuild all of them from the originals.
 

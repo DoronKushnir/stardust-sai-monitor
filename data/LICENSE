@@ -5,4 +5,6 @@ are released under the Creative Commons Attribution 4.0 International licence
 They are reductions, extracts or digitizations of third-party sources listed
 in data/PROVENANCE.md; those sources retain their own terms, which must be
 respected and cited when the derived files are reused.  Nothing in data/ is a
-copy of a third-party database.
+copy of a third-party database.  No file of the ACE-FTS release is shipped;
+the ACE-derived products (data/ace_floor/, data/ace/revision20260909/) are
+results of this analysis.
