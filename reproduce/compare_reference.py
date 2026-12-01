@@ -78,6 +78,8 @@ PAIRS = [
     ("outputs/restored_results_adopted.json", "outputs/restored_results_adopted.json"),
     ("outputs/outer_elements_gas.json", "outputs/outer_elements_gas.json"),
     ("outputs/silica_layer_normalization.json", "outputs/silica_layer_normalization.json"),
+    # RC11 (paper 1 rounds 98-106)
+    ("outputs/density_geometry_revisit.json", "outputs/density_geometry_revisit.json"),
 ]
 
 UNIDENTIFIABLE_RC10 = {"/channels/single_element/triplet/six_free/mmin_tg", "/channels/continuum/triplet + 3.8/mmin_tg"}

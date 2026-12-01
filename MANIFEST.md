@@ -8,20 +8,26 @@ provenance), the files it writes, whether `make_all.py --fast` regenerates it
 or only `--full` does, and which of its inputs are themselves derived products
 shipped with the repository.
 
-**Current candidate.** `rc10-round97` builds on `rc9-round80`
-(`5fc91a78cd672dbdcee02d18f40a4f880c191be0`) and matches the restructured
-manuscript (Sects. 1-9, Appendices A-M; the 7.8-9.3 um window option removed).
+**Current candidate.** `rc11-round106` builds on `rc10-round97` and matches the
+manuscript as submitted to arXiv (Sects. 1-9, Appendices A-M). Since RC10 the
+manuscript gained the silica-plus-sulfate curve of the ACE figure, the particle
+densities at the sensitivity, an equatorial-injection case and orbit revisit
+statistics (`density_geometry_revisit.py`, step `dgr`); the detector-survey and
+latitude-scenario tables left the manuscript, and the false-alarm paragraphs
+moved from Sect. 5.3 to the last subsection of Appendix K. No sensitivity
+changed. Commit hashes quoted in older notes predate the history rewrite of
+December 2026 that removed the ACE-FTS release extracts.
 Section 0 maps every figure and table of that manuscript to its producer. The
 numbered sections after it keep the provenance record of earlier candidates
 under the manuscript numbering of their time. The code/data release and
 persistent archive citation are pending publication.
 
-## 0. Manuscript map (RC10)
+## 0. Manuscript map (RC11)
 
 Objects are identified by file name; the TeX labels are in `manuscript_tables/`
-and the manuscript. `manuscript_tables/` holds the 22 tables exactly as the
+and the manuscript. `manuscript_tables/` holds the 20 tables exactly as the
 manuscript inputs them (captions and approximate signs edited by hand after
-generation). For the nine tables with a producer, `tests/test_manuscript_tables.py`
+generation). For the eight tables with a producer, `tests/test_manuscript_tables.py`
 checks that every number of the manuscript table appears, in order, in the
 table the producer writes to `tables/` (the producers still write every
 configuration, including the retired window and diagonal-floor columns).
@@ -48,7 +54,6 @@ configuration, including the retired window and diagonal-floor columns).
 | `element_closure.tex` | App. F | `element_closure_table.py` (`tabD2`) | closure, umodel, gasb76, close76 archives |
 | `error_budget_scenarios.tex` | App. F | TYPED | `uncertainty_model.json` (`models`) |
 | multi-tangent retrieval | App. G | `multitangent_retrieval.py` (`mtan`, FULL) | `multitangent_retrieval.json` |
-| `mir_detectors.tex` | App. H | TYPED (literature) | `radiometric_budget.json` |
 | `radiometric_budget.tex` | App. H | `radiometric_budget_observable.py` (`radobs`) | `radiometric_budget_observable.json` |
 | `scisat_ace_atlas_874.png` | App. I | `plot_ace_atlas_figure.py` (`fig4`) | `element_observable_closure.json`, D-ATLAS, D-XSEC, D-XSEC-FINE |
 | `ace_floor_atlas.png`, `ace_residual_floors.tex` | App. I | `ace_floor/residual_floor_paper1.py` (`tabE1`) | D-FLOOR |
@@ -59,11 +64,16 @@ configuration, including the retired window and diagonal-floor columns).
 | outer elements, gas tolerance | Sect. 3, App. K | `outer_elements_gas.py` (`outer`) | `outer_elements_gas.json` |
 | `materials_comparison.tex` | App. L | TYPED | `materials_primary.json`, `materials_scattering.json`, `restored_results_adopted.json` (`perturbations`) |
 | `materials_farir.tex` | App. L | TYPED | `farir_adopted.json`, `materials_farir_uniaxial*.json` |
-| `latitude_scenarios.tex` | App. M | `adopted_latitude.py --table` (`lattab`) | `adopted_latitude.json` |
+| fixed-level and best-height latitude numbers (in the text since round 101) | Sect. 6, App. M | `adopted_latitude.py --table` (`lattab`) | `adopted_latitude.json` |
 | 103-hPa injection | App. M | `inj103_adopted.py` (`inj103`) | `inj103_adopted.json` |
+| particle densities at the sensitivity (0.111 cm^-3, 27.3 ng m^-3 at 0.119 Tg; 0.093 cm^-3, 23.0 ng m^-3 at 0.1 Tg) | abstract, Sects. 1-2, App. B | `density_geometry_revisit.py` (`dgr`) | `density_geometry_revisit.json` (`densities`) |
+| equatorial injection (+-1 deg, 89 hPa: best bin 0.020-0.044 Tg within 20 deg, below 0.1 Tg 69S-71N, 20.5-km level no better than 0.26 Tg) | Sect. 6, App. M | same | `density_geometry_revisit.json` (`geometry`) |
+| orbit revisit statistics (ISS-like 11,029 occultations per year, 2001 within 20 deg, 18-day return; 70-deg orbit 898 and 1512 poleward of 70 deg) | Sect. 6 | same | `density_geometry_revisit.json` (`revisit`) |
+| false-alarm arithmetic | App. K (last subsection; Sect. 5.3 until round 101) | `false_alarm_trials.py` (`far`) | `false_alarm_trials.txt` |
 
 Tables of earlier candidates that the manuscript no longer inputs:
-`nulltest_conventions.tex` (still written by `tab53`), `ace_control_summary.tex`.
+`nulltest_conventions.tex` (still written by `tab53`), `ace_control_summary.tex`,
+`mir_detectors.tex`, `latitude_scenarios.tex` (still written by `lattab`).
 
 ## Current model and reproduction entry point
 
@@ -107,6 +117,7 @@ Tier (what regenerates the object):
 | **TYPED (table)** | the `.tex` in the manuscript is typed from archive values; no script in this repository writes the table file. The archive and the keys holding each value are given. |
 | **HITRAN** | the step needs the shipped element-resolution cross-section grids `data/trace_gases/xsec_cache/` (96 `.npz`, our computation from HITRAN2020 line lists; RC10 added five H2O node grids and one CO2 single-layer grid for the atlas figure); since round 70 also the 32 line-resolved 0.0025-cm^-1 grids and the four carved line lists (D-XSEC-FINE, D-LINES) of step `closure`, which imports `hapi` (`hitran-api`) for the partition sums only. |
 | **ACE** | the step reads D-ACE143, D-ACE42 or D-ACEO3, which are not shipped. `make_all.py` skips it when the extract is absent, and the archived output (and shipped PNG) is what the reader gets. Steps: `fig5`, `null`, `spike`, `ruang`, `ash`, `o3meas` (fast) and `floor1`, `floor25`, `floorc`, `nullr`, `nulld`, `nlrefit` (FULL). |
+| **LINE** | the step reads D-LINES, which is not shipped. `make_all.py` skips it when the lists are absent and the archived output is what the reader gets; `python fetch/fetch_hitran_lines.py` enables it. Steps: `fpc`, `umodel`, `mprim`, `engine`, `gasb76`, `lattab`, `figlat`, `restored`, `outer` (fast) and `closure`, `cvar`, `gconv`, `robust`, `lat75`, `mtan`, `farad`, `dda`, `close76`, `stable78` (FULL). |
 | **HITRAN-full** | the step needs the untrimmed HITRAN line-list cache `data/trace_gases/hitran_cache/`, which is not shipped (`fetch/build_hitran_cache.py`; hours; hitran.org). |
 
 Input identifiers (all under `data/`; source, reduction and regeneration
@@ -127,8 +138,8 @@ script per directory in `data/PROVENANCE.md`):
 | D-ATLAS | `ace_atlas/Tropics_016-020km.txt.gz`, `Tropics_020-024km.txt.gz` | ACE Atmospheric Atlas (Hughes et al. 2014, public), 950-1300 cm^-1 window by `fetch/reduce_ace_atlas.py` (950-1250 before round 70) |
 | D-XSEC | `trace_gases/xsec_cache/*.npz` (96 grids) | **derived product**: Voigt cross-section grids computed by `saimon.trace_gases` from HITRAN2020 line lists for the paper's bands, gases and (T, P); `fetch/build_hitran_cache.py` |
 | D-XSEC-FINE | `trace_gases/xsec_cache/{o3,n2o,ch4,h2o}_1067_1294_T*_P*_s0.0025.npz` (32 grids, 27 MB) | **derived product** (round 70): line-resolved 0.0025-cm^-1 Voigt grids of the four co-retrieved gases over 1067-1294 cm^-1 at the five budget nodes and at (T_eff, T_eff +- 5 K, P_eff); `fetch/build_finegrid_window.py` from D-LINES |
-| D-LINES | `trace_gases/hitran_cache/cont_{o3,n2o,ch4,h2o}_1042_1319.{data,header}` (10 MB) | HITRAN2020 line lists of the four gases over 1042-1319 cm^-1 (the closure window plus the 25-cm^-1 Voigt wing) in HAPI format, carved from the full-band lists; read directly by `element_observable_closure.py` (positions, intensities, widths, lower-state energies, uncertainty codes, source references) |
-| D-TG | `trace_gases/{afgl,mpi_mainz,mt_ckd,cfc_xsec,pseudolines,hitran_mw}/` | AFGL profiles, MPI-Mainz UV/Vis, MT_CKD H2O continuum, HITRAN CFC `.xsc`, ClONO2 pseudo-lines, molecule metadata; file copies |
+| D-LINES | `trace_gases/hitran_cache/cont_{o3,n2o,ch4,h2o}_1042_1319.{data,header}` | HITRAN2020 line lists of the four gases over 1042-1319 cm^-1; **not shipped** since RC11, downloaded by `fetch/fetch_hitran_lines.py` (a minute) and verified against `fetch/hitran_lines.sha256` |
+| D-TG | `trace_gases/{afgl,mpi_mainz,mt_ckd,cfc_xsec,pseudolines}/` | AFGL profiles, MPI-Mainz UV/Vis, MT_CKD H2O continuum, HITRAN CFC `.xsc`, ClONO2 pseudo-lines, molecule metadata; file copies |
 | D-DIG | `digitized/Segev2026_Fig2b.csv`, `Segev2026_CDF_best.xlsx`, `Wrana2021_Fig2a.csv`, `Wrana2021_Fig3.csv`, `Lederer2026_Fig2_massfraction.csv` | digitized / author-provided tables |
 | D-MOD | `models/Silica_05_no_coagulation_with2D.nc` | Lederer et al. (2026) 2-D transport-model field, +-41 deg / 51 hPa injection |
 | D-LEC | `ace/ash_lecours2026/{ash-sulfate_missionwide,data_pcc,data_calbuco}.txt`, `README.md`; `ash_manifest_v52.txt` (ours) | Lecours, Boone & Bernath (2026), Zenodo doi:10.5281/zenodo.21479502 |

@@ -14,7 +14,9 @@ data in data/.  Steps marked ACE read the ACE-FTS v5.2 release extracts
 (data/ace/v52_subset/, data/ace/o3_l2_v52/), which are not shipped: obtain the
 release from the ACE team and run the two fetch/reduce_ace_*.py scripts
 (fetch/README.md).  Without them these steps are skipped and their archived
-results in outputs/ and figures/ are used.  Steps marked HITRAN need the HITRAN-derived cross-section
+results in outputs/ and figures/ are used.  Steps marked LINE read the HITRAN
+line lists of the 1042-1319 cm^-1 window, also not shipped: run
+python fetch/fetch_hitran_lines.py (a minute) to enable them.  Steps marked HITRAN need the HITRAN-derived cross-section
 cache (data/trace_gases/xsec_cache/), which is shipped for the bands used.
 """
 import argparse, subprocess, sys, time
@@ -119,17 +121,27 @@ STEPS = [
     ("restored",["restored_results_adopted.py"],          "outputs/restored_results_adopted.json (Sects. 5, 7; Apps. D, K, L: coating, composite, optical-constant perturbations, agglomeration readability and channel choices under the adopted model; reads the shipped profile cache, ~1 h of Mie integrals without it)", "1 min", False),
     ("outer",   ["outer_elements_gas.py"],                "outputs/outer_elements_gas.json (Sect. 3, App. K: what the 32 outer elements carry, their gas-removal tolerance and a proxy explicit gas model)", "10 s", False),
     ("norm",    ["silica_layer_normalization.py"],        "outputs/silica_layer_normalization.json (App. B: mass-closure constant kappa and n_p(20 km) per Tg, converged in the altitude grid)", "s", False),
+    ("dgr",     ["density_geometry_revisit.py"],          "outputs/density_geometry_revisit.json, figures/injection_geometry.png (abstract, Sects. 1-2 and 6, App. M: particle densities at the sensitivity, equatorial injection, orbit revisit statistics; round 101)", "20 s", False),
 ]
 
 # Steps that read the ACE-FTS release extracts, which are not shipped (fetch/README.md).
 NEEDS_ACE = {"fig5", "null", "spike", "ruang", "ash", "floor1", "floor25", "floorc", "nullr", "nulld", "nlrefit"}
 NEEDS_ACE_O3 = {"o3meas"}
+# Steps that read the HITRAN line lists of the 1042-1319 cm^-1 window (the adopted-model engine and the
+# closure family), which are not shipped: python fetch/fetch_hitran_lines.py downloads them in a minute.
+NEEDS_LINES = {"fpc", "umodel", "mprim", "engine", "gasb76", "lattab", "figlat", "restored", "outer",
+               "closure", "cvar", "gconv", "robust", "lat75", "mtan", "farad", "dda", "close76", "stable78"}
+LINES = [ROOT / "data" / "trace_gases" / "hitran_cache" / f"cont_{g}_1042_1319.data" for g in ("o3", "n2o", "ch4", "h2o")]
 ACE_RESIDUAL = ROOT / "data" / "ace" / "v52_subset" / "residual"
 ACE_O3 = ROOT / "data" / "ace" / "o3_l2_v52" / "o3_profiles_v52.csv.gz"
 
 
 def missing_ace(key):
     return (key in NEEDS_ACE and not ACE_RESIDUAL.is_dir()) or (key in NEEDS_ACE_O3 and not ACE_O3.exists())
+
+
+def missing_lines(key):
+    return key in NEEDS_LINES and not all(f.exists() and f.stat().st_size > 0 for f in LINES)
 
 
 FAST = [k for k, *_ in STEPS if not [s for s in STEPS if s[0] == k][0][4]]
@@ -175,7 +187,7 @@ def main():
     a = ap.parse_args()
     if a.list:
         for k, args, prod, note, heavy in STEPS:
-            ace = "ACE " if k in NEEDS_ACE | NEEDS_ACE_O3 else "    "
+            ace = "ACE " if k in NEEDS_ACE | NEEDS_ACE_O3 else "LINE" if k in NEEDS_LINES else "    "
             print(f"{k:8s} {'FULL ' if heavy else 'fast '} {ace}{note:10s} {args[0]:42s} {prod}")
         return
     keys = a.only or ([s[0] for s in STEPS] if a.full else FAST)
@@ -188,8 +200,13 @@ def main():
     for k in skipped:
         print(f"=== {k}: skipped, the ACE-FTS release extracts are not present (fetch/README.md); the archived result is kept", flush=True)
     receipt["skipped_no_ace_data"] = skipped
-    failed = [s[0] for s in STEPS if s[0] in keys and s[0] not in skipped and run(s, receipt) != 0]
-    print("\nDONE" + (f" (skipped, no ACE-FTS data: {skipped})" if skipped else "") + (f" (failed: {failed})" if failed else ""))
+    nolines = [k for k in keys if missing_lines(k) and k not in skipped]
+    for k in nolines:
+        print(f"=== {k}: skipped, the HITRAN line lists are not present (python fetch/fetch_hitran_lines.py); the archived result is kept", flush=True)
+    receipt["skipped_no_hitran_lines"] = nolines
+    failed = [s[0] for s in STEPS if s[0] in keys and s[0] not in skipped + nolines and run(s, receipt) != 0]
+    print("\nDONE" + (f" (skipped, no ACE-FTS data: {skipped})" if skipped else "")
+          + (f" (skipped, no HITRAN line lists: {nolines})" if nolines else "") + (f" (failed: {failed})" if failed else ""))
     sys.exit(1 if failed else 0)
 
 

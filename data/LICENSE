@@ -1,10 +1,24 @@
-The derived data files in this directory (data/) and the figures in figures/
-are released under the Creative Commons Attribution 4.0 International licence
-(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+Licence of the files under data/, outputs/, reference_outputs/, tables/,
+manuscript_tables/ and figures/
+======================================================================
 
-They are reductions, extracts or digitizations of third-party sources listed
-in data/PROVENANCE.md; those sources retain their own terms, which must be
-respected and cited when the derived files are reused.  Nothing in data/ is a
-copy of a third-party database.  No file of the ACE-FTS release is shipped;
-the ACE-derived products (data/ace_floor/, data/ace/revision20260909/) are
-results of this analysis.
+1. Our own products
+-------------------
+The results of this study are released under the Creative Commons Attribution
+4.0 International licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+These are the analysis archives (outputs/, reference_outputs/), the tables and
+figures, the ACE-derived analysis products (data/ace_floor/,
+data/ace/revision20260909/), the computed cross-section grids
+(data/trace_gases/xsec_cache/), the transport-model field (data/models/) and
+the digitizations (data/digitized/).
+
+2. Third-party files
+--------------------
+Files that are copies or extracts of third-party sources are NOT relicensed.
+They stay under the terms of their source, listed file by file in
+data/THIRD_PARTY.md, and the source must be cited when they are reused.
+
+3. Not shipped
+--------------
+No file of the ACE-FTS Level-2 release and no HITRAN line list is shipped.
+fetch/README.md explains how to obtain them.

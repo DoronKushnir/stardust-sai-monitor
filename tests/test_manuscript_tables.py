@@ -18,7 +18,7 @@ from saimon.texmarkers import strip_markers
 
 ROOT = Path(__file__).resolve().parents[1]
 GENERATED = ["ace_residual_floors", "altitude_scan", "element_closure", "element_width_scan",
-             "latitude_scenarios", "optical_constants_provenance", "radiometric_budget",
+             "optical_constants_provenance", "radiometric_budget",
              "robust_summary", "sage3_level2_errors"]
 LABELS = {"element_closure": {"7.8", "9.3"}}
 NUM = re.compile(r"(?<![A-Za-z{\\])\d+(?:\.\d+)?(?:\\times10\^\{?-?\d+\}?)?")

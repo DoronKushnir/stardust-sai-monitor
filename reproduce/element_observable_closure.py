@@ -280,6 +280,8 @@ MOL = {"o3": (3, 1, 47.998), "n2o": (4, 1, 44.013), "ch4": (6, 1, 16.043), "h2o"
 
 def load_lines(gas):
     fn = ROOT / f"data/trace_gases/hitran_cache/cont_{gas}_1042_1319.data"
+    if not fn.exists():
+        raise FileNotFoundError(f"{fn} is missing: HITRAN line lists are not shipped; run python fetch/fetch_hitran_lines.py")
     rec = []
     with open(fn) as f:
         for line in f:

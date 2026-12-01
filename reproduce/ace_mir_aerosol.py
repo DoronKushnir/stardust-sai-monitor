@@ -900,6 +900,12 @@ def main():
     g_sil, tau_sil = model_silica_slant_od(SILICA_COMPARE_TG, htan_km=20.0)
     ax.plot(1e4 / g_sil, tau_sil, lw=2.4, color="tab:blue",
             label=f"silica, {SILICA_COMPARE_TG:g} Tg (20 km tangent)")
+    # round 101 (Mark Schoeberl): the undisturbed-epoch model plus the silica signal, so that the
+    # silica is seen on top of the sulfate background rather than beneath it
+    o_s = np.argsort(g_sil)
+    sil_on = np.interp(1e4 / wlM, g_sil[o_s], tau_sil[o_s], left=np.nan, right=np.nan)
+    ax.plot(wlM, np.where(np.isfinite(ens["q"]["tau"]), ens["q"]["model"] + sil_on, np.nan), lw=2.4, ls="-",  # round 102 (Doron): own colour and a solid line, apart from the dashed/dotted models
+            color="tab:green", label=f"2016.5-2018.5 model + {SILICA_COMPARE_TG:g} Tg silica")
     el_s = (g_sil >= BANDS["874"][0]) & (g_sil <= BANDS["874"][1])
     print(f"{SILICA_COMPARE_TG:g}-Tg silica slant OD at the {SILICA_UM:g} um element, "
           f"20 km tangent: {float(np.mean(tau_sil[el_s])):.4f} (peak "
@@ -911,8 +917,8 @@ def main():
     ax.set_title(f"(b) Composites and decomposition, {SILICA_UM:.2f} $\\mu$m region",
                  fontsize=15)
     ax.set_xlim(8.0, 9.5)   # match the atlas figure scisat_ace_atlas_874
-    ax.set_ylim(0.0, 0.15)
-    ax.legend(fontsize=12, loc="upper right")   # round 27: clear of silica
+    ax.set_ylim(0.0, 0.20)                      # round 101: room for the model + silica curve under the legend
+    ax.legend(fontsize=10.5, loc="upper center", ncol=2)
     ax.grid(alpha=0.3)
 
     # (c) profiles against the anchor-constrained model of panels (a)/(b)

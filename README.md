@@ -25,6 +25,15 @@ are skipped when the extracts are absent, and their archived results are
 used. Earlier tags of this repository included the extracts; they were
 removed in December 2026.
 
+**HITRAN line lists are not redistributed either.** The adopted-model engine
+and the closure steps read the HITRAN2020 lines of four gases between 1042 and
+1319 cm⁻¹. `python fetch/fetch_hitran_lines.py` downloads them in about a
+minute and checks them against the hashes of the lists the paper used. Without
+them these steps (marked LINE) are skipped and their archived results are
+used. The cross-section grids computed from HITRAN are shipped.
+
+Third-party files keep the terms of their sources (`data/THIRD_PARTY.md`).
+
 ## Install
 
 ```bash
@@ -228,16 +237,27 @@ seasonal false-alarm rates or detection probabilities.
   step `fig4`); `manuscript_tables/` with the tables as the manuscript inputs them
   and `tests/test_manuscript_tables.py`. `MANIFEST.md` Sect. 0 maps the current
   manuscript. Tag `rc10-round97`.
+* **RC11 (manuscript as submitted to arXiv, December 2026).** The ACE figure
+  gained the sulfate-plus-silica curve (`ace_mir_aerosol.py`); new step `dgr`
+  (`density_geometry_revisit.py`: particle densities at the sensitivity, an
+  equatorial-injection case from the same transport file, orbit revisit
+  statistics); `manuscript_tables/` updated (20 tables; the detector survey
+  and the latitude-scenario table left the manuscript). The ACE-FTS release
+  extracts and the raw HITRAN line lists are no longer shipped (see below and
+  `data/THIRD_PARTY.md`); the history was rewritten to remove the ACE-FTS
+  extracts, so commit hashes quoted in earlier notes no longer resolve. No
+  sensitivity changed. Tag `rc11-round106`.
 
 ## Licence
 
-Code: MIT (`LICENSE`). Derived data and figures: CC BY 4.0 (`data/LICENSE`),
-with the source citations of `data/PROVENANCE.md`.
+Code: MIT (`LICENSE`). Our own data products, tables and figures: CC BY 4.0
+(`data/LICENSE`). Third-party files keep the terms of their sources, listed file
+by file in `data/THIRD_PARTY.md`, with the citations of `data/PROVENANCE.md`.
 
 
 The RC9 candidate `rc9-round80` adds the comparison/provenance corrections and
 stable chronological ordering of the quick persistence diagnostic. The scientific
-retrieval and its headline sensitivities are unchanged. The current candidate is `rc10-round97`. A persistent
+retrieval and its headline sensitivities are unchanged. The current candidate is `rc11-round106`. A persistent
 archive DOI remains pending; historical release notes above do not assert a new run of
 every heavy analysis.
 
