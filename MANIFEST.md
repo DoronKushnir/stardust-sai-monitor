@@ -8,7 +8,8 @@ provenance), the files it writes, whether `make_all.py --fast` regenerates it
 or only `--full` does, and which of its inputs are themselves derived products
 shipped with the repository.
 
-**Current candidate.** `rc11-round106` builds on `rc10-round97` and matches the
+**Current candidate.** `rc12-round109` (Zenodo doi:10.5281/zenodo.24723226) adds the
+injection-point markers of the latitude figure to `rc11-round106`, which builds on `rc10-round97` and matches the
 manuscript as submitted to arXiv (Sects. 1-9, Appendices A-M). Since RC10 the
 manuscript gained the silica-plus-sulfate curve of the ACE figure, the particle
 densities at the sensitivity, an equatorial-injection case and orbit revisit
@@ -19,8 +20,8 @@ changed. Commit hashes quoted in older notes predate the history rewrite of
 December 2026 that removed the ACE-FTS release extracts.
 Section 0 maps every figure and table of that manuscript to its producer. The
 numbered sections after it keep the provenance record of earlier candidates
-under the manuscript numbering of their time. The code/data release and
-persistent archive citation are pending publication.
+under the manuscript numbering of their time. The archive is deposited at Zenodo
+(doi:10.5281/zenodo.24723226, reserved; it resolves once the deposit is published).
 
 ## 0. Manuscript map (RC11)
 
@@ -103,7 +104,7 @@ contribution is 0.563e-3 OD, and the input marginal SD is 0.346e-3 OD.
 Use file names and TeX labels to identify objects; manuscript numbering can
 change when tables are added. The immutable preceding public release is
 `rc9-round80`; RC10 (`rc10-round97`) adds the restructured manuscript (Sect. 15).
-A persistent Zenodo deposit and final submission metadata remain pending.
+The Zenodo deposit is doi:10.5281/zenodo.24723226.
 
 ## 1. Vocabulary
 
@@ -399,10 +400,9 @@ line-list download itself.
 
 ## 8. Persistent archive
 
-* **Zenodo deposit**: pending. No resolving DOI has been supplied. The deposit should capture the tagged release of this
-  repository at the tag the paper's Code and data availability statement
-  names (the RC8 release when published); the statement
-  will cite the DOI once the deposit is made. The deposit will contain the repository tree (code, `data/`,
+* **Zenodo deposit**: doi:10.5281/zenodo.24723226 (reserved December 2026; it resolves once published). The deposit
+  captures the tagged release of this repository at the tag the paper's Code and data availability statement
+  names (`rc12-round109`). The deposit will contain the repository tree (code, `data/`,
   `outputs/`, `figures/`, `tables/`, `reference_outputs/`) with this
   manifest and `CHECKSUMS.sha256`.
 * **Licences**: code MIT (`LICENSE`, Doron Kushnir, Stardust Solutions

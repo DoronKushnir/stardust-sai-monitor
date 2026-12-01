@@ -324,12 +324,20 @@ def plot(maps, save, ra):
     pc = ax.pcolormesh(lat, zlev, conc.T, cmap="Greys", shading="nearest")
     cb = fig.colorbar(pc, ax=ax, pad=0.015, fraction=0.04); cb.set_label("silica [$\\mu$g m$^{-3}$ per Tg]", fontsize=9)
     cs = ax.contour(lat, zlev, m_base.T, levels=CONTOURS_TG, colors="red", linewidths=1.2)
-    ax.clabel(cs, fmt=lambda v: f"{v:g} Tg", fontsize=8)
+    # round 109 (Doron): labels placed by hand, clear of the injection-point stars; the small 0.03-Tg contour at the
+    # northern core is labelled with a leader line
+    ax.clabel(cs, levels=[v for v in CONTOURS_TG if v > 0.03], fmt=lambda v: f"{v:g} Tg", fontsize=8,
+              manual=[(-18.0, 19.0), (22.0, 19.6), (-62.0, 16.2), (-40.0, 14.2), (0.0, 17.7), (0.0, 23.3), (0.0, 24.7)])
+    ax.annotate("0.03 Tg", xy=(45.5, 20.45), xytext=(57.0, 23.3), color="red", fontsize=8, ha="left", va="center",
+                arrowprops=dict(arrowstyle="-", color="red", lw=0.8, shrinkA=1, shrinkB=0))
     plt.rcParams["hatch.color"] = "0.35"
     ax.contourf(lat, zlev, save["q_obsc"].T, levels=[0.1, 0.5, 0.9, 1.0001], colors="none", hatches=["..", "//", "xx"])
     show = mb_base < 5.0
     ax.plot(np.where(show, lat, np.nan), zb_base, color="black", lw=1.2, ls="--", label="optimal tangent altitude")
     ax.axhline(float(zlev[ilev20]), color="black", lw=0.9, ls=":", label="20.5-km level (51 hPa)")
+    # round 109 (Doron): the two injection points (+-41 deg, 51 hPa) as blue stars
+    ax.plot([-41.0, 41.0], [float(zlev[ilev20])] * 2, ls="none", marker="*", ms=13, color="blue", mec="white", mew=0.6, zorder=6,
+            label="injection points")
     ax.set_ylim(10, 30); ax.set_xlim(-80, 80); ax.set_ylabel("Altitude [km]")
     handles, labels = ax.get_legend_handles_labels()
     handles += [Line2D([0], [0], color="red", lw=1.2), Patch(facecolor="none", edgecolor="0.35", hatch="//")]

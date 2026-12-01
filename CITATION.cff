@@ -8,7 +8,8 @@ authors:
     affiliation: "Stardust Labs, Ness Ziona, Israel"
 repository-code: "https://github.com/DoronKushnir/stardust-sai-monitor"
 license: MIT
-version: rc11-round106
+version: rc12-round109
+doi: 10.5281/zenodo.24723226
 date-released: "2026-12-01"
 preferred-citation:
   type: article

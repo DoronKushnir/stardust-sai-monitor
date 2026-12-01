@@ -247,6 +247,9 @@ seasonal false-alarm rates or detection probabilities.
   `data/THIRD_PARTY.md`); the history was rewritten to remove the ACE-FTS
   extracts, so commit hashes quoted in earlier notes no longer resolve. No
   sensitivity changed. Tag `rc11-round106`.
+* **RC12 (December 2026).** The latitude figure marks the two injection points
+  (`adopted_latitude.py --figure`); citation metadata and the archive DOI added.
+  Tag `rc12-round109`.
 
 ## Licence
 
@@ -257,8 +260,8 @@ by file in `data/THIRD_PARTY.md`, with the citations of `data/PROVENANCE.md`.
 
 The RC9 candidate `rc9-round80` adds the comparison/provenance corrections and
 stable chronological ordering of the quick persistence diagnostic. The scientific
-retrieval and its headline sensitivities are unchanged. The current candidate is `rc11-round106`. A persistent
-archive DOI remains pending; historical release notes above do not assert a new run of
+retrieval and its headline sensitivities are unchanged. The current candidate is `rc12-round109`, archived at Zenodo,
+https://doi.org/10.5281/zenodo.24723226; historical release notes above do not assert a new run of
 every heavy analysis.
 
 The Atmospheric Chemistry Experiment (ACE), also known as SCISAT, is a Canadian-led
