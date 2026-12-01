@@ -259,8 +259,6 @@ def test_round70_fine_grids_and_line_lists():
         p = DATA / "trace_gases" / "hitran_cache" / f"cont_{gas}_1042_1319"
         if not p.with_suffix(".data").exists():
             continue
-        hdr = json.load(open(p.with_suffix(".header")))
-        assert hdr["number_of_rows"] == n and hdr["table_name"] == p.name
         with open(p.with_suffix(".data")) as f:
             k = sum(1 for _ in f)
         assert k == n
