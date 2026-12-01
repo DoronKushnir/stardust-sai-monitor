@@ -1,7 +1,7 @@
 # Manifest: every paper object, its inputs, command, output and tier
 
 For Kushnir et al. (2026), *Design of a dedicated solar-occultation satellite
-for monitoring stratospheric aerosol injection*, Atmos. Meas. Tech. (in
+for monitoring stratospheric solid aerosol injection*, Atmos. Meas. Tech. (in
 review). This file links each figure, table and quoted number of the paper to
 the script that produces it, the shipped inputs it reads (with their
 provenance), the files it writes, whether `make_all.py --fast` regenerates it

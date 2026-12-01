@@ -1,7 +1,7 @@
 {
-  "title": "stardust-sai-monitor: code and derived data for 'Design of a dedicated solar-occultation satellite for monitoring stratospheric aerosol injection'",
+  "title": "stardust-sai-monitor: code and derived data for 'Design of a dedicated solar-occultation satellite for monitoring stratospheric solid aerosol injection'",
   "upload_type": "software",
-  "description": "Retrieval pipeline, analysis scripts and derived data behind every figure, table and quoted number of Kushnir et al., 'Design of a dedicated solar-occultation satellite for monitoring stratospheric aerosol injection' (submitted to Atmospheric Measurement Techniques). Code: MIT licence. Our own data products, tables and figures: CC BY 4.0. Third-party files keep the terms of their sources (data/THIRD_PARTY.md). ACE-FTS Level-2 release files and HITRAN line lists are not included; the fetch/ scripts rebuild them from the original sources.",
+  "description": "Retrieval pipeline, analysis scripts and derived data behind every figure, table and quoted number of Kushnir et al., 'Design of a dedicated solar-occultation satellite for monitoring stratospheric solid aerosol injection' (submitted to Atmospheric Measurement Techniques). Code: MIT licence. Our own data products, tables and figures: CC BY 4.0. Third-party files keep the terms of their sources (data/THIRD_PARTY.md). ACE-FTS Level-2 release files and HITRAN line lists are not included; the fetch/ scripts rebuild them from the original sources.",
   "creators": [{"name": "Kushnir, Doron", "affiliation": "Stardust Labs, Ness Ziona, Israel"}],
   "license": "MIT",
   "keywords": ["stratospheric aerosol injection", "solar occultation", "aerosol retrieval", "ACE-FTS", "mid-infrared"],

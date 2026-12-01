@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite the paper and this archive."
-title: "stardust-sai-monitor: retrieval pipeline, analysis scripts and derived data for 'Design of a dedicated solar-occultation satellite for monitoring stratospheric aerosol injection'"
+title: "stardust-sai-monitor: retrieval pipeline, analysis scripts and derived data for 'Design of a dedicated solar-occultation satellite for monitoring stratospheric solid aerosol injection'"
 type: software
 authors:
   - family-names: Kushnir
@@ -13,7 +13,7 @@ doi: 10.5281/zenodo.24723226
 date-released: "2026-12-01"
 preferred-citation:
   type: article
-  title: "Design of a dedicated solar-occultation satellite for monitoring stratospheric aerosol injection"
+  title: "Design of a dedicated solar-occultation satellite for monitoring stratospheric solid aerosol injection"
   authors:
     - family-names: Kushnir
       given-names: Doron

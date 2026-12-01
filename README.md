@@ -3,7 +3,7 @@
 Code, derived data and reproduction scripts for
 
 > Kushnir, D. et al. (2026), *Design of a dedicated solar-occultation
-> satellite for monitoring stratospheric aerosol injection*, Atmos. Meas.
+> satellite for monitoring stratospheric solid aerosol injection*, Atmos. Meas.
 > Tech. (in review).
 
 Every figure, table and quoted number in the paper regenerates from this
