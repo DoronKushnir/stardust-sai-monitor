@@ -439,6 +439,24 @@ def cfc_cross_section(name: str, wavelengths_m: np.ndarray,
 # ---------------------------------------------------------------------------
 # Representative (T, P) for the column and column-density helper
 # ---------------------------------------------------------------------------
+def _profile_above(altitude_m, alt_min_m, *profiles):
+    """Altitude grid and profiles restricted to z >= alt_min_m, with a node inserted at alt_min_m
+    (linear interpolation) when it is not a grid point.
+
+    Masking a profile to zero below alt_min_m and integrating over the whole grid adds the trapezoid
+    between the first kept node and its zeroed neighbour, half a grid cell too much below the cut
+    (found in Paper 2, round 51).  Integrating on this restricted grid has no such excess.
+    """
+    z = np.asarray(altitude_m, float)
+    keep = z >= alt_min_m
+    zz = z[keep]
+    out = [np.asarray(p, float)[keep] for p in profiles]
+    if keep.any() and (~keep).any() and zz[0] > alt_min_m:
+        out = [np.concatenate(([np.interp(alt_min_m, z, np.asarray(p, float))], q)) for p, q in zip(profiles, out)]
+        zz = np.concatenate(([alt_min_m], zz))
+    return (zz, *out)
+
+
 def representative_tp(altitude_m: np.ndarray,
                       n_gas_m3: np.ndarray,
                       pressure_pa: np.ndarray,
@@ -453,13 +471,12 @@ def representative_tp(altitude_m: np.ndarray,
 
     Returns (T_rep [K], P_rep [Pa], column [m^-2]).
     """
-    altitude_m = np.asarray(altitude_m, float)
-    w = np.where(altitude_m >= alt_min_m, np.asarray(n_gas_m3, float), 0.0)
-    column = np.trapezoid(w, altitude_m)               # molecules m^-2
+    z, w, t, p = _profile_above(altitude_m, alt_min_m, n_gas_m3, temperature_k, pressure_pa)
+    column = np.trapezoid(w, z) if len(z) > 1 else 0.0  # molecules m^-2, integrated from alt_min_m exactly
     if column <= 0:
         return float(np.mean(temperature_k)), float(np.mean(pressure_pa)), 0.0
-    t_rep = float(np.trapezoid(w * temperature_k, altitude_m) / column)
-    p_rep = float(np.trapezoid(w * pressure_pa, altitude_m) / column)
+    t_rep = float(np.trapezoid(w * t, z) / column)
+    p_rep = float(np.trapezoid(w * p, z) / column)
     return t_rep, p_rep, column
 
 
@@ -652,8 +669,8 @@ def gas_column_od(gas: str,
         n_air = np.asarray(pressure_pa, float) / (1.380649e-23 * np.asarray(temperature_k, float))
         vmr_prof = np.divide(np.asarray(n_gas_m3, float), n_air,
                              out=np.zeros_like(n_air), where=n_air > 0)
-        w = np.where(np.asarray(altitude_m, float) >= alt_min_m, np.asarray(n_gas_m3, float), 0.0)
-        vmr_h2o = float(np.trapezoid(w * vmr_prof, altitude_m) / column) if column > 0 else 0.0
+        z, w, v = _profile_above(altitude_m, alt_min_m, n_gas_m3, vmr_prof)
+        vmr_h2o = float(np.trapezoid(w * v, z) / column) if column > 0 else 0.0
     sigma = gas_total_cross_section(gas, wavelengths_m, t_rep, p_rep, vmr_h2o)
     return sigma * column
 
