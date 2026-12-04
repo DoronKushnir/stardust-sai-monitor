@@ -10,11 +10,12 @@ every residual spectrum with tangent height in three 1-km bins around 20.5 km, f
 
 Three parameter sets, the silica amplitude always fitted, each with a constant:
   five  [A_bg, dr_f, ds_f, M_sil, const]: one amplitude on the calibrated background (fine + coarse at the calibrated
-        share) and the two fine-mode size parameters.  The five-parameter variant quoted in Appendix M.
+        share) and the two fine-mode size parameters.  Quoted in Appendix M up to round 116.
   std   [A_f, A_c, dr_f, ds_f, M_sil, const]
-  full  [A_f, A_c, dr_f, ds_f, dr_c, ds_c, M_sil, const]: the fit of Sect. 4.3.
-The silica column is the reference layer per Tg viewed at the 20-km tangent ("t20", the convention of the quoted
-numbers) or at the tangent height of the spectrum ("phys").  The statistic is the robust scatter of the fitted mass
+  full  [A_f, A_c, dr_f, ds_f, dr_c, ds_c, M_sil, const]: the fit of Sect. 4.3.  Quoted in Appendix M since round 117.
+The silica column is the reference layer per Tg viewed at the 20-km tangent ("t20") or at the tangent height of the
+spectrum ("phys", the slant-fit convention of Sect. 4.3 and of the quoted numbers; on the tropical set it reproduces
+the 0.025 Tg of ace_fullspectrum_retrieval.py).  The statistic is the robust scatter of the fitted mass
 over the spectra of a bin, 1.4826 MAD, in Tg of the reference layer.
 
 History: the values of rounds <= 114 (0.020 / 0.020 / 0.029 Tg at 20.5 km) came from an August 2026 version of this
@@ -145,9 +146,12 @@ def main():
         b = S["bins"]["20.5"]
         print(f"{which:9s} ({label}): {n_occ} occultations, {b['n_spectra']} spectra at 20-21 km; sigma(M) [Tg], t20: "
               + ", ".join(f"{tag} {b[tag + '_t20']['sigma_emp']:.4f} (formal {b[tag + '_t20']['sigma_formal']:.4f})" for tag in VARIANTS))
-    q = {s: res["sets"][s]["bins"]["20.5"]["five_t20"]["sigma_emp"] for s in SETS}
-    res["quoted"] = dict(sigma_five_t20_20p5km_tg=q, nhmid_over_tropical=q["nhmid"] / q["tropical"], ant_over_tropical=q["ant"] / q["tropical"],
-                         note="Appendix M: five-parameter variant, layer viewed at 20 km, spectra at 20-21 km")
+    q = {s: res["sets"][s]["bins"]["20.5"]["full_phys"]["sigma_emp"] for s in SETS}
+    q5 = {s: res["sets"][s]["bins"]["20.5"]["five_t20"]["sigma_emp"] for s in SETS}
+    res["quoted"] = dict(sigma_full_phys_20p5km_tg=q, nhmid_over_tropical=q["nhmid"] / q["tropical"], ant_over_tropical=q["ant"] / q["tropical"],
+                         note="Appendix M (round 117): eight-parameter fit of Sect. 4.3, slant-fit convention, spectra at 20-21 km",
+                         sigma_five_t20_20p5km_tg=q5,
+                         note_five="five-parameter variant, layer viewed at 20 km; quoted in round 116 only")
     afr.OUT.mkdir(parents=True, exist_ok=True)
     json.dump(res, open(OUT_JSON, "w"), indent=1)
     with open(OUT_CSV, "w", newline="") as f:

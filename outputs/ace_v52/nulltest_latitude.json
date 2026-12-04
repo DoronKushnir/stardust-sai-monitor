@@ -461,13 +461,19 @@
   }
  },
  "quoted": {
+  "sigma_full_phys_20p5km_tg": {
+   "tropical": 0.02535737857346555,
+   "nhmid": 0.016966843995391768,
+   "ant": 0.017066570526343548
+  },
+  "nhmid_over_tropical": 0.6691087545282067,
+  "ant_over_tropical": 0.6730415952460613,
+  "note": "Appendix M (round 117): eight-parameter fit of Sect. 4.3, slant-fit convention, spectra at 20-21 km",
   "sigma_five_t20_20p5km_tg": {
    "tropical": 0.016649610730784536,
    "nhmid": 0.01211557425625108,
    "ant": 0.02730464530188822
   },
-  "nhmid_over_tropical": 0.7276791302904047,
-  "ant_over_tropical": 1.6399569781774481,
-  "note": "Appendix M: five-parameter variant, layer viewed at 20 km, spectra at 20-21 km"
+  "note_five": "five-parameter variant, layer viewed at 20 km; quoted in round 116 only"
  }
 }

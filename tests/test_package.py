@@ -438,8 +438,8 @@ def test_round115_archives():
     k = json.load(open(OUT / "ksweep_scaling.json"))
     assert abs(k["coefficient_tg"] - 6.39) < 0.02 and abs(k["mmin_100_channels_tg"] - 0.639) < 0.002      # App. D
     assert abs(k["one_minus_R2_at_16"] - 7.5e-5) < 1e-6
-    q = json.load(open(OUT / "ace_v52" / "nulltest_latitude.json"))["quoted"]["sigma_five_t20_20p5km_tg"]     # App. M
-    assert abs(q["tropical"] - 0.0166) < 5e-4 and abs(q["nhmid"] - 0.0121) < 5e-4 and abs(q["ant"] - 0.0273) < 5e-4
+    q = json.load(open(OUT / "ace_v52" / "nulltest_latitude.json"))["quoted"]["sigma_full_phys_20p5km_tg"]     # App. M
+    assert abs(q["tropical"] - 0.0254) < 5e-4 and abs(q["nhmid"] - 0.0170) < 5e-4 and abs(q["ant"] - 0.0171) < 5e-4
     sys.path.insert(0, str(ROOT / "reproduce"))
     import archived_baselines as ab
     assert abs(ab.scenario("band") - 0.0991) < 2e-4 and abs(ab.scenario("window") - 0.1384) < 2e-4

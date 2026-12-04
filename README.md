@@ -270,7 +270,8 @@ by the factor 1/0.9805 and are restated here from their rounded values.
   no archived source are now pipeline steps: `ksweep` (`ksweep_scaling.py`,
   App. D: 6.4 Tg/sqrt(N) beyond 12 visible/NIR channels, 0.64 Tg at 100) and
   `nulllat` (`ace_nulltest_latitude.py`, App. M: the full-spectrum null test
-  at 20-25°N, 35-55°N and inside the Antarctic vortex; it reads two more
+  at 20-25°N, 35-55°N and inside the Antarctic vortex, 0.025, 0.017 and
+  0.017 Tg with the eight-parameter fit of Sect. 4.3; it reads two more
   residual sets that `fetch/reduce_ace_v52.py` now writes). Candidate
   `rc13-round115`.
 

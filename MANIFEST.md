@@ -73,7 +73,7 @@ configuration, including the retired window and diagonal-floor columns).
 | `materials_comparison.tex` | App. L | TYPED | `materials_primary.json`, `materials_scattering.json`, `restored_results_adopted.json` (`perturbations`) |
 | `materials_farir.tex` | App. L | TYPED | `farir_adopted.json`, `materials_farir_uniaxial*.json` |
 | fixed-level and best-height latitude numbers (in the text since round 101) | Sect. 6, App. M | `adopted_latitude.py --table` (`lattab`) | `adopted_latitude.json` |
-| full-spectrum null test by latitude (five-parameter variant, 20-21 km: 0.017 Tg at 20-25N, 0.012 Tg at 35-55N, 0.027 Tg inside the Antarctic vortex; round 115) | App. M | `ace_nulltest_latitude.py` (`nulllat`; ACE) | `ace_v52/nulltest_latitude.json` (`quoted`) |
+| full-spectrum null test by latitude (eight-parameter fit of Sect. 4.3, slant-fit convention, 20-21 km: 0.025 Tg at 20-25N, 0.017 Tg at 35-55N, 0.017 Tg inside the Antarctic vortex; round 117) | App. M | `ace_nulltest_latitude.py` (`nulllat`; ACE) | `ace_v52/nulltest_latitude.json` (`quoted`) |
 | 103-hPa injection | App. M | `inj103_adopted.py` (`inj103`) | `inj103_adopted.json` |
 | particle densities at the sensitivity (0.108 cm^-3, 26.7 ng m^-3 at 0.116 Tg; 0.093 cm^-3, 23.0 ng m^-3 at 0.1 Tg) | abstract, Sects. 1-2, App. B | `density_geometry_revisit.py` (`dgr`) | `density_geometry_revisit.json` (`densities`) |
 | equatorial injection (+-1 deg, 89 hPa: best bin 0.019-0.043 Tg within 20 deg, below 0.1 Tg 69S-73N, 20.5-km level no better than 0.26 Tg) | Sect. 6, App. M | same | `density_geometry_revisit.json` (`geometry`) |
