@@ -53,8 +53,11 @@ SCENARIOS = (  # (row label of Table 7, map file, key) -- same order as the roun
     ("measured-ozone + measured floor", "map_pm41_o3lat.npz", "mmin_band_quiet_atlas"),
     ("window, reference-atmosphere floor", "map_pm41.npz", "mmin_window_quiet_oe"),
 )
-SIGMA_EMP_TG = 0.0259    # empirical sigma of the 101-occultation null (Sect. 7)
-M_MIN_BAND = 0.101       # Tg, 3 sigma single-sounding band threshold
+# empirical sigma of the 101-occultation null (Sect. 7), read from its archive (round 115: was the literal 0.0259)
+SIGMA_EMP_TG = float(json.load(open(_ROOT / "outputs" / "ace_v52" / "fullspectrum_stats.json"))["full"]["sigma_emp"])
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from archived_baselines import scenario                       # noqa: E402
+M_MIN_BAND = scenario("band")   # Tg, 3 sigma single-sounding band threshold of the scenario (round 115: read from its archive, was 0.101)
 EVENTS_PER_DAY, BINS = 30.2, 33   # false_alarm_trials.py constants (copied, not imported)
 
 
@@ -167,7 +170,7 @@ def main():
              on_table_level_smoothed=float(smooth_over_footprint(lat, f_T, FOOT_DEG)[np.argmin(np.abs(lat - 41))])),
         dict(quoted="f = 0.35 at the poles", level_km=20.0, value=ex["reference"]["f_smoothed_min"],
              archive="results.json scenarios/combined/f_min (exact 20.0 km)", on_table_level=B[TL]["f_min"], on_table_level_lat=float(lat[np.argmin(f_T)])),
-        dict(quoted="0.036 Tg over the cores (= 0.101/2.8)", level_km=20.0, value=ex["reference"]["band"]["M_min"],
+        dict(quoted="scenario band threshold over the cores (= baseline/2.8)", level_km=20.0, value=ex["reference"]["band"]["M_min"],
              archive="results.json scenarios/combined/band/quiet/best_mmin", on_table_level=B[TL]["M_core_p41"]),
         dict(quoted="0.050 Tg window over the cores", level_km=20.0, value=ex["reference"]["window"]["M_min"],
              archive="results.json scenarios/combined/window/quiet/best_mmin", on_table_level=book["window, reference-atmosphere floor"][TL]["M_core_p41"]),

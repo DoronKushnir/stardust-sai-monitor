@@ -9,19 +9,22 @@
       "product": "outputs/materials_farir_uniaxial.json",
       "path": "materials/alumina/reproduces_round35_archive_a/band_quiet_archive",
       "old_reference": 0.14988501282681252,
-      "new_reference": 0.14959210650571775
+      "new_reference": 0.14959210650571775,
+      "value_round115": 0.14666934324346786
     },
     {
       "product": "outputs/materials_farir_uniaxial.json",
       "path": "materials/alumina/reproduces_round35_archive_a/max_rel_diff",
       "old_reference": 0.001954165771496541,
-      "new_reference": 4.117441987361303e-08
+      "new_reference": 4.117441987361303e-08,
+      "value_round115": 4.117442053974685e-08
     },
     {
       "product": "outputs/materials_farir_uniaxial.json",
       "path": "red_extension/materials/alumina/archive_a_band_to_14",
       "old_reference": 0.14614074307834213,
-      "new_reference": 0.14591903744939733
+      "new_reference": 0.14591903744939733,
+      "value_round115": 0.14306803941292345
     }
   ],
   "latitude_persistence": {
@@ -183,6 +186,37 @@
         "gaussian_single_tail": 0.022750131948179198
       },
       "note": "quick persistence check only; the lag-1 autocorrelation is in facts_item45.md"
+    }
+  },
+  "round115": {
+    "note": "Round 115 (December 2026): the reference-layer normalization was corrected and every mass in Tg fell by the factor 0.9805. The old_reference / new_reference fields and the before / after blocks above are the RC9 record on the earlier normalization. value_round115 in each change and latitude_persistence_after below are the same fields of the current archives.",
+    "factor": 0.9804617815035708,
+    "latitude_persistence_after": {
+      "sigma_emp_Tg": 0.02543641793911665,
+      "M_full_stats_Tg": {
+        "mean": 0.012238656655918691,
+        "std_ddof1": 0.02142029969645266,
+        "median": 0.011025693948878265,
+        "mean_over_sigma_emp": 0.4811470186255209
+      },
+      "exceed_plus1sigma": {
+        "n_single": 31,
+        "frac_single": 0.3069306930693069,
+        "n_consecutive_both": 16,
+        "frac_consecutive_both": 0.16,
+        "expected_both_if_independent": 0.0942064503480051,
+        "expected_count_if_independent": 9.42064503480051,
+        "gaussian_single_tail": 0.15865525393145707
+      },
+      "exceed_plus2sigma": {
+        "n_single": 4,
+        "frac_single": 0.039603960396039604,
+        "n_consecutive_both": 0,
+        "frac_consecutive_both": 0.0,
+        "expected_both_if_independent": 0.0015684736790510735,
+        "expected_count_if_independent": 0.15684736790510737,
+        "gaussian_single_tail": 0.022750131948179198
+      }
     }
   }
 }

@@ -94,7 +94,7 @@ def main():
                  peak_far_um=float(f["centers"][int(np.argmax(f["t_far"]))]), peak_far_ext_m1_per_tg=float(f["t_far"].max()),
                  design_band_adopted_shell=3 * E.joint_sigma(tm), design_band_adopted_prescribed_x_rho=3 * E.joint_sigma(tm_p) * tm_p.rho,
                  design_band_scenario=3 * E.two_stage_sigma(tm_p, E.s_adopt_od),
-                 band_plus_farir_adopted={}, farir_only={}, band_plus_farir={}, farir_only={})
+                 band_plus_farir_adopted={}, farir_only={}, band_plus_farir_round71={}, farir_only_round71={})
         for mult in FLOOR_SCAN:
             S_far = np.diag((f["floors"] * mult) ** 2)
             r["band_plus_farir_adopted"][str(mult)] = 3 * E.joint_sigma(tm, extra_rows=(K_far, S_far))
@@ -104,11 +104,11 @@ def main():
             sa, _, _ = cbt.marginal(np.arange(len(sig)), [cols_t[:, j] for j in range(1, 7)], sig, cols_t[:, 0])
             r["farir_only"][str(mult)] = 3 * float(sa)
             a71 = arch71["materials"][mat]["conventions"]["b"]["floor_scan"][str(mult)]
-            r["band_plus_farir"][str(mult)] = a71["band_plus_farir"]; r["farir_only"][str(mult)] = a71["triplet_plus_farir"]
+            r["band_plus_farir_round71"][str(mult)] = a71["band_plus_farir"]; r["farir_only_round71"][str(mult)] = a71["triplet_plus_farir"]
         out["materials"][mat] = r
         log(f"{mat:>8}: design band adopted (shell convention) {r['design_band_adopted_shell']:.4f} (prescribed x rho {r['design_band_adopted_prescribed_x_rho']:.4f}; scenario {r['design_band_scenario']:.4f}); band + far-IR adopted x1/x3/x10 "
             + "/".join(f"{r['band_plus_farir_adopted'][str(m)]:.4f}" for m in FLOOR_SCAN) + "; far-IR only "
-            + "/".join(f"{r['farir_only'][str(m)]:.4f}" for m in FLOOR_SCAN) + f"; round 71 band+far {r['band_plus_farir']}, far-only {r['farir_only']}; {time.time()-t0:.0f} s")
+            + "/".join(f"{r['farir_only'][str(m)]:.4f}" for m in FLOOR_SCAN) + f"; round 71 band+far {r['band_plus_farir_round71']}, far-only {r['farir_only_round71']}; {time.time()-t0:.0f} s")
     out["runtime_s"] = time.time() - t0
     with open(OUT, "w") as fh:
         json.dump(out, fh, indent=1)

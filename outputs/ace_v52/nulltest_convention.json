@@ -10,20 +10,20 @@
  "convention": {
   "median": {
    "h_km": 20.5,
-   "slant_od_per_tg": 0.2092646339749863,
-   "shell_od_per_tg": 0.08963769441449414,
-   "local_ext_per_tg_m1": 6.15149040501426e-07,
-   "rho_875": 2.334560648194772,
-   "rho_ref": 2.334560648194772,
+   "slant_od_per_tg": 0.2134347691289629,
+   "shell_od_per_tg": 0.09142395563550856,
+   "local_ext_per_tg_m1": 6.274074646316907e-07,
+   "rho_875": 2.3345606481947714,
+   "rho_ref": 2.3345606481947714,
    "ref_element_um": 8.8,
-   "rho_window_weighted": 2.33380817743569,
+   "rho_window_weighted": 2.3338081774356896,
    "effective_layer_chord_km": 340.185256250109
   },
   "q25": {
    "h_km": 20.3,
-   "slant_od_per_tg": 0.21995029144098413,
-   "shell_od_per_tg": 0.08963769441449414,
-   "local_ext_per_tg_m1": 6.15149040501426e-07,
+   "slant_od_per_tg": 0.22433336575718746,
+   "shell_od_per_tg": 0.09142395563550856,
+   "local_ext_per_tg_m1": 6.274074646316907e-07,
    "rho_875": 2.4537700671317006,
    "rho_ref": 2.4537700671317006,
    "ref_element_um": 8.8,
@@ -32,142 +32,142 @@
   },
   "q75": {
    "h_km": 20.7,
-   "slant_od_per_tg": 0.1991680670336884,
-   "shell_od_per_tg": 0.08963769441449414,
-   "local_ext_per_tg_m1": 6.15149040501426e-07,
+   "slant_od_per_tg": 0.2031370021667316,
+   "shell_od_per_tg": 0.09142395563550856,
+   "local_ext_per_tg_m1": 6.274074646316907e-07,
    "rho_875": 2.221923135513886,
    "rho_ref": 2.221923135513886,
    "ref_element_um": 8.8,
-   "rho_window_weighted": 2.2212069698449013,
+   "rho_window_weighted": 2.2212069698449004,
    "effective_layer_chord_km": 323.7720518450954
   },
   "20.0": {
    "h_km": 20.0,
-   "slant_od_per_tg": 0.23597877763998107,
-   "shell_od_per_tg": 0.08963769441449414,
-   "local_ext_per_tg_m1": 6.15149040501426e-07,
-   "rho_875": 2.632584195537096,
-   "rho_ref": 2.632584195537096,
+   "slant_od_per_tg": 0.24068126069952436,
+   "shell_od_per_tg": 0.09142395563550856,
+   "local_ext_per_tg_m1": 6.274074646316907e-07,
+   "rho_875": 2.632584195537095,
+   "rho_ref": 2.632584195537095,
    "ref_element_um": 8.8,
-   "rho_window_weighted": 2.631735666444697,
-   "effective_layer_chord_km": 383.6123640014587
+   "rho_window_weighted": 2.6317356664446963,
+   "effective_layer_chord_km": 383.61236400145856
   }
  },
- "rho": 2.334560648194772,
+ "rho": 2.3345606481947714,
  "like_for_like": {
   "win01": {
-   "sigma_formal_linearized": 0.06073052034128407,
-   "one_minus_R2": 0.02259891887194687,
-   "sigma_formal_reported": 0.06120790738531696,
-   "sigma_emp_reported": 0.02904697042128931
+   "sigma_formal_linearized": 0.05954395416564629,
+   "one_minus_R2": 0.022598918835102566,
+   "sigma_formal_reported": 0.06001190976914257,
+   "sigma_emp_reported": 0.02847620829405786
   },
   "win01 (no constant, 7-param)": {
-   "sigma_formal_linearized": 0.05151563271476204,
-   "one_minus_R2": 0.03140679292124715,
+   "sigma_formal_linearized": 0.050509109026356726,
+   "one_minus_R2": 0.03140679294630444,
    "sigma_formal_reported": null,
    "sigma_emp_reported": null
   },
   "win01 std 5-param + const": {
-   "sigma_formal_linearized": 0.03647164895432212,
-   "one_minus_R2": 0.06266006902637589,
+   "sigma_formal_linearized": 0.035759057908039946,
+   "one_minus_R2": 0.06266006905419608,
    "sigma_formal_reported": null,
    "sigma_emp_reported": null
   },
   "win2": {
-   "sigma_formal_linearized": 0.051755922655695744,
-   "one_minus_R2": 0.03417877236938027,
-   "sigma_formal_reported": 0.0517556550981629,
-   "sigma_emp_reported": 0.03216590969277978
+   "sigma_formal_linearized": 0.05074470413055815,
+   "one_minus_R2": 0.0341787723767869,
+   "sigma_formal_reported": 0.050744592426015284,
+   "sigma_emp_reported": 0.03153389822160319
   },
   "full": {
-   "sigma_formal_linearized": 0.021307238864147798,
-   "one_minus_R2": 0.19883758290146714,
-   "sigma_formal_reported": 0.023207717601117905,
-   "sigma_emp_reported": 0.025943360418987284
+   "sigma_formal_linearized": 0.02089093337566562,
+   "one_minus_R2": 0.19883758291931042,
+   "sigma_formal_reported": 0.02275428086761679,
+   "sigma_emp_reported": 0.02543641793911665
   },
   "std": {
-   "sigma_formal_linearized": 0.019118655490346186,
-   "one_minus_R2": 0.24696654680125507,
-   "sigma_formal_reported": 0.021560125797900963,
-   "sigma_emp_reported": 0.02129744381103204
+   "sigma_formal_linearized": 0.018745111022018635,
+   "one_minus_R2": 0.2469665468277008,
+   "sigma_formal_reported": 0.021138879377697234,
+   "sigma_emp_reported": 0.020881328324985543
   }
  },
  "nulltest_cross_convention": {
   "full": {
-   "mmin_emp_slant": 0.07783008125696185,
-   "mmin_formal_slant": 0.06962315280335371,
-   "mmin_emp_shell": 0.1816990449483046,
-   "mmin_formal_shell": 0.16253947273796107
+   "mmin_emp_slant": 0.07630925381734995,
+   "mmin_formal_slant": 0.06826284260285037,
+   "mmin_emp_shell": 0.17814858105509182,
+   "mmin_formal_shell": 0.15936374607452802
   },
   "win2": {
-   "mmin_emp_slant": 0.09649772907833934,
-   "mmin_formal_slant": 0.1552669652944887,
-   "mmin_emp_shell": 0.22527980094645136,
-   "mmin_formal_shell": 0.36248014714113663
+   "mmin_emp_slant": 0.09460169466480958,
+   "mmin_formal_slant": 0.15223377727804585,
+   "mmin_emp_shell": 0.2208533936170017,
+   "mmin_formal_shell": 0.3553989857593732
   },
   "win01": {
-   "mmin_emp_slant": 0.08714091126386793,
-   "mmin_formal_slant": 0.18362372215595088,
-   "mmin_emp_shell": 0.2034357422844586,
-   "mmin_formal_shell": 0.42868071582033335
+   "mmin_emp_slant": 0.08542862488217358,
+   "mmin_formal_slant": 0.18003572930742773,
+   "mmin_emp_shell": 0.19943830587931513,
+   "mmin_formal_shell": 0.4203043289101669
   }
  },
  "design_cross_convention": {
   "full roster (448,756,869,1021,1250,1544) | full 7-param": {
-   "mmin_shell": 0.12756216343936308,
-   "mmin_slant": 0.054640758010721255
+   "mmin_shell": 0.12506982601820524,
+   "mmin_slant": 0.05357317494189627
   },
   "full roster (448,756,869,1021,1250,1544) | A2+rs (5-param)": {
-   "mmin_shell": 0.10437158108928712,
-   "mmin_slant": 0.0447071619964098
+   "mmin_shell": 0.10233234633314695,
+   "mmin_slant": 0.043833663696968735
   },
   "heritage triplet (448,756,1544) | full 7-param": {
-   "mmin_shell": 0.14115239059787638,
-   "mmin_slant": 0.060462079109842026
+   "mmin_shell": 0.13839452434908495,
+   "mmin_slant": 0.059280757797446924
   },
   "heritage triplet (448,756,1544) | A2+rs (5-param)": {
-   "mmin_shell": 0.10462576548176877,
-   "mmin_slant": 0.044816040895177406
+   "mmin_shell": 0.10258156441542989,
+   "mmin_slant": 0.043940415296022564
   },
   "521 only | full 7-param": {
-   "mmin_shell": 0.32580731735478574,
-   "mmin_slant": 0.13955830087632135
+   "mmin_shell": 0.31944162280125793,
+   "mmin_slant": 0.136831580301103
   },
   "521 only | A2+rs (5-param)": {
-   "mmin_shell": 0.16635489896453812,
-   "mmin_slant": 0.0712574758309124
+   "mmin_shell": 0.16310462060056444,
+   "mmin_slant": 0.06986523169860126
   },
   "window alone | full 7-param": {
-   "mmin_shell": 0.3609855339800253,
-   "mmin_slant": 0.15462675354318248
+   "mmin_shell": 0.35393251974147955,
+   "mmin_slant": 0.15160562224637958
   },
   "window alone | A2+rs (5-param)": {
-   "mmin_shell": 0.2520287135381398,
-   "mmin_slant": 0.10795552205209326
+   "mmin_shell": 0.2471045214609564,
+   "mmin_slant": 0.10584626347232963
   },
   "band 8-13 um @0.25 | vis/NIR 6 + MIR band": {
-   "mmin_shell": 0.20607497341094516,
-   "mmin_slant": 0.08827141568170234
+   "mmin_shell": 0.20204863555380154,
+   "mmin_slant": 0.08654674947512639
   },
   "band 8-13 um @0.25 | MIR band alone": {
-   "mmin_shell": 0.43230269396765547,
-   "mmin_slant": 0.18517518244897124
+   "mmin_shell": 0.42385626947967153,
+   "mmin_slant": 0.18155718927560258
   },
   "band 8-13 um @0.25 | triplet + MIR band": {
-   "mmin_shell": 0.20912023585423056,
-   "mmin_slant": 0.08957584203945843
+   "mmin_shell": 0.20503439899408993,
+   "mmin_slant": 0.08782568966569165
   },
   "band 8-13 @0.1 | vis/NIR 6 + band01": {
-   "mmin_shell": 0.10059665321911465,
-   "mmin_slant": 0.04309018628276043
+   "mmin_shell": 0.09863117382851185,
+   "mmin_slant": 0.04224828080811679
   },
   "band 8-13 @0.1 | band01 alone": {
-   "mmin_shell": 0.17603558243500553,
-   "mmin_slant": 0.07540415905285101
+   "mmin_shell": 0.17259616076189785,
+   "mmin_slant": 0.07393089611758856
   },
   "band 8-13 @0.1 | triplet + band01": {
-   "mmin_shell": 0.1010373253040234,
-   "mmin_slant": 0.043278946461361704
+   "mmin_shell": 0.0990632359659405,
+   "mmin_slant": 0.04243335294910518
   }
  }
 }

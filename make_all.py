@@ -36,12 +36,14 @@ STEPS = [
     ("cbt",    ["calibrated_background_thresholds.py"],  "outputs/calibrated_background_thresholds.json (Sect. 3, Table 1)", "30-60 min", True),
     ("cbp",    ["calibrated_background_problem.py"],     "outputs/calibrated_background_problem.json (Sect. 2, Table C1)", "~1 h", True),
     ("fig1",   ["plot_slant_od_landscape_paper.py"],     "figures/slant_od_landscape.png (Fig. 1)", "1 min", False),
+    ("ksweep", ["ksweep_scaling.py"],                    "outputs/ksweep_scaling.json (App. D: the 1/sqrt(N) scaling of the visible/NIR-only threshold and its value at 100 channels, from the channel-count scan of step cbp; round 115)", "s", False),
     ("fig2",   ["plot_refractive_index_paper.py"],       "figures/refractive_index_problem.png (Fig. 2)", "1 min", False),
     ("fig3",   ["plot_spectral_shapes_paper.py"],        "figures/spectral_shapes_problem.png (Fig. 3)", "1 min", False),
     ("fig4",   ["plot_ace_atlas_figure.py"],             "figures/scisat_ace_atlas_874.png, outputs/atlas_figure.json (Fig. 3: the ACE-FTS atlas at native sampling with the individual gases and the element observable, from the closure archive; round-72 layout, ported in RC10; plot_ace_atlas_element.py draws the earlier element-only version)", "10 s", False),
     ("fig5",   ["ace_mir_aerosol.py"],                   "figures/ace_mir_aerosol.png (Fig. 5), outputs/ace_v52/*", "3 min", False),
     ("null",   ["ace_fullspectrum_retrieval.py"],        "outputs/ace_v52/fullspectrum*.json (Sect. 4.3 null test)", "5 min", False),
     ("roster", ["window_vis_roster_sweep.py"],           "outputs/window_vis_roster_sweep.json (Sect. 3.2 roster variants)", "10 min", True),
+    ("nulllat",["ace_nulltest_latitude.py"],             "outputs/ace_v52/nulltest_latitude.{json,_fits.csv} (App. M: the full-spectrum null test at 20-25 N, 35-55 N and inside the Antarctic vortex; round 115; run after null)", "1 min", False),
     ("nullc",  ["ace_nulltest_convention.py"],           "outputs/ace_v52/nulltest_convention.json (per-shell convention)", "2 min", False),
     ("spike",  ["ace_spike_test.py"],                    "outputs/ace_v52/spike_test.json (Sect. 4.3 injection-recovery test)", "1 min", False),
     ("ruang",  ["ace_ruang_bandshape.py"],               "Sect. 4.3 Ruang numbers", "2 min", False),
@@ -127,6 +129,7 @@ STEPS = [
 # Steps that read the ACE-FTS release extracts, which are not shipped (fetch/README.md).
 NEEDS_ACE = {"fig5", "null", "spike", "ruang", "ash", "floor1", "floor25", "floorc", "nullr", "nulld", "nlrefit"}
 NEEDS_ACE_O3 = {"o3meas"}
+NEEDS_ACE_LAT = {"nulllat"}     # also reads the mid-latitude and Antarctic residual sets
 # Steps that read the HITRAN line lists of the 1042-1319 cm^-1 window (the adopted-model engine and the
 # closure family), which are not shipped: python fetch/fetch_hitran_lines.py downloads them in a minute.
 NEEDS_LINES = {"fpc", "umodel", "mprim", "engine", "gasb76", "lattab", "figlat", "restored", "outer",
@@ -134,13 +137,20 @@ NEEDS_LINES = {"fpc", "umodel", "mprim", "engine", "gasb76", "lattab", "figlat",
 LINES = [ROOT / "data" / "trace_gases" / "hitran_cache" / f"cont_{g}_1042_1319.data" for g in ("o3", "n2o", "ch4", "h2o")]
 ACE_RESIDUAL = ROOT / "data" / "ace" / "v52_subset" / "residual"
 ACE_O3 = ROOT / "data" / "ace" / "o3_l2_v52" / "o3_profiles_v52.csv.gz"
+ACE_LAT = [ROOT / "data" / "ace" / "v52_subset" / d for d in ("residual", "residual_nhmid", "residual_ant")]
 
 
 def missing_ace(key):
-    return (key in NEEDS_ACE and not ACE_RESIDUAL.is_dir()) or (key in NEEDS_ACE_O3 and not ACE_O3.exists())
+    return ((key in NEEDS_ACE and not ACE_RESIDUAL.is_dir()) or (key in NEEDS_ACE_O3 and not ACE_O3.exists())
+            or (key in NEEDS_ACE_LAT and not all(d.is_dir() for d in ACE_LAT)))
+
+
+LINES_O3_WIDE = ROOT / "data" / "trace_gases" / "hitran_cache" / "cont_o3_541_1644.data"   # step "lines" only
 
 
 def missing_lines(key):
+    if key == "lines":
+        return not (LINES_O3_WIDE.exists() and LINES_O3_WIDE.stat().st_size > 0)
     return key in NEEDS_LINES and not all(f.exists() and f.stat().st_size > 0 for f in LINES)
 
 
@@ -187,7 +197,7 @@ def main():
     a = ap.parse_args()
     if a.list:
         for k, args, prod, note, heavy in STEPS:
-            ace = "ACE " if k in NEEDS_ACE | NEEDS_ACE_O3 else "LINE" if k in NEEDS_LINES else "    "
+            ace = "ACE " if k in NEEDS_ACE | NEEDS_ACE_O3 | NEEDS_ACE_LAT else "LINE" if k in NEEDS_LINES else "    "
             print(f"{k:8s} {'FULL ' if heavy else 'fast '} {ace}{note:10s} {args[0]:42s} {prod}")
         return
     keys = a.only or ([s[0] for s in STEPS] if a.full else FAST)

@@ -7,7 +7,7 @@ triplet, full covariance of Table 1, 46-parameter state, flat aerosol prior), at
      adopted_robustness are recomputed as the reproduction check);
   B. the calcium-carbonate-core / amorphous-silica-shell composite (CompositeLayer of
      sensitivity_composite_particle, calcite core in the orientation-averaged optics, convention b,
-     per Tg of total particle mass; f_sil = 0 ... 1, the silica endpoint reproduces 0.119 Tg);
+     per Tg of total particle mass; f_sil = 0 ... 1, the silica endpoint reproduces 0.116 Tg);
   C. the optical-constant perturbations of the four materials (imaginary index x0.8 / x1.2 across the band,
      tabulation shifted by +-0.05 um; materials_uniaxial PerturbedRI / ConventionRI(b)), with the
      per-shell template convention of farir_adopted (base values reproduce Table 4);

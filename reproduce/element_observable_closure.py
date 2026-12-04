@@ -836,17 +836,22 @@ def main():
         note="measurement covariance = the adopted per-element floors (diagonal, in OD); gas, group, T, CFC and response states kept with their priors")
     # the paper's own floors on the same two-stage machinery (reference point)
     thr = json.load(open(ROOT / "outputs/calibrated_background_thresholds.json"))
+    # round 115: the scenario thresholds are read from the archive (were literals of round 70)
+    _cq = thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]
+    _scen_w = _cq["window 7.8-9.3 @0.1: measured floors"]["full 7-param"]["triplet + window"]["mmin_tg"]
+    _scen_wa = _cq["window 7.8-9.3 @0.1: measured floors"]["full 7-param"]["window alone"]["mmin_tg"]
+    _scen_b = _cq["band 8-13 @0.1: measured floors"]["full 7-param"]["triplet + band01"]["mmin_tg"]
     paper_fl = np.array(thr["window_floors_m1"], float) * OD_PER_M1
     sa_p, sa_pm, _ = two_stage(paper_fl)
     joint["paper_floors_two_stage"] = dict(window_triplet_shell=sa_p, window_alone_shell=sa_pm,
-                                           archived=dict(window=0.1411502613954138 / 3, window_alone=0.3609855339800253 / 3))
+                                           archived=dict(window=_scen_w / 3, window_alone=_scen_wa / 3))
     arch["joint_vs_two_stage_window"] = joint
     j = joint[str(SIGMA_ETA_BASE)]
     log(f"      paper floors as covariance, gas state kept: joint 3 sigma {3*joint['paper_floors_joint']['window_triplet_shell']:.4f} "
         f"(MIR alone {3*joint['paper_floors_joint']['window_alone_shell']:.4f}) Tg per shell")
     log(f"[3] window, eta {SIGMA_ETA_BASE}: joint 3 sigma {3*j['joint_window_triplet_shell']:.4f} Tg per shell (MIR alone "
         f"{3*j['joint_window_alone_shell']:.4f}); two-stage with the element-observable floors {3*j['two_stage_window_triplet_shell']:.4f} "
-        f"({3*j['two_stage_window_alone_shell']:.4f}); paper's floors on this machinery {3*sa_p:.4f} (archived 0.1412); "
+        f"({3*j['two_stage_window_alone_shell']:.4f}); paper's floors on this machinery {3*sa_p:.4f} (archived {_scen_w:.4f}); "
         f"neighbour floor correlation {j['floor_corr_neighbour']:.2f}; floors {np.min(j['per_element_floors_od']):.2e}-{np.max(j['per_element_floors_od']):.2e} OD")
 
     # ---- 4. band configuration
@@ -858,9 +863,9 @@ def main():
     S_out = np.diag(band_fl[outer] ** 2)
     band = {str(eta): dict(joint_band_shell=joint_sigma_sil(SNR_REF, eta, extra_rows=(K_out, S_out)) * RHO_SLANT_TO_SHELL)
             for eta in SIGMA_ETA_SCAN}
-    arch["joint_band"] = dict(per_eta=band, paper_two_stage_band_sigma=0.1010373253040234 / 3,
+    arch["joint_band"] = dict(per_eta=band, paper_two_stage_band_sigma=_scen_b / 3,
                               note="window: gas state + line covariance; 32 outer elements: the paper's empirical floors as per-shell rows")
-    log(f"[4] band, eta {SIGMA_ETA_BASE}: joint 3 sigma {3*band[str(SIGMA_ETA_BASE)]['joint_band_shell']:.4f} Tg per shell (paper 0.101)")
+    log(f"[4] band, eta {SIGMA_ETA_BASE}: joint 3 sigma {3*band[str(SIGMA_ETA_BASE)]['joint_band_shell']:.4f} Tg per shell (paper {_scen_b:.3f})")
 
     # ---- 5. SNR scan
     scan = {}

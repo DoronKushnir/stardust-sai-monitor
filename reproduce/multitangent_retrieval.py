@@ -34,7 +34,7 @@ independent between tangents (as declared) or vertically correlated with a Gauss
 otherwise.
 
 Results per scenario: 3 sigma of every shell (16-24 km) in 20-km units, the 20-km value against
-the single-tangent shell-equivalent 0.119 Tg, the correlation of adjacent shells, the averaging
+the single-tangent shell-equivalent 0.116 Tg, the correlation of adjacent shells, the averaging
 kernel of the 20-km shell and the degrees of freedom of the silica profile, the uncertainty of the
 single profile amplitude of the prescribed layer retrieved from all tangents, and the O3 node
 uncertainties against the single-tangent fit.

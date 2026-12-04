@@ -108,16 +108,16 @@ The primary result is the 46-parameter joint gas/aerosol retrieval with 47
 mid-infrared elements and the visible/NIR triplet. Its covariance includes
 radiometric noise, input line covariance and an empirical discrepancy term
 with spectral correlation; the seven aerosol parameters have effectively flat
-priors. The conditional three-sigma sensitivities at 20 km are **0.119 Tg
-per 0.5-km shell for the band** and **0.168 Tg for the window** (0.173 and
-0.336 Tg without the triplet). The declared PSD, atmosphere and covariance
+priors. The conditional three-sigma sensitivities at 20 km are **0.116 Tg
+per 0.5-km shell for the band** and **0.165 Tg for the window** (0.169 and
+0.330 Tg without the triplet). The declared PSD, atmosphere and covariance
 are part of these predictions; they are not demonstrated flight performance.
 
 `outputs/uncertainty_model.json`, `outputs/gas_budget_conditioning.json`
 and `outputs/closure_final.json` contain the primary sensitivity, posterior
 decomposition and closure ensemble. `outputs/closure_stability.json` adds
 the full-state convergence audit and per-draw uncertainties. The diagonal-floor
-comparison gives 0.101/0.141 Tg and uses independent errors per element; it
+comparison gives 0.099/0.138 Tg and uses independent errors per element; it
 must not be confused with the adopted joint model. See the current-model map
 at the beginning of `MANIFEST.md` for commands and outputs.
 
@@ -127,6 +127,10 @@ seasonal false-alarm rates or detection probabilities.
 
 ## Revision history
 
+All masses in this list are on the corrected reference-layer normalization of
+round 115. The values reported at the time of each earlier round were higher
+by the factor 1/0.9805 and are restated here from their rounded values.
+
 * **Rounds 53–54 (referee report RC1, September 2026).** Edge-grid exact
   onion-peel gain (was the centre-grid two-term 1.24); the design budget as
   the floor anchor everywhere (was the measured ACE floor); the element grid
@@ -134,7 +138,7 @@ seasonal false-alarm rates or detection probabilities.
   enlarged-background-family rows, an injection-recovery (spike) test, the
   trials-factor/false-alarm analysis, the slant-ozone latitude check and the
   coherent-vs-independent conversion of the floor added. Thresholds moved from
-  0.081/0.115 to 0.102/0.141 Tg; `reference_outputs/` holds the new versions
+  0.079/0.113 to 0.100/0.138 Tg; `reference_outputs/` holds the new versions
   (the round-51 versions are retrievable from the annotated tag `round51`,
   commit 6f66a83; this state is tagged `round53-54`, commit e94c047). The
   repository history is complete, not squashed; an archived release (Zenodo)
@@ -149,7 +153,7 @@ seasonal false-alarm rates or detection probabilities.
   latitude- and altitude-dependent floor (step `fig6o3`, results
   `outputs/detectability_2d_calibrated/results_o3lat.json`) widens the 0.1-Tg
   coverage of the 20-km bin from 69°S–73°N to 77°S–85°N while leaving the
-  plume-core threshold at 0.026 Tg. The AFGL cross-check (`o3lat`) stays.
+  plume-core threshold at 0.025 Tg. The AFGL cross-check (`o3lat`) stays.
   This state is tagged `rc2-round56`.
 * **Round 70 (referee report 5, October 2026).** The trace-gas budget,
   the Jacobians, the atlas comparison of Sect. 4.1 and the threshold chain
@@ -158,13 +162,13 @@ seasonal false-alarm rates or detection probabilities.
   carved line lists under `data/trace_gases/`, step `closure`): at the
   8.80 µm element the gas optical depth is 0.41 in that convention against
   the mean optical depth 1.19; the joint 38-parameter retrieval gives
-  0.068 Tg (window) and 0.057 Tg (band) per shell, and the adopted
-  thresholds 0.101/0.141 Tg are kept as conditional values. A Monte Carlo
+  0.067 Tg (window) and 0.056 Tg (band) per shell, and the adopted
+  thresholds 0.099/0.138 Tg are kept as conditional values. A Monte Carlo
   closure test (Tables D2–D3), the rank-safe `marginal()` (`rank`,
   `ranktest`), the latitude numbers on the declared 20.47-km level
   (`lat70`), the sourced radiometric budget (`radio`), the Clausius–Mossotti
   orientation average for the uniaxial crystals (`uniax`: dolomite
-  0.75 → 1.16 Tg, calcite 0.80, alumina 0.157), the PSD tail and
+  0.74 → 1.14 Tg, calcite 0.78, alumina 0.154), the PSD tail and
   coagulation bookkeeping (`tail`) and the null-test diagnostics (`nulld`)
   are new steps; Fig. 3 is now drawn from the closure archive. The atlas
   extract was widened to 950–1300 cm⁻¹. `saimon/materials.py` carries the
@@ -178,11 +182,11 @@ seasonal false-alarm rates or detection probabilities.
   of 45 from 8.00 µm — so that the 7.8–9.3 µm window is its short-wavelength
   subset (`reproduce/calibrated_background_thresholds.py`,
   `resolution_sensitivity_calibrated.py`, `paper1_tables_round53.py`). The
-  whole chain was re-run: band baseline 0.102 -> 0.101 Tg (window unchanged,
-  0.141 Tg), third-mode / second-member rows 0.185/0.141 -> 0.183/0.128 Tg,
-  alumina 0.153 -> 0.150 Tg, ACE band null on the design's elements 0.16 ->
+  whole chain was re-run: band baseline 0.100 -> 0.099 Tg (window unchanged,
+  0.138 Tg), third-mode / second-member rows 0.181/0.138 -> 0.179/0.125 Tg,
+  alumina 0.150 -> 0.147 Tg, ACE band null on the design's elements 0.16 ->
   0.18 Tg per shell; the 2-D map and the measured-ozone variant move by about
-  1 % (best bin 0.026 Tg, 20-km coverage 69°S–73°N / 77°S–85°N unchanged).
+  1 % (best bin 0.025 Tg, 20-km coverage 69°S–73°N / 77°S–85°N unchanged).
   `reference_outputs/` holds the round-57 versions; tag `rc2-round56` keeps
   the previous state.
 * **Round 59 (referee report RC3, September 2026).** Fig. F1 legend corrected
@@ -197,8 +201,8 @@ seasonal false-alarm rates or detection probabilities.
 * **Round 74 (referee report RC6, October 2026).** One measurement model for the
   headline sensitivity, propagated as a full covariance through the joint
   element-observable retrieval (`reproduce/uncertainty_model.py`; Table 2,
-  App. D4): band 0.119 / window 0.168 Tg per shell with the triplet replace the
-  diagonal-floor 0.101 / 0.141 Tg, which is now a defined scenario. Closure-test
+  App. D4): band 0.116 / window 0.165 Tg per shell with the triplet replace the
+  diagonal-floor 0.099 / 0.138 Tg, which is now a defined scenario. Closure-test
   variants (`closure_variants.py`), grid convergence (`grid_convergence.py`,
   `fetch/build_finegrid_window.py 0.00125`), the flat-aerosol-prior check
   (`closure_flat_prior_check.py`), the anisotropic-scattering and perturbation
@@ -214,9 +218,9 @@ seasonal false-alarm rates or detection probabilities.
   (`adopted_latitude.py`; Sect. 6, Table 7, Fig. 5), the far-infrared columns
   (`farir_adopted.py`; Table 8) and a multi-tangent forward and inverse model
   with the field of view, the sampling, common-reference errors and cross-height
-  covariance (`multitangent_retrieval.py`; App. D9: 0.057 Tg per 0.5-km shell at
-  20 km with per-shell sulfate amplitudes, 0.072 and 0.092 Tg with 0.5- and 1-km
-  fields of view, against the single-tangent shell-equivalent 0.119 Tg); a
+  covariance (`multitangent_retrieval.py`; App. D9: 0.056 Tg per 0.5-km shell at
+  20 km with per-shell sulfate amplitudes, 0.071 and 0.090 Tg with 0.5- and 1-km
+  fields of view, against the single-tangent shell-equivalent 0.116 Tg); a
   discrete-dipole solution for the uniaxial materials (`dda_uniaxial.py`; App. F4).
   The heavy round-71/74 archives (closure variants, materials scattering,
   composite particle, far-infrared, nonlinear refit, 0.00125-cm^-1 grids) were
@@ -231,7 +235,7 @@ seasonal false-alarm rates or detection probabilities.
 * **Rounds 81-97 (restructured manuscript, November 2026).** The manuscript was
   reorganized into Sects. 1-9 and Appendices A-M; the 7.8-9.3 µm window option
   and the diagonal-floor scenario were removed, and the band with the triplet
-  (0.119 Tg per shell) is the only quoted configuration. Producers updated to the
+  (0.116 Tg per shell) is the only quoted configuration. Producers updated to the
   band-only tables and figures; new steps `figlat`, `inj103`, `restored`, `outer`
   and `norm`; the atlas figure in its round-72 layout (`plot_ace_atlas_figure.py`,
   step `fig4`); `manuscript_tables/` with the tables as the manuscript inputs them
@@ -250,6 +254,25 @@ seasonal false-alarm rates or detection probabilities.
 * **RC12 (December 2026).** The latitude figure marks the two injection points
   (`adopted_latitude.py --figure`); citation metadata and the archive DOI added.
   Tag `rc12-round109`.
+* **Round 115 (December 2026).** The reference-layer
+  normalization in `saimon/sai.py` now closes the mass on the continuous layer
+  from the tropopause to the 30-hPa level; before, the layer of the 500-m
+  analysis grid held 0.9805 Tg per nominal Tg. Every threshold in Tg is lower
+  by the factor 0.9805 and every per-Tg quantity higher by 1.0199 (band with
+  the triplet 0.119 -> 0.116 Tg per shell); the whole pipeline was rerun and
+  `reference_outputs/` holds the new versions. `fetch/fetch_hitran_lines.py`
+  now also fetches the O3 541–1644 cm⁻¹ list needed by the `lines` step;
+  `reproduce/farir_adopted.py`, `reproduce/ace_nulltest_nonlinear_refit.py`,
+  `reproduce/materials_farir_uniaxial.py` and `reproduce/adopted_robustness.py`
+  had faults that stopped or degraded a full rerun and are fixed. Thresholds
+  that other producers quoted as literals are now read from the archives
+  (`reproduce/archived_baselines.py`). Two numbers of the manuscript that had
+  no archived source are now pipeline steps: `ksweep` (`ksweep_scaling.py`,
+  App. D: 6.4 Tg/sqrt(N) beyond 12 visible/NIR channels, 0.64 Tg at 100) and
+  `nulllat` (`ace_nulltest_latitude.py`, App. M: the full-spectrum null test
+  at 20-25°N, 35-55°N and inside the Antarctic vortex; it reads two more
+  residual sets that `fetch/reduce_ace_v52.py` now writes). Candidate
+  `rc13-round115`.
 
 ## Licence
 
@@ -260,7 +283,7 @@ by file in `data/THIRD_PARTY.md`, with the citations of `data/PROVENANCE.md`.
 
 The RC9 candidate `rc9-round80` adds the comparison/provenance corrections and
 stable chronological ordering of the quick persistence diagnostic. The scientific
-retrieval and its headline sensitivities are unchanged. The current candidate is `rc12-round109`, archived at Zenodo,
+retrieval and its headline sensitivities are unchanged. The current candidate is `rc13-round115`, to be archived at Zenodo,
 https://doi.org/10.5281/zenodo.24723226; historical release notes above do not assert a new run of
 every heavy analysis.
 

@@ -12,6 +12,12 @@ shortest round-trip number formatting (bit-identical values) and gzip
 compression, and writes the matching rows of occultationlist.csv.  The
 package's readers open the .gz files transparently.
 
+Round 115 (Appendix M, the null test by latitude): the script also writes
+the 168 occultations at 35-55 N in June-September and the 190 at 60-90 S in
+August-September (data/ace/latitude_sets/{nhmid,ant}_manifest_v52.txt:
+name, year, month, latitude) to residual_nhmid/ and residual_ant/.  They
+are read by reproduce/ace_nulltest_latitude.py only.
+
     python fetch/reduce_ace_v52.py /path/to/ace_v52
 
 The residual spectra are ACE-FTS data (Bernath et al., 2005; Boone et al.,
@@ -29,30 +35,47 @@ SAMPLE = ROOT / "data" / "ace_floor" / "sample.csv"
 # paper 1 round 63 (Sect. 4.3 positive control): the occultations of the
 # release that Lecours, Boone & Bernath (2026) flag as ash-sulfate mixtures
 ASH = ROOT / "data" / "ace" / "ash_lecours2026" / "ash_manifest_v52.txt"
+# paper 1 round 115 (Appendix M): the mid-latitude and Antarctic sets of the null test by latitude
+LAT_SETS = {s: ROOT / "data" / "ace" / "latitude_sets" / f"{s}_manifest_v52.txt" for s in ("nhmid", "ant")}
+
+
+def copy_occ(d, o):
+    """Rewrite the residual files of one occultation directory; skip a directory already complete."""
+    src_files = sorted(d.iterdir())
+    if o.is_dir() and len(list(o.iterdir())) == len(src_files):
+        return 0
+    o.mkdir(parents=True, exist_ok=True)
+    for fpath in src_files:
+        dat = np.loadtxt(fpath)
+        with gzip.open(o / (fpath.name + ".gz"), "wt") as g:
+            for nu, t in dat:
+                g.write(f"{float(nu)!r} {float(t)!r}\n")
+    return len(src_files)
 
 
 def main(src):
     src = Path(src)
     occs = [r["occultation"] for r in csv.DictReader(SAMPLE.open())]
     occs += [o for o in ASH.read_text().split() if o not in occs]
+    lat = {s: [ln.split()[0] for ln in p.read_text().splitlines() if ln.strip()] for s, p in LAT_SETS.items()}
     (OUT / "residual").mkdir(parents=True, exist_ok=True)
     with open(src / "occultationlist.csv") as f, open(OUT / "occultationlist.csv", "w", newline="") as g:
         rd = csv.DictReader(f); w = csv.DictWriter(g, fieldnames=rd.fieldnames); w.writeheader()
-        keep = set(occs); n = 0
+        keep = set(occs).union(*lat.values()); n = 0
         for row in rd:
             if row["occultation_name"] in keep: w.writerow(row); n += 1
     print(f"occultationlist.csv: {n} rows")
     nfiles = 0
     for occ in occs:
-        d = src / "residual" / occ; o = OUT / "residual" / occ; o.mkdir(exist_ok=True)
-        for fpath in sorted(d.iterdir()):
-            dat = np.loadtxt(fpath)
-            with gzip.open(o / (fpath.name + ".gz"), "wt") as g:
-                for nu, t in dat:
-                    g.write(f"{float(nu)!r} {float(t)!r}\n")
-            nfiles += 1
+        nfiles += copy_occ(src / "residual" / occ, OUT / "residual" / occ)
+    for s, names in lat.items():
+        for occ in names:
+            d = src / "residual" / occ
+            if not d.is_dir():
+                d = src / f"residual_{s}" / occ          # a mirror that keeps the sets in separate folders
+            nfiles += copy_occ(d, OUT / f"residual_{s}" / occ)
     size = sum(p.stat().st_size for p in OUT.rglob("*")) / 1e6
-    print(f"wrote {nfiles} residual files for {len(occs)} occultations -> {OUT} ({size:.1f} MB)")
+    print(f"wrote {nfiles} new residual files ({len(occs)} + {sum(map(len, lat.values()))} occultations) -> {OUT} ({size:.1f} MB)")
 
 
 if __name__ == "__main__":

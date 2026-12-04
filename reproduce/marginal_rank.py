@@ -63,7 +63,10 @@ OUT_TXT = OUT_JSON.with_suffix(".txt")
 THR_JSON = _PARENT / "outputs" / "calibrated_background_thresholds.json"
 PROB_JSON = _PARENT / "outputs" / "calibrated_background_problem.json"
 ENGINE_DIR = _PARENT / "outputs" / "detectability_2d_calibrated"
-ARCH_BAND, ARCH_WIN = 0.101039, 0.141152     # the quoted baselines (rounded in the paper to 0.101/0.141)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from archived_baselines import scenario                       # noqa: E402
+# the quoted scenario baselines, read from the threshold archive (round 115: were the literals 0.101039, 0.141152)
+ARCH_BAND, ARCH_WIN = scenario("band"), scenario("window")
 
 
 def marginal_old(idx, nuis_cols, sig, t):
@@ -179,7 +182,7 @@ def main():
                 res["baseline"][f"{sname} | {ns} | {rl}"] = r
     bl = res["baseline"]["band | full 7-param | triplet + band01"]["mmin_tg_new"]
     wl_ = res["baseline"]["window | full 7-param | triplet + window"]["mmin_tg_new"]
-    print(f"  baseline check: band {bl:.6f} Tg (quoted {ARCH_BAND}), window {wl_:.6f} Tg (quoted {ARCH_WIN})")
+    print(f"  baseline check: band {bl:.6f} Tg (quoted {ARCH_BAND:.6f}), window {wl_:.6f} Tg (quoted {ARCH_WIN:.6f})")
     res["baseline_check"] = dict(band_tg=bl, window_tg=wl_, band_quoted=ARCH_BAND, window_quoted=ARCH_WIN,
                                  band_ok=bool(abs(bl - ARCH_BAND) < 5e-6), window_ok=bool(abs(wl_ - ARCH_WIN) < 5e-6))
 

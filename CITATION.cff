@@ -8,9 +8,9 @@ authors:
     affiliation: "Stardust Labs, Ness Ziona, Israel"
 repository-code: "https://github.com/DoronKushnir/stardust-sai-monitor"
 license: MIT
-version: rc12-round109
+version: rc13-round115
 doi: 10.5281/zenodo.24723226
-date-released: "2026-12-01"
+date-released: "2026-12-04"
 preferred-citation:
   type: article
   title: "Design of a dedicated solar-occultation satellite for monitoring stratospheric solid aerosol injection"

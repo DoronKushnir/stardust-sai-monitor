@@ -61,6 +61,8 @@ silica field and orbit sampling.
 | Appendix D | `run_o3_removal_error.py`, `gas_removal_floor_880_widths.py`, `snr_integration_time_trade.py`, `mir_detector_etc.py`, `check_limb_emission_baseline.py`, `analyze_st_temperature_sensitivity.py`, `verify_cfc_contribution.py`, `analyze_hitran_o3_line_uncertainty.py`, `highres_gas_removal_budget.py` | |
 | Appendix E, Table E1, Fig. E1 | `ace_floor/residual_floor_pipeline.py`, `ace_floor/residual_floor_paper1.py` | self-verifying archive (hashes in `manifest.json`) |
 | Sect. 2.2 anchor epoch | `glossac_epoch_check.py` | the 20–25°N SAOD525 median on the paper's epoch and on SAGE III/ISS-only epochs (round 62) |
+| App. D channel-count scaling | `ksweep_scaling.py` | the 1/sqrt(N) coefficient of the visible/NIR-only threshold and its value at 100 channels, from the channel scan of `calibrated_background_problem.py` (round 115) |
+| App. M null test by latitude | `ace_nulltest_latitude.py` | the full-spectrum null test at 20–25°N, 35–55°N and inside the Antarctic vortex (round 115; ACE) |
 | Sect. 1, 8 observables | `signal_vs_background.py` | 0.1 Tg of silica in particles per cm³, column density, and as fractions of the calibrated background's particles above 0.15 µm and optical depth (round 62) |
 | Appendix F coatings | `sensitivity_sulfate_coating.py`, `sensitivity_composite_particle.py` | Bohren–Huffman coated-sphere optics (BHCOAT, validated against `saimon.mie`): a sulfuric-acid shell on the silica cores; a calcite core in a silica shell (rounds 62–63) |
 | Sect. 4.3 positive control | `ace_ash_positive_control.py` | the discriminator on the Lecours et al. (2026) ash–sulfate spectra of the v5.2 release (round 63) |
@@ -118,6 +120,11 @@ cross-section grids are our computed products for the paper's bands.
 
 ## 7. Known differences from the submitted manuscript
 
+All masses in this section are on the corrected reference-layer normalization
+of round 115 (December 2026). The values reported at the time of each earlier
+round were higher by the factor 1/0.9805 and are restated here from their
+rounded values.
+
 * Table F1 (element-width scan) in the paper was corrected in round 50 to
   the values this repository produces (differences ≤ 2 %): the manuscript's
   earlier run had used the 8.74 µm record for the averaging-width scaling.
@@ -128,17 +135,17 @@ cross-section grids are our computed products for the paper's bands.
   directory listing order decide; `ace_fullspectrum_retrieval.py` now breaks
   the tie deterministically (lower height).  The manuscript's null-test
   numbers were updated to this deterministic run in round 51 (window
-  0.033 -> 0.032 Tg, element-averaged 0.040 -> 0.038 Tg, per shell
-  0.29 -> 0.28 Tg, fixed-coarse 0.022 -> 0.021 Tg; the full-spectrum null,
-  0.026 / 0.08 / 0.19 Tg, is unchanged).  The ACE columns of Table F1 had
+  0.032 -> 0.031 Tg, element-averaged 0.039 -> 0.037 Tg, per shell
+  0.28 -> 0.27 Tg, fixed-coarse 0.022 -> 0.021 Tg; the full-spectrum null,
+  0.025 / 0.08 / 0.19 Tg, is unchanged).  The ACE columns of Table F1 had
   last been run in round 33 (before the round-36 floor model) and were re-run
   in round 51 as well (band at 0.1 um: 0.18 -> 0.15 Tg per shell).
 * Rounds 53–54 (referee report RC1): the whole chain was re-run on the
   edge-grid exact gain (0.885 of the former 1.24/P_kk), the design-budget
   floor anchor (1.327 on the measured atlas) and the 8.80-centred grid.
-  Headline thresholds 0.081 -> 0.102 Tg (band) and 0.115 -> 0.141 Tg
+  Headline thresholds 0.079 -> 0.100 Tg (band) and 0.113 -> 0.138 Tg
   (window); per-shell ACE conversion rho 2.46 -> 2.33; Sect. 6 best bin
-  0.021 -> 0.026 Tg; materials 0.64/0.60/0.125 -> 0.78/0.75/0.153 Tg. New
+  0.021 -> 0.025 Tg; materials 0.63/0.59/0.123 -> 0.76/0.74/0.150 Tg. New
   steps: `floorc`, `spike`, `onion`, `m2`, `far`, `o3lat`, `tab53`; new
   Table 2 rows (third sulfate mode free, second optics member free, database
   term coherent). The round-51 reference outputs are in the git history.
@@ -158,18 +165,18 @@ cross-section grids are our computed products for the paper's bands.
 
 * Round 57 (referee report RC2, S3): the band starts at 7.80 µm (47
   elements) so the window is nested in it; every archive re-run — band
-  baseline 0.101 Tg, window 0.141 Tg; the other numbers move by at most a
-  few per cent (third mode 0.183, second member 0.128, alumina 0.150 Tg;
+  baseline 0.099 Tg, window 0.138 Tg; the other numbers move by at most a
+  few per cent (third mode 0.179, second member 0.125, alumina 0.147 Tg;
   ACE band null at 0.1 µm 0.18 Tg per shell; 2-D map within 1 %).
 * Rounds 62–63 (co-author review, October 2026): no archived number of the
   earlier rounds changed. New steps `gepoch`, `obs`, `coat`, `comp`, `ash`:
   the GloSSAC anchor restricted to the SAGE III/ISS period 2017.5–2018.5
-  is unchanged (0.00451 both ways); 0.1 Tg of silica is 0.091 cm⁻³ at
+  is unchanged (0.00451 both ways); 0.1 Tg of silica is 0.093 cm⁻³ at
   20 km, 8.3e4 cm⁻² and 9 % of the background's particles above 0.15 µm
   (`signal_vs_background.json`); a sulfuric-acid shell of 0.1 / 0.3 / 1 / 3
-  times the silica mass moves the band threshold to 0.116 / 0.138 / 0.175 /
-  0.204 Tg (`sulfate_coating.json`); a calcite core in a silica shell gives
-  0.78 / 0.77 / 0.52 / 0.34 / 0.10 Tg per teragram of particle mass for
+  times the silica mass moves the band threshold to 0.113 / 0.135 / 0.172 /
+  0.200 Tg (`sulfate_coating.json`); a calcite core in a silica shell gives
+  0.76 / 0.75 / 0.51 / 0.33 / 0.10 Tg per teragram of particle mass for
   silica volume fractions 0 / 0.25 / 0.5 / 0.75 / 1 (`composite_particle.json`);
   the discriminator run on the 56 ash–sulfate spectra of Lecours et al.
   (2026) in the release returns ash above 3σ in 95 % of them against 1 % of

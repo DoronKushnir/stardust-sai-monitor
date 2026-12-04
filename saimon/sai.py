@@ -45,6 +45,16 @@ def _create_material_sai_layer(
     to air from the tropopause up to ``top_pressure_hpa``, scaled to
     ``target_mass_tg``.  Shared by the silica and calcite constructors -- the
     only material-specific inputs are ``density_kg_m3`` and ``refractive_index``.
+
+    The mixing ratio is fixed by mass closure on the continuous layer, from the
+    tropopause to the exact altitude of ``top_pressure_hpa``, integrated on a
+    1-m grid.  It therefore does not depend on ``altitude_m``.  Until paper 1
+    round 115 the closure integrated the masked profile over ``altitude_m``,
+    and the trapezoid from the top grid point to its zeroed neighbour added
+    half a grid cell that the layer does not hold (2.0 % of the mass on a
+    500-m grid; the half-cell excess found in Paper 2, round 51).  The grid
+    points that carry the layer are unchanged (tropopause to the grid point
+    nearest ``top_pressure_hpa``).
     """
     atm = us_standard_atmosphere(altitude_m)
 
@@ -69,7 +79,20 @@ def _create_material_sai_layer(
         weight_percent_h2so4=100.0,  # Dummy, since density is fixed
         refractive_index=refractive_index, name=name)
 
-    unscaled_mass_kg = col_tmp.global_mass_kg(alt_min_m=tropopause_km * 1000.0)
+    del col_tmp
+    # Mass closure on the continuous layer (see the docstring).
+    z_trop_m = tropopause_km * 1000.0
+    z_scan = np.arange(z_trop_m, 60_000.0 + 0.5, 1.0)
+    p_scan = us_standard_atmosphere(z_scan).pressure_pa
+    z_top_m = float(np.interp(-top_pressure_hpa * 100.0, -p_scan, z_scan))
+    z_cont = np.linspace(z_trop_m, z_top_m, int(np.ceil(z_top_m - z_trop_m)) + 1)
+    col_cont = SulfateAerosolColumn(
+        altitude_m=z_cont,
+        modes=[LognormalModeProfile(name="sai_mode", rmed_m=rmed_nm * 1e-9, sigma=sigma,
+                                    n0_m3_profile=us_standard_atmosphere(z_cont).number_density_m3)],
+        density_kg_m3=density_kg_m3, weight_percent_h2so4=100.0,
+        refractive_index=refractive_index, name=name)
+    unscaled_mass_kg = col_cont.global_mass_kg()
     scale_factor = (target_mass_tg * 1e9) / unscaled_mass_kg
     n0_scaled = n0_shape * scale_factor
 

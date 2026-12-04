@@ -11,7 +11,7 @@
 Gas profile multipliers, five nodes ($14$--$40$~km) (dimensionless) & O$_3$ $30\,\%$, N$_2$O $5\,\%$, CH$_4$ $10\,\%$, H$_2$O $30\,\%$ per node, $6$-km correlation length \\
 Shared temperature offset (K); CFC-12 amplitude (dimensionless) & $2$~K; $3\,\%$ \\
 Source-group intensity scalings, 15 (five O$_3$, two N$_2$O, two CH$_4$, six H$_2$O; dimensionless) & HITRAN code midpoint per group (O$_3$ $7.5\,\%$ for the dominant group; N$_2$O $3.5\,\%$) \\
-Silica amplitude (Tg of the prescribed profile); fine and coarse sulfate amplitudes (dimensionless), median radii (nm), geometric widths (dimensionless) & the final retrieval uses an effectively flat prior on the seven aerosol parameters; a coarse-radius prior of $1000$~nm, a comparison that quantifies the sensitivity to regularization, changes the band value by less than $0.1\,\%$ under the adopted covariance ($\approx0.1186$ against $\approx0.1187$~Tg) \\
+Silica amplitude (Tg of the prescribed profile); fine and coarse sulfate amplitudes (dimensionless), median radii (nm), geometric widths (dimensionless) & the final retrieval uses an effectively flat prior on the seven aerosol parameters; a coarse-radius prior of $1000$~nm, a comparison that quantifies the sensitivity to regularization, changes the band value by less than $0.1\,\%$ under the adopted covariance ($\approx0.1163$ against $\approx0.1164$~Tg) \\
 Wavelength registration; edge softness ($\mu$m) & $0.005~\mu$m; $0.002~\mu$m about the declared $0.005~\mu$m \\
 Measurement covariance (Table~\ref{tab:error_budget}) & radiometric term $e^{y/2}/S_\mathrm{ref}$ per element; per-line scatter $\sigma_\eta^{2}\sum_l a_{li}a_{lj}$ on the window elements; discrepancy term $\sigma_{\mathrm{disc},i} \sigma_{\mathrm{disc},j}\exp[-(\lambda_i-\lambda_j)^2/\ell_\lambda^2]$ with the measured $\sigma_{\mathrm{disc},i}$ and $\ell_\lambda=0.14~\mu$m; triplet rows with the Level-2 fractional errors \\
 Rows & 47 mid-infrared elements as slant optical depths at the $20$-km tangent (the 15 window elements with the gas state, the 32 outer elements with the aerosol columns only) and the three visible/NIR channels as per-shell extinctions; Jacobians, covariances, gain and averaging kernel archived with the analysis code \\
@@ -37,19 +37,19 @@ Measured ACE scatter at the element (the discrepancy term) & $1.86\times10^{-3}$
 \toprule
 \multicolumn{2}{l}{Marginal silica uncertainty, $3\sigma$ per shell [Tg], with the triplet / alone} \\
 \midrule
-Posterior $1\sigma$ per shell, band, propagated measurement covariance $\oplus$ prior contribution (discrepancy, radiometric, line, triplet parts of the first); window & $0.0395 = 0.0356\oplus0.0172$ ($0.0318$, $0.0140$, $0.0075$, $0.0014$); $0.0559 = 0.0450\oplus0.0331$ \\
-Adopted model, band / window & $0.119$ / $0.173$; $0.168$ / $0.336$ \\
-Spectroscopic model alone (no discrepancy term), window / band with the outer elements on the adopted floors & $0.094$ / $0.211$; $0.061$ \\
-Two-stage on the adopted floors (the diagonal-floor scenario), band / window & $0.101$ / $0.175$; $0.141$ / $0.357$ \\
-Two-stage on the measured scatter as independent floors, band / window & $0.076$ / $0.132$; $0.106$ / $0.269$ \\
-Joint fit with the adopted floors as the covariance and the gas state free, window & $0.202$ \\
-Signal-to-noise scan, adopted model (band with the triplet), $S_\mathrm{ref}=400$, $1000$, $2000$, $10^{4}$, $\infty$ & $0.196, 0.136, 0.119, 0.111, 0.110$ \\
-Prior widths halved / doubled (all gases; temperature $1$ / $4$~K; source groups; response), band & $0.117$ / $0.124$, $0.111$ / $0.128$, $0.118$ / $0.120$, $0.119$ / $0.119$ \\
-The same, window & $0.161$ / $0.183$, $0.161$ / $0.176$, $0.158$ / $0.181$, $0.165$ / $0.169$ \\
-Gas correlation length $3$ / $12$~km, band, window & $0.119$ / $0.118$, $0.168$ / $0.167$ \\
-Unretrieved registration error $0.001$ / $0.003$ / $0.01~\mu$m, silica bias & $+0.009$ / $+0.021$ / $+0.075$; retrieved registration $\sigma=0.35$~nm \\
+Posterior $1\sigma$ per shell, band, propagated measurement covariance $\oplus$ prior contribution (discrepancy, radiometric, line, triplet parts of the first); window & $0.0388 = 0.0349\oplus0.0169$ ($0.0312$, $0.0137$, $0.0073$, $0.0014$); $0.0548 = 0.0441\oplus0.0325$ \\
+Adopted model, band / window & $0.116$ / $0.169$; $0.165$ / $0.330$ \\
+Spectroscopic model alone (no discrepancy term), window / band with the outer elements on the adopted floors & $0.092$ / $0.206$; $0.060$ \\
+Two-stage on the adopted floors (the diagonal-floor scenario), band / window & $0.099$ / $0.171$; $0.138$ / $0.350$ \\
+Two-stage on the measured scatter as independent floors, band / window & $0.074$ / $0.129$; $0.104$ / $0.264$ \\
+Joint fit with the adopted floors as the covariance and the gas state free, window & $0.198$ \\
+Signal-to-noise scan, adopted model (band with the triplet), $S_\mathrm{ref}=400$, $1000$, $2000$, $10^{4}$, $\infty$ & $0.192, 0.133, 0.116, 0.108, 0.108$ \\
+Prior widths halved / doubled (all gases; temperature $1$ / $4$~K; source groups; response), band & $0.114$ / $0.121$, $0.109$ / $0.126$, $0.115$ / $0.117$, $0.116$ / $0.116$ \\
+The same, window & $0.158$ / $0.179$, $0.158$ / $0.173$, $0.155$ / $0.177$, $0.162$ / $0.166$ \\
+Gas correlation length $3$ / $12$~km, band, window & $0.117$ / $0.116$, $0.165$ / $0.164$ \\
+Unretrieved registration error $0.001$ / $0.003$ / $0.01~\mu$m, silica bias & $+0.008$ / $+0.020$ / $+0.073$; retrieved registration $\sigma=0.35$~nm \\
 Element observable versus mean optical depth of the gas at $8.80~\mu$m & $0.406$ against $1.186$ \\
-Spectral-grid convergence ($0.005$, $0.0025$, $0.00125$~cm$^{-1}$) & element observable $0.4064, 0.4062, 0.4062$; the grid error of the retrieved mass, $+0.0141$ and $-0.0006$~Tg per shell for the two coarser grids against the finest \\
+Spectral-grid convergence ($0.005$, $0.0025$, $0.00125$~cm$^{-1}$) & element observable $0.4064, 0.4062, 0.4062$; the grid error of the retrieved mass, $+0.0138$ and $-0.0006$~Tg per shell for the two coarser grids against the finest \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -64,20 +64,20 @@ Spectral-grid convergence ($0.005$, $0.0025$, $0.00125$~cm$^{-1}$) & element obs
 \toprule
 Closure test & $M$ [Tg] & bias [Tg] & SD [Tg] & post.\ $\sigma$ [Tg] & $\le1\sigma$ [\%] & $\le2\sigma$ [\%] & $>3\sigma$ [\%] & $>4.54\sigma$ [\%] & initial \\
 \midrule
-final estimator, band, adopted covariance, flat aerosol prior & 0.0 & +0.0026 & 0.0405 & 0.0401 & 69$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 0$^{+4}_{-0}$ & 0$^{+4}_{-0}$ & 98/100 \\
- & 0.05 & +0.0062 & 0.0423 & 0.0403 & 66$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 8$^{+7}_{-4}$ & 0$^{+4}_{-0}$ & 98/100 \\
- & 0.1 & +0.0030 & 0.0379 & 0.0402 & 66$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 30$^{+10}_{-9}$ & 1$^{+4}_{-1}$ & 97/100 \\
- & 0.2 & -0.0078 & 0.0393 & 0.0400 & 65$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 99$^{+1}_{-4}$ & 55$^{+10}_{-10}$ & 98/100 \\
+final estimator, band, adopted covariance, flat aerosol prior & 0.0 & +0.0026 & 0.0397 & 0.0393 & 69$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 0$^{+4}_{-0}$ & 0$^{+4}_{-0}$ & 98/100 \\
+ & 0.05 & +0.0061 & 0.0415 & 0.0395 & 66$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 8$^{+7}_{-4}$ & 0$^{+4}_{-0}$ & 98/100 \\
+ & 0.1 & +0.0029 & 0.0372 & 0.0394 & 66$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 31$^{+10}_{-9}$ & 1$^{+4}_{-1}$ & 97/100 \\
+ & 0.2 & -0.0077 & 0.0386 & 0.0392 & 65$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 99$^{+1}_{-4}$ & 61$^{+10}_{-10}$ & 98/100 \\
 \midrule
-final estimator, window & 0.0 & +0.0089 & 0.0572 & 0.0553 & 64$^{+9}_{-10}$ & 94$^{+4}_{-7}$ & 0$^{+4}_{-0}$ & 0$^{+4}_{-0}$ & 98/100 \\
- & 0.05 & +0.0032 & 0.0471 & 0.0555 & 72$^{+9}_{-10}$ & 99$^{+1}_{-4}$ & 0$^{+4}_{-0}$ & 0$^{+4}_{-0}$ & 89/100 \\
- & 0.1 & +0.0032 & 0.0596 & 0.0555 & 63$^{+9}_{-10}$ & 93$^{+4}_{-7}$ & 19$^{+9}_{-7}$ & 2$^{+5}_{-2}$ & 98/100 \\
- & 0.2 & -0.0061 & 0.0605 & 0.0558 & 67$^{+9}_{-10}$ & 92$^{+4}_{-7}$ & 73$^{+8}_{-10}$ & 17$^{+9}_{-7}$ & 92/100 \\
+final estimator, window & 0.0 & +0.0087 & 0.0560 & 0.0542 & 64$^{+9}_{-10}$ & 94$^{+4}_{-7}$ & 0$^{+4}_{-0}$ & 0$^{+4}_{-0}$ & 98/100 \\
+ & 0.05 & +0.0032 & 0.0461 & 0.0544 & 72$^{+9}_{-10}$ & 99$^{+1}_{-4}$ & 0$^{+4}_{-0}$ & 0$^{+4}_{-0}$ & 89/100 \\
+ & 0.1 & +0.0031 & 0.0585 & 0.0544 & 63$^{+9}_{-10}$ & 93$^{+4}_{-7}$ & 19$^{+9}_{-7}$ & 2$^{+5}_{-2}$ & 98/100 \\
+ & 0.2 & -0.0060 & 0.0593 & 0.0547 & 67$^{+9}_{-10}$ & 92$^{+4}_{-7}$ & 75$^{+8}_{-10}$ & 18$^{+9}_{-7}$ & 92/100 \\
 \midrule
-spectroscopic-only diagnostic, window, flat aerosol prior & 0.0 & +0.0069 & 0.0270 & 0.0304 & 74$^{+8}_{-10}$ & 99$^{+1}_{-4}$ & 0$^{+4}_{-0}$ & 0$^{+4}_{-0}$ & 95/100 \\
- & 0.05 & +0.0038 & 0.0305 & 0.0302 & 64$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 13$^{+8}_{-6}$ & 0$^{+4}_{-0}$ & 99/100 \\
- & 0.1 & +0.0028 & 0.0281 & 0.0302 & 72$^{+9}_{-10}$ & 95$^{+3}_{-6}$ & 69$^{+9}_{-10}$ & 9$^{+7}_{-5}$ & 97/100 \\
- & 0.2 & +0.0097 & 0.0282 & 0.0304 & 77$^{+8}_{-9}$ & 96$^{+3}_{-6}$ & 100$^{+0}_{-4}$ & 99$^{+1}_{-4}$ & 97/100 \\
+spectroscopic-only diagnostic, window, flat aerosol prior & 0.0 & +0.0068 & 0.0265 & 0.0298 & 74$^{+8}_{-10}$ & 99$^{+1}_{-4}$ & 0$^{+4}_{-0}$ & 0$^{+4}_{-0}$ & 95/100 \\
+ & 0.05 & +0.0038 & 0.0299 & 0.0296 & 64$^{+9}_{-10}$ & 97$^{+2}_{-6}$ & 13$^{+8}_{-6}$ & 0$^{+4}_{-0}$ & 99/100 \\
+ & 0.1 & +0.0028 & 0.0275 & 0.0296 & 72$^{+9}_{-10}$ & 95$^{+3}_{-6}$ & 71$^{+9}_{-10}$ & 10$^{+8}_{-5}$ & 97/100 \\
+ & 0.2 & +0.0095 & 0.0276 & 0.0298 & 77$^{+8}_{-9}$ & 96$^{+3}_{-6}$ & 100$^{+0}_{-4}$ & 99$^{+1}_{-4}$ & 97/100 \\
 \midrule
 \multicolumn{10}{>{\raggedright\arraybackslash}p{16.2cm}}{Zero exceedances above $3\sigma$ in the $100$ null draws of the final band estimator bound the exceedance probability below $3.0\,\%$ (exact one-sided $95\,\%$ bound); this is not a test of the $4.54\sigma$ tail.} \\
 \bottomrule
@@ -94,20 +94,20 @@ spectroscopic-only diagnostic, window, flat aerosol prior & 0.0 & +0.0069 & 0.02
 \toprule
 Closure test & $M$ [Tg] & bias [Tg] & SD [Tg] & post.\ $\sigma$ [Tg] & $\le1\sigma$ [\%] & $\le2\sigma$ [\%] & $>3\sigma$ [\%] & $>4.54\sigma$ [\%] & initial \\
 \midrule
-truths at $2\times$ the prior widths & 0.0 & -0.0068 & 0.0496 & 0.0401 & 58$^{+17}_{-18}$ & 85$^{+10}_{-17}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 32/33 \\
- & 0.1 & -0.0078 & 0.0521 & 0.0404 & 55$^{+17}_{-18}$ & 88$^{+9}_{-16}$ & 27$^{+18}_{-14}$ & 3$^{+13}_{-3}$ & 32/33 \\
-Biermann member in the truth & 0.0 & +0.0155 & 0.0438 & 0.0400 & 58$^{+17}_{-18}$ & 91$^{+7}_{-15}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 31/33 \\
- & 0.1 & +0.0223 & 0.0460 & 0.0403 & 70$^{+15}_{-18}$ & 94$^{+5}_{-14}$ & 58$^{+17}_{-18}$ & 9$^{+15}_{-7}$ & 32/33 \\
-air-broadening widths $\times1.1$ & 0.0 & +0.0168 & 0.0404 & 0.0405 & 70$^{+15}_{-18}$ & 94$^{+5}_{-14}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 29/33 \\
- & 0.1 & +0.0137 & 0.0381 & 0.0403 & 73$^{+14}_{-18}$ & 85$^{+10}_{-17}$ & 36$^{+19}_{-16}$ & 12$^{+16}_{-9}$ & 29/33 \\
-fixed database 1 & 0.0 & +0.0129 & 0.0435 & 0.0404 & 61$^{+16}_{-18}$ & 100$^{+0}_{-11}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 32/33 \\
- & 0.1 & +0.0104 & 0.0363 & 0.0400 & 67$^{+15}_{-18}$ & 100$^{+0}_{-11}$ & 39$^{+18}_{-16}$ & 0$^{+11}_{-0}$ & 32/33 \\
-fixed database 2 & 0.0 & -0.0057 & 0.0370 & 0.0403 & 73$^{+14}_{-18}$ & 97$^{+3}_{-13}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 30/33 \\
- & 0.1 & +0.0238 & 0.0386 & 0.0404 & 64$^{+16}_{-19}$ & 100$^{+0}_{-11}$ & 48$^{+18}_{-18}$ & 0$^{+11}_{-0}$ & 29/33 \\
-fixed database 3 & 0.0 & -0.0210 & 0.0417 & 0.0396 & 64$^{+16}_{-19}$ & 94$^{+5}_{-14}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 30/33 \\
- & 0.1 & -0.0117 & 0.0326 & 0.0399 & 82$^{+11}_{-17}$ & 100$^{+0}_{-11}$ & 24$^{+18}_{-13}$ & 0$^{+11}_{-0}$ & 30/33 \\
+truths at $2\times$ the prior widths & 0.0 & -0.0066 & 0.0487 & 0.0393 & 58$^{+17}_{-18}$ & 85$^{+10}_{-17}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 32/33 \\
+ & 0.1 & -0.0077 & 0.0511 & 0.0396 & 55$^{+17}_{-18}$ & 88$^{+9}_{-16}$ & 27$^{+18}_{-14}$ & 3$^{+13}_{-3}$ & 32/33 \\
+Biermann member in the truth & 0.0 & +0.0152 & 0.0430 & 0.0393 & 58$^{+17}_{-18}$ & 91$^{+7}_{-15}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 31/33 \\
+ & 0.1 & +0.0218 & 0.0451 & 0.0395 & 70$^{+15}_{-18}$ & 94$^{+5}_{-14}$ & 61$^{+16}_{-18}$ & 12$^{+16}_{-9}$ & 32/33 \\
+air-broadening widths $\times1.1$ & 0.0 & +0.0164 & 0.0396 & 0.0397 & 70$^{+15}_{-18}$ & 94$^{+5}_{-14}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 29/33 \\
+ & 0.1 & +0.0135 & 0.0374 & 0.0395 & 73$^{+14}_{-18}$ & 85$^{+10}_{-17}$ & 39$^{+18}_{-16}$ & 12$^{+16}_{-9}$ & 29/33 \\
+fixed database 1 & 0.0 & +0.0126 & 0.0426 & 0.0396 & 61$^{+16}_{-18}$ & 100$^{+0}_{-11}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 32/33 \\
+ & 0.1 & +0.0102 & 0.0356 & 0.0392 & 67$^{+15}_{-18}$ & 100$^{+0}_{-11}$ & 39$^{+18}_{-16}$ & 0$^{+11}_{-0}$ & 32/33 \\
+fixed database 2 & 0.0 & -0.0056 & 0.0362 & 0.0395 & 73$^{+14}_{-18}$ & 97$^{+3}_{-13}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 30/33 \\
+ & 0.1 & +0.0233 & 0.0378 & 0.0396 & 64$^{+16}_{-19}$ & 100$^{+0}_{-11}$ & 52$^{+18}_{-18}$ & 0$^{+11}_{-0}$ & 29/33 \\
+fixed database 3 & 0.0 & -0.0206 & 0.0409 & 0.0388 & 64$^{+16}_{-19}$ & 94$^{+5}_{-14}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 30/33 \\
+ & 0.1 & -0.0115 & 0.0320 & 0.0391 & 82$^{+11}_{-17}$ & 100$^{+0}_{-11}$ & 30$^{+18}_{-15}$ & 0$^{+11}_{-0}$ & 30/33 \\
 \midrule
-\multicolumn{10}{>{\raggedright\arraybackslash}p{16.2cm}}{Observed across the three fixed-database tests, spread of the per-database mean of the null $0.0096$~Tg; within-database SD $0.0417$~Tg.} \\
+\multicolumn{10}{>{\raggedright\arraybackslash}p{16.2cm}}{Observed across the three fixed-database tests, spread of the per-database mean of the null $0.0094$~Tg; within-database SD $0.0409$~Tg.} \\
 \bottomrule
 \end{tabular}
 \end{table*}

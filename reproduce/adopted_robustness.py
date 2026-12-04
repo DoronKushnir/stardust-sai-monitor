@@ -47,6 +47,16 @@ MU_COAT = (0.1, 0.3)
 WT, TK = 65.0, 223.0
 
 
+def _history(old, marker):
+    """The commented history kept below a regenerated table: the block that already follows the marker in the
+    existing file, verbatim, or the whole existing file commented out when it carries no marker yet (so reruns do
+    not nest the comments)."""
+    for i, l in enumerate(old):
+        if l.startswith(marker):
+            return [x for x in old[i:] if x.strip()]
+    return [marker] + ["% " + l for l in old if l.strip()]
+
+
 def log(*a):
     print(*a, flush=True)
 
@@ -268,22 +278,47 @@ def main():
     write_altitude_table(res)
 
 
+def scenario_values():
+    """The scenario columns of the two tables, read from the archives of the diagonal-floor scenario (round 115: they were
+    literals of rounds 35 to 67).  Returns (band, window) dictionaries of formatted strings."""
+    ld = lambda n: json.load(open(ROOT / "outputs" / n))      # noqa: E731
+    ds, res, m2, co = ld("design_sensitivity_calibrated.json"), ld("resolution_sensitivity_calibrated.json"), ld("m2_vertical_correlation_floor.json"), ld("sulfate_coating.json")
+    out = []
+    for cfg, st in (("band", "band 8-13 @0.1"), ("window", "window 7.8-9.3 @0.1")):
+        S, A, R = ds["sets"][st], ds["archived"][cfg], res["results"][cfg]
+        f3 = lambda v: f"{v:.3f}"      # noqa: E731
+        out.append(dict(
+            baseline=f"${f3(S['baseline_7p'])}$", post_ht=f"${f3(A['post_ht'])}$", optics_swap=f"${f3(A['optics_swap'])}$",
+            mir_offset=(f"${A['mir_offset']:.2f}$" if cfg == "window" else f"${f3(A['mir_offset'])}$"), uniform=f"${f3(A['uniform_floors'])}$",
+            floors=f"${f3(A['floor_scan']['2.0'])}$ / ${f3(A['floor_scan']['0.5'])}$", coherent=f"${f3(m2['thresholds_tg'][cfg]['mixed_measured'])}$",
+            exp_corr=f"${f3(R['0.1']['mmin_corr']['0.1'])}$ / ${f3(R['0.1']['mmin_corr']['0.25'])}$ (${f3(R['0.1']['mmin'])}$)",
+            loading=f"${f3(A['loading']['0.0030'])}$--${f3(A['loading']['0.0100'])}$", width=f"${f3(R['0.05']['mmin'])}$ / ${f3(R['0.25']['mmin'])}$",
+            third_mode=f"${f3(S['third_mode'])}$", second_member=f"${f3(S['second_member'])}$",
+            sigma=f"${f3(S['sigma_psd']['1.5'])}$ / ${f3(S['sigma_psd']['1.8'])}$", rmed=f"${f3(S['rmed']['150.0'])}$ / ${f3(S['rmed']['600.0'])}$",
+            franta=f"${f3(S['franta'])}$", agg=f"${f3(S['agglomerate']['1 Tg/yr'])}$ / ${f3(S['agglomerate']['8 Tg/yr'])}$",
+            coat=f"${f3(co['sets'][st]['0.1']['mmin_tg'])}$ / ${f3(co['sets'][st]['0.3']['mmin_tg'])}$",
+            g_vis=f"${f3(S['g_vis']['0.5'])}$ / ${f3(S['g_vis']['4.0'])}$", alt_16_24=f"${f3(S['altitude']['16'])}$ / ${f3(S['altitude']['24'])}$",
+            altitude={z: f3(S["altitude"][z]) for z in ("16", "18", "20", "22", "24")}, baseline_value=S["baseline_7p"]))
+    return out
+
+
 def write_altitude_table(res):
     T = ROOT / "tables/altitude_scan.tex"
     old = T.read_text().split("\n")
     a = res["rows"]["altitude"]
     f = lambda v: f"{v:.3f}"      # noqa: E731
     L = ["% Moved from sections/appendix_sensitivity.tex in round 44 (was an inline tabular).",
-         "% Round 75: adopted-model columns added by reproduce/adopted_robustness.py (outputs/adopted_robustness.json); the scenario columns are the round-35c values.",
+         "% Round 75: adopted-model columns added by reproduce/adopted_robustness.py (outputs/adopted_robustness.json); the scenario columns are read from outputs/design_sensitivity_calibrated.json (round 115).",
          "\\begin{table}[t]",
          "\\caption{Single-sounding threshold $M_{\\min}^{(3\\sigma)}$ against the tangent altitude for the $7.8$--$13~\\mu$m band and its $7.8$--$9.3~\\mu$m window (heritage triplet, six background parameters free beside the silica amplitude, calibrated undisturbed background). Adopted model: the joint retrieval of Table~\\ref{tab:error_budget} re-evaluated at each tangent, with the discrepancy term constant with altitude (in parentheses, scaled by the measured $16$--$19$ and $22$--$25$-km bins of Appendix~\\ref{app:acefloor}). Scenario: the diagonal-floor scenario with the per-element floors re-derived per tangent altitude.}",
          "\\label{tab:altitude_scan}", "\\centering", "\\small", "\\begin{tabular}{ccccc}", "\\toprule",
          "$z$ [km] & Band, adopted [Tg] & Window, adopted [Tg] & Band, scenario [Tg] & Window, scenario [Tg] \\\\", "\\midrule"]
-    scen = {"16": ("0.056", "0.078"), "18": ("0.077", "0.108"), "20": ("0.101", "0.141"), "22": ("0.125", "0.175"), "24": ("0.146", "0.204")}
+    sb, sw = scenario_values()
+    scen = {z: (sb["altitude"][z], sw["altitude"][z]) for z in ("16", "18", "20", "22", "24")}
     for z in ("16", "18", "20", "22", "24"):
         r = a[z]
         L.append(f"${z}$ & {f(r['band'])} ({f(r['band_atlas'])}) & {f(r['window'])} ({f(r['window_atlas'])}) & ${scen[z][0]}$ & ${scen[z][1]}$ \\\\")
-    L += ["\\bottomrule", "\\end{tabular}", "\\end{table}", "", "% ---- round-74 version ----"] + ["% " + l for l in old if l.strip()]
+    L += ["\\bottomrule", "\\end{tabular}", "\\end{table}", "", ] + _history(old, "% ---- round-74 version ----")
     T.write_text(strip_markers("\n".join(L) + "\n"))
     log("table ->", T)
 
@@ -292,12 +327,13 @@ def write_table(res):
     r = res["rows"]
     f = lambda v: f"{v:.3f}" if v < 1.0 else f"{v:.2f}"      # noqa: E731
     old = TEX.read_text().split("\n")
+    sb, sw = scenario_values()
     lines = ["% Moved from sections/design.tex in round 44 (tables live in tables/).",
              "% Round 75: regenerated by reproduce/adopted_robustness.py (outputs/adopted_robustness.json): the two 'adopted model'",
-             "% columns are new; the scenario columns are the round-53 to round-67 values. The round-74 version of this file is kept below as comments.",
+             "% columns are new; the scenario columns are read from the scenario archives (round 115: scenario_values()). The round-74 version of this file is kept below as comments.",
              "\\begin{table*}[t]",
              "\\caption{Sensitivity of the single-sounding threshold $M_{\\min}^{(3\\sigma)}$ at $z=20$~km (heritage triplet, the six background parameters free, silica amplitude fitted, calibrated undisturbed background) for the $7.8$--$13~\\mu$m band at $0.1~\\mu$m sampling and for its $7.8$--$9.3~\\mu$m window subset. "
-             "``Adopted'' is the joint retrieval under the measurement model of Table~\\ref{tab:error_budget} (baselines $0.119$ and $0.168$~Tg); ``scenario'' is the diagonal-floor scenario of that table (baselines $0.101$ and $0.141$~Tg), in which the scans of Appendix~\\ref{app:sensitivity} were made. In the adopted column the rows that scale the floors scale the discrepancy term (all three mid-infrared terms in parentheses), the constant offset and the exponential correlation are the scenarios of Table~\\ref{tab:error_budget}, the element-width row is not repeated (no measured scatter exists at $0.05~\\mu$m), and the vertically coherent database row is superseded by the multi-tangent retrieval of Appendix~\\ref{app:tracegas_geometry}. The altitude rows carry the discrepancy term constant with altitude (scaled by the measured $16$--$19$ and $22$--$25$-km bins of Appendix~\\ref{app:acefloor} in parentheses).}",
+             "``Adopted'' is the joint retrieval under the measurement model of Table~\\ref{tab:error_budget} (baselines $" + f"{r['baseline']['band']:.3f}" + "$ and $" + f"{r['baseline']['window']:.3f}" + "$~Tg); ``scenario'' is the diagonal-floor scenario of that table (baselines $" + f"{sb['baseline_value']:.3f}" + "$ and $" + f"{sw['baseline_value']:.3f}" + "$~Tg), in which the scans of Appendix~\\ref{app:sensitivity} were made. In the adopted column the rows that scale the floors scale the discrepancy term (all three mid-infrared terms in parentheses), the constant offset and the exponential correlation are the scenarios of Table~\\ref{tab:error_budget}, the element-width row is not repeated (no measured scatter exists at $0.05~\\mu$m), and the vertically coherent database row is superseded by the multi-tangent retrieval of Appendix~\\ref{app:tracegas_geometry}. The altitude rows carry the discrepancy term constant with altitude (scaled by the measured $16$--$19$ and $22$--$25$-km bins of Appendix~\\ref{app:acefloor} in parentheses).}",
              "\\label{tab:robust_summary}", "\\centering", "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}",
              "\\begin{adjustbox}{max width=\\textwidth}", "\\begin{tabular}{p{7.0cm}cccc}", "\\toprule",
              "Perturbation & \\multicolumn{2}{c}{Adopted model [Tg]} & \\multicolumn{2}{c}{Scenario [Tg]} \\\\",
@@ -305,40 +341,40 @@ def write_table(res):
     def row(label, a_b, a_w, s_b, s_w):
         lines.append(f"{label} & {a_b} & {a_w} & {s_b} & {s_w} \\\\")
     b = r["baseline"]
-    row("Baseline", f(b["band"]), f(b["window"]), "$0.101$", "$0.141$")
+    row("Baseline", f(b["band"]), f(b["window"]), sb["baseline"], sw["baseline"])
     lines.append("\\midrule")
-    row("Sulfate microphysics: post--Hunga Tonga calibration", f(r["post_hunga_tonga"]["band"]), f(r["post_hunga_tonga"]["window"]), "$0.100$", "$0.146$")
-    row("Sulfate member optics: Biermann $70$~wt\\,\\%, $215$~K", f(r["member_biermann"]["band"]), f(r["member_biermann"]["window"]), "$0.103$", "$0.143$")
-    row("Constant offset common to all MIR elements, free", f(r["gray_offset"]["band"]), f(r["gray_offset"]["window"]), "$0.102$", "$0.26$")
-    row("Uniform floors (adopted: discrepancy term at the $8.80$-$\\mu$m level everywhere)", f(r["uniform_level"]["band"]), f(r["uniform_level"]["window"]), "$0.083$", "$0.113$")
+    row("Sulfate microphysics: post--Hunga Tonga calibration", f(r["post_hunga_tonga"]["band"]), f(r["post_hunga_tonga"]["window"]), sb["post_ht"], sw["post_ht"])
+    row("Sulfate member optics: Biermann $70$~wt\\,\\%, $215$~K", f(r["member_biermann"]["band"]), f(r["member_biermann"]["window"]), sb["optics_swap"], sw["optics_swap"])
+    row("Constant offset common to all MIR elements, free", f(r["gray_offset"]["band"]), f(r["gray_offset"]["window"]), sb["mir_offset"], sw["mir_offset"])
+    row("Uniform floors (adopted: discrepancy term at the $8.80$-$\\mu$m level everywhere)", f(r["uniform_level"]["band"]), f(r["uniform_level"]["window"]), sb["uniform"], sw["uniform"])
     row("MIR floors $\\times2$ / $\\times0.5$ (adopted: discrepancy term; all terms in parentheses)",
         f"{f(r['disc_x2']['band'])} / {f(r['disc_x0.5']['band'])} ({f(r['all_terms_x2']['band'])} / {f(r['all_terms_x0.5']['band'])})",
         f"{f(r['disc_x2']['window'])} / {f(r['disc_x0.5']['window'])} ({f(r['all_terms_x2']['window'])} / {f(r['all_terms_x0.5']['window'])})",
-        "$0.202$ / $0.051$", "$0.282$ / $0.071$")
-    row("Database line-intensity term vertically coherent (Sect.~\\ref{sec:dz_scaling}; adopted: Appendix~\\ref{app:tracegas_geometry})", "--", "--", "$0.078$", "$0.109$")
+        sb["floors"], sw["floors"])
+    row("Database line-intensity term vertically coherent (Sect.~\\ref{sec:dz_scaling}; adopted: Appendix~\\ref{app:tracegas_geometry})", "--", "--", sb["coherent"], sw["coherent"])
     e = r["exp_corr"]
     row("Floors exponentially correlated, \\ClaudeText{$\\ell_\\lambda=0.1$} / $0.25~\\mu$m (independent in parentheses)",
         f"{f(e['band_l0p1'])} / {f(e['band_l0p25'])} ({f(e['band_indep'])})", f"{f(e['window_l0p1'])} / {f(e['window_l0p25'])} ({f(e['window_indep'])})",
-        "$0.124$ / $0.107$ ($0.108$)", "$0.159$ / $0.131$ ($0.150$)")
+        sb["exp_corr"], sw["exp_corr"])
     lo, hi = r["loading"]["0.003"], r["loading"]["0.01"]
-    row("Background loading $\\mathrm{SAOD}_{525}=0.003$--$0.010$", f"{f(lo['band'])}--{f(hi['band'])}", f"{f(lo['window'])}--{f(hi['window'])}", "$0.101$--$0.101$", "$0.141$--$0.141$")
-    row("Element width $0.05$ / $0.25~\\mu$m", "--", "--", "$0.079$ / $0.176$", "$0.108$ / $0.279$")
-    row("Enlarged background family: third sulfate mode free ($r_\\text{med}$, \\ClaudeText{$\\sigma_\\mathrm{psd}$}, amplitude; ten aerosol parameters\\ClaudeText{, $49$ in the joint state})", f(r["third_mode"]["band"]), f(r["third_mode"]["window"]), "$0.183$", "$0.337$")
-    row("Enlarged background family: second optics member (Biermann) as a free amplitude (eight aerosol parameters\\ClaudeText{, $47$ in the joint state})", f(r["second_member_column"]["band"]), f(r["second_member_column"]["window"]), "$0.128$", "$0.220$")
+    row("Background loading $\\mathrm{SAOD}_{525}=0.003$--$0.010$", f"{f(lo['band'])}--{f(hi['band'])}", f"{f(lo['window'])}--{f(hi['window'])}", sb["loading"], sw["loading"])
+    row("Element width $0.05$ / $0.25~\\mu$m", "--", "--", sb["width"], sw["width"])
+    row("Enlarged background family: third sulfate mode free ($r_\\text{med}$, \\ClaudeText{$\\sigma_\\mathrm{psd}$}, amplitude; ten aerosol parameters\\ClaudeText{, $49$ in the joint state})", f(r["third_mode"]["band"]), f(r["third_mode"]["window"]), sb["third_mode"], sw["third_mode"])
+    row("Enlarged background family: second optics member (Biermann) as a free amplitude (eight aerosol parameters\\ClaudeText{, $47$ in the joint state})", f(r["second_member_column"]["band"]), f(r["second_member_column"]["window"]), sb["second_member"], sw["second_member"])
     lines.append("\\midrule")
-    row("Silica PSD width $\\sigma_\\text{psd}=1.5$ / $1.8$", f"{f(r['sig1.5']['band'])} / {f(r['sig1.8']['band'])}", f"{f(r['sig1.5']['window'])} / {f(r['sig1.8']['window'])}", "$0.107$ / $0.143$", "$0.156$ / $0.244$")
-    row("Silica $r_\\text{med}=150$ / $600$~nm", f"{f(r['rmed150']['band'])} / {f(r['rmed600']['band'])}", f"{f(r['rmed150']['window'])} / {f(r['rmed600']['window'])}", "$0.102$ / $0.128$", "$0.140$ / $0.219$")
-    row("Silica optics: \\citet{Franta2016}", f(r["franta"]["band"]), f(r["franta"]["window"]), "$0.109$", "$0.150$")
-    row("Coagulation: $1$ / $8$~Tg\\,yr$^{-1}$", f"{f(r['agg1']['band'])} / {f(r['agg8']['band'])}", f"{f(r['agg1']['window'])} / {f(r['agg8']['window'])}", "$0.101$ / $0.103$", "$0.142$ / $0.146$")
-    row("Sulfate shell, $0.1$ / $0.3$ of the silica mass (Table~\\ref{tab:coating_scans})", f"{f(r['coat0.1']['band'])} / {f(r['coat0.3']['band'])}", f"{f(r['coat0.1']['window'])} / {f(r['coat0.3']['window'])}", "$0.116$ / $0.138$", "$0.173$ / $0.236$")
+    row("Silica PSD width $\\sigma_\\text{psd}=1.5$ / $1.8$", f"{f(r['sig1.5']['band'])} / {f(r['sig1.8']['band'])}", f"{f(r['sig1.5']['window'])} / {f(r['sig1.8']['window'])}", sb["sigma"], sw["sigma"])
+    row("Silica $r_\\text{med}=150$ / $600$~nm", f"{f(r['rmed150']['band'])} / {f(r['rmed600']['band'])}", f"{f(r['rmed150']['window'])} / {f(r['rmed600']['window'])}", sb["rmed"], sw["rmed"])
+    row("Silica optics: \\citet{Franta2016}", f(r["franta"]["band"]), f(r["franta"]["window"]), sb["franta"], sw["franta"])
+    row("Coagulation: $1$ / $8$~Tg\\,yr$^{-1}$", f"{f(r['agg1']['band'])} / {f(r['agg8']['band'])}", f"{f(r['agg1']['window'])} / {f(r['agg8']['window'])}", sb["agg"], sw["agg"])
+    row("Sulfate shell, $0.1$ / $0.3$ of the silica mass (Table~\\ref{tab:coating_scans})", f"{f(r['coat0.1']['band'])} / {f(r['coat0.3']['band'])}", f"{f(r['coat0.1']['window'])} / {f(r['coat0.3']['window'])}", sb["coat"], sw["coat"])
     lines.append("Reststrahlen peak, $r_\\text{med}=150\\to600$~nm & \\multicolumn{4}{l}{$8.79\\to8.84~\\mu$m} \\\\")
     lines.append("\\midrule")
-    row("Visible/NIR noise $\\times0.5$ / $\\times4$", f"{f(r['vis_noise_x0.5']['band'])} / {f(r['vis_noise_x4']['band'])}", f"{f(r['vis_noise_x0.5']['window'])} / {f(r['vis_noise_x4']['window'])}", "$0.101$ / $0.102$", "$0.141$ / $0.141$")
+    row("Visible/NIR noise $\\times0.5$ / $\\times4$", f"{f(r['vis_noise_x0.5']['band'])} / {f(r['vis_noise_x4']['band'])}", f"{f(r['vis_noise_x0.5']['window'])} / {f(r['vis_noise_x4']['window'])}", sb["g_vis"], sw["g_vis"])
     a16, a24 = r["altitude"]["16"], r["altitude"]["24"]
     row("Altitude $16$ / $24$~km", f"{f(a16['band'])} / {f(a24['band'])} ({f(a16['band_atlas'])} / {f(a24['band_atlas'])})",
-        f"{f(a16['window'])} / {f(a24['window'])} ({f(a16['window_atlas'])} / {f(a24['window_atlas'])})", "$0.056$ / $0.146$", "$0.078$ / $0.204$")
+        f"{f(a16['window'])} / {f(a24['window'])} ({f(a16['window_atlas'])} / {f(a24['window_atlas'])})", sb["alt_16_24"], sw["alt_16_24"])
     lines += ["\\bottomrule", "\\end{tabular}", "\\end{adjustbox}", "\\end{table*}", ""]
-    lines += ["% ---- round-74 version of this table (before the adopted-model columns) ----"] + ["% " + l for l in old if l.strip()]
+    lines += _history(old, "% ---- round-74 version of this table (before the adopted-model columns) ----")
     TEX.write_text(strip_markers("\n".join(lines) + "\n"))
     log("table ->", TEX)
 

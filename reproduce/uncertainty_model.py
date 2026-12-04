@@ -513,12 +513,17 @@ log(f"   coherent +2 % O3: dy(20 km, 8.80) = {r_['dy_880_at_20km_od']:.2e} OD; p
 
 # ---------------------------------------------------------------- 5. the exponential scan of Appendix D6 as fine-grid ratios
 # the table values (Table F1 / Appendix D6) and their ratios, independent of the archive layout
-tab = dict(band_indep=0.108, band_l0p1=0.124, band_l0p25=0.107, window_indep=0.150, window_l0p1=0.159, window_l0p25=0.131)
+# round 115: read from the element-width archive and the threshold archive (were literals of the table)
+from archived_baselines import scenario                                 # noqa: E402
+_res = json.load(open(ROOT / "outputs" / "resolution_sensitivity_calibrated.json"))["results"]
+tab = {f"{c}_{k}": float(v) for c in ("band", "window")
+       for k, v in (("indep", _res[c]["0.1"]["mmin"]), ("l0p1", _res[c]["0.1"]["mmin_corr"]["0.1"]), ("l0p25", _res[c]["0.1"]["mmin_corr"]["0.25"]))}
+_b0, _w0 = scenario("band"), scenario("window")
 ratios = dict(band_l0p1_over_indep=tab["band_l0p1"] / tab["band_indep"] - 1, band_l0p25_over_indep=tab["band_l0p25"] / tab["band_indep"] - 1,
               window_l0p1_over_indep=tab["window_l0p1"] / tab["window_indep"] - 1, window_l0p25_over_indep=tab["window_l0p25"] / tab["window_indep"] - 1,
-              band_l0p1_over_0p101=tab["band_l0p1"] / 0.101 - 1, band_l0p25_over_0p101=tab["band_l0p25"] / 0.101 - 1,
-              window_l0p1_over_0p141=tab["window_l0p1"] / 0.141 - 1, window_l0p25_over_0p141=tab["window_l0p25"] / 0.141 - 1)
-arch["exponential_scan_ratios"] = dict(table_values=tab, ratios=ratios,
+              band_l0p1_over_design_baseline=tab["band_l0p1"] / _b0 - 1, band_l0p25_over_design_baseline=tab["band_l0p25"] / _b0 - 1,
+              window_l0p1_over_design_baseline=tab["window_l0p1"] / _w0 - 1, window_l0p25_over_design_baseline=tab["window_l0p25"] / _w0 - 1)
+arch["exponential_scan_ratios"] = dict(table_values=tab, design_baselines=dict(band=_b0, window=_w0), ratios=ratios,
                                        note="the paper's '+7 to +23 %' mixed the fine-grid correlated values with the design-grid baselines; on the common fine grid the ratios are those listed")
 log("[5] exponential-scan ratios on the fine grid: " + ", ".join(f"{k} {100*v:+.1f} %" for k, v in ratios.items() if "indep" in k))
 

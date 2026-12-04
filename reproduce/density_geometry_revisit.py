@@ -34,7 +34,9 @@ OUT = ROOT / "outputs/density_geometry_revisit.json"
 FIG = ROOT / "figures/injection_geometry.png"
 NC = str(ROOT / "data/models/Silica_05_no_coagulation_with2D.nc")
 Z_LO, Z_HI, Z_TABLE = 12.0, 28.0, 20.47
-M_SENS_TG = 0.119                                                               # adopted band + triplet sensitivity (Eq. 2)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from archived_baselines import adopted                                            # noqa: E402
+M_SENS_TG = adopted("band")       # adopted band + triplet sensitivity (Eq. 2), from outputs/adopted_robustness.json (round 115: was the literal 0.119)
 ORBITS = {"ISS-like": dict(inclination_deg=51.6, altitude_km=420.0),
           "dedicated 70": dict(inclination_deg=70.0, altitude_km=650.0)}          # as reproduce/detectability_2d_calibrated.py
 
@@ -51,7 +53,7 @@ def densities(res):
                             at_sensitivity=dict(mass_tg=M_SENS_TG, n_p_cm3=M_SENS_TG * n_p * 1e-6, mass_density_ng_m3=M_SENS_TG * rho_m * 1e12),
                             at_0p1_tg=dict(n_p_cm3=0.1 * n_p * 1e-6, mass_density_ng_m3=0.1 * rho_m * 1e12))
     print(f"20 km: n_p {n_p:.4g} m^-3 per Tg, <V> {vol:.4g} m^3, mass density {rho_m*1e12:.4g} ng m^-3 per Tg; "
-          f"at {M_SENS_TG} Tg: {M_SENS_TG*n_p*1e-6:.3f} cm^-3, {M_SENS_TG*rho_m*1e12:.2f} ng m^-3; at 0.1 Tg: {0.1*n_p*1e-6:.3f} cm^-3, {0.1*rho_m*1e12:.2f} ng m^-3")
+          f"at {M_SENS_TG:.4f} Tg: {M_SENS_TG*n_p*1e-6:.3f} cm^-3, {M_SENS_TG*rho_m*1e12:.2f} ng m^-3; at 0.1 Tg: {0.1*n_p*1e-6:.3f} cm^-3, {0.1*rho_m*1e12:.2f} ng m^-3")
 
 
 def coverage(lat, v, thr=0.1):

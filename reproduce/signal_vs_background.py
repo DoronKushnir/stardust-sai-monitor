@@ -10,7 +10,7 @@ background (calibrated_background_thresholds.py machinery):
 
   * the 1D silica layer (constant mixing ratio 16 km -> 30 hPa, Segev-2026
     PSD r_med = 268 nm, sigma = 1.31, rho = 2200 kg m^-3) at the baseline
-    threshold mass M = 0.101 Tg and at 0.1 Tg: number density at 20 km,
+    scenario band threshold mass (0.099 Tg since round 115) and at 0.1 Tg: number density at 20 km,
     global-mean column number density, column mass;
   * the calibrated quiet background (GloSSAC 20-25N 2016.5-2018.5 profile,
     SAOD525 = 0.0045, fine mode 60 nm/1.6 at 82 % and coarse mode
@@ -45,7 +45,10 @@ from saimon.sai import create_silica_sai_layer  # noqa: E402
 from saimon.psd import LognormalPSD  # noqa: E402
 from saimon.sai_2d import R_EARTH_M  # noqa: E402
 
-M_TG = (0.101, 0.1)
+from archived_baselines import scenario  # noqa: E402
+# round 115: the scenario band threshold is read from its archive (was the literal 0.101); the archive key stays "threshold"
+M_TG = (scenario("band"), 0.1)
+M_KEY = ("threshold", "0.1")
 Z_TROP_M = 16_000.0
 R_CUT_M = 0.15e-6
 OUT = _ROOT / "outputs" / "signal_vs_background.json"
@@ -84,7 +87,7 @@ def main():
     ri_kp = SilicaRefractiveIndex("data/optics/SiO2_KitamuraPopova.yml")
     area = 4 * np.pi * R_EARTH_M ** 2
     out = {"silica": {}, "background": {}}
-    for M in M_TG:
+    for M, key in zip(M_TG, M_KEY):
         lay = create_silica_sai_layer(ALT, M, refractive_index=ri_kp,
                                       rmed_nm=RMED_SIL_NM, sigma=SIGMA_SIL)
         ncol, n = column_number_m2(lay)
@@ -92,7 +95,7 @@ def main():
         d.update(mass_tg=M, n20_cm3=float(n[iz] * 1e-6), column_cm2=ncol * 1e-4,
                  column_mass_mg_m2=M * 1e9 / area * 1e6,
                  frac_above_015um=frac_above(RMED_SIL_NM, SIGMA_SIL, R_CUT_M))
-        out["silica"][str(M)] = d
+        out["silica"][key] = d
     bg = TwoComponentBackground(glossac_2025N_quiet_profile(), CAL_QUIET, ri65, wt65, T65)
     cols = bg.columns()
     tot = {"n20_cm3": 0.0, "n20_cm3_above_015um": 0.0, "column_cm2": 0.0,

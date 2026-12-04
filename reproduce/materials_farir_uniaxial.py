@@ -211,5 +211,8 @@ if __name__ == "__main__":
         run_red()
     elif a.mat:
         run_far(a.mat)
-    else:
-        ap.error("--mat or --merge")
+    else:   # no argument: every material, the red extension, then the merge (make_all step farir71)
+        for m in MATS:
+            run_far(m)
+        run_red()
+        merge()

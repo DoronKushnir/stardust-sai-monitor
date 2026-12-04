@@ -79,8 +79,8 @@ OUT_JSON = OUTDIR / "ace_nulltest_nonlinear_refit.json"
 OUT_CSV = OUTDIR / "ace_nulltest_nonlinear_refit_perocc.csv"
 QTAB = OUTDIR / "mie_qext_tables.npz"
 LOG = OUTDIR / "log_ace_nonlinear_refit.txt"
-R70_JSON = OUTDIR / "ace_nulltest_diagnostics.json"
-R70_CSV = OUTDIR / "ace_nulltest_diagnostics_perocc.csv"
+R70_JSON = OUTDIR / "ace_v52" / "nulltest_diagnostics.json"
+R70_CSV = OUTDIR / "ace_v52" / "nulltest_diagnostics_perocc.csv"
 
 R_GRID = np.logspace(np.log10(1e-9), np.log10(10e-6), 700)   # the engine's grid
 ADMISSIBLE = {"fine": ((30.0, 150.0), (1.3, 2.0)),
