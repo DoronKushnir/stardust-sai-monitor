@@ -9,10 +9,8 @@ Writes tables/element_closure.tex.  Run from the repo root.
 """
 from __future__ import annotations
 
-import sys
 import json
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from saimon.texmarkers import strip_markers  # noqa: E402  (submitted tables carry no review markers)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "tables/element_closure.tex"
@@ -60,16 +58,15 @@ L.append(r"Source-group intensity scalings, 15 (five O$_3$, two N$_2$O, two CH$_
 PW = U["audit"]["prior_width_scan"]   # round 82: the window option was removed; the band with the triplet is the adopted configuration
 L.append(r"Silica amplitude (Tg of the prescribed profile); fine and coarse sulfate amplitudes (dimensionless), median radii (nm), geometric widths (dimensionless) & the final retrieval uses an effectively flat prior on the seven aerosol parameters; a coarse-radius prior of $1000$~nm, a comparison that quantifies the sensitivity to regularization, changes the band value by less than $" + f"{max(0.1, round(100 * abs(1 - PW['r_c_prior_1e3_only']['band_triplet'] / PW['baseline']['band_triplet']), 1)):g}" + r"\,\%$ under the adopted covariance ($\approx" + f"{PW['r_c_prior_1e3_only']['band_triplet']:.4f}" + r"$ against $\approx" + f"{PW['baseline']['band_triplet']:.4f}" + r"$~Tg) \\")
 L.append(r"Wavelength registration; edge softness ($\mu$m) & $0.005~\mu$m; $0.002~\mu$m about the declared $0.005~\mu$m \\")
-L.append(r"Measurement covariance (Table~\ref{tab:error_budget}) & radiometric term \ClaudeText{$e^{y/2}/S_\mathrm{ref}$} per element; per-line scatter $\sigma_\eta^{2}\sum_l a_{li}a_{lj}$ on the window elements; discrepancy term \ClaudeText{$\sigma_{\mathrm{disc},i} \sigma_{\mathrm{disc},j}\exp[-(\lambda_i-\lambda_j)^2/\ell_\lambda^2]$} with the measured \ClaudeText{$\sigma_{\mathrm{disc},i}$} and \ClaudeText{$\ell_\lambda=0.14~\mu$}m; triplet rows with the Level-2 fractional errors \\")
+L.append(r"Measurement covariance (Table~\ref{tab:error_budget}) & radiometric term $e^{y/2}/S_\mathrm{ref}$ per element; per-line scatter $\sigma_\eta^{2}\sum_l a_{li}a_{lj}$ on the window elements; discrepancy term $\sigma_{\mathrm{disc},i} \sigma_{\mathrm{disc},j}\exp[-(\lambda_i-\lambda_j)^2/\ell_\lambda^2]$ with the measured $\sigma_{\mathrm{disc},i}$ and $\ell_\lambda=0.14~\mu$m; triplet rows with the Level-2 fractional errors \\")
 L.append(r"Rows & 47 mid-infrared elements as slant optical depths at the $20$-km tangent (the 15 window elements with the gas state, the 32 outer elements with the aerosol columns only) and the three visible/NIR channels as per-shell extinctions; Jacobians, covariances, gain and averaging kernel archived with the analysis code \\")
 L.append(r"Degrees of freedom for signal; averaging kernel of the silica amplitude & " + f"{U['audit']['dofs_total']:.1f}" + r" of 46; $1.00$ (the largest cross-term, $0.14$, is the edge softness) \\")
 L.append(r"\midrule")
-L.append(r"\multicolumn{2}{l}{Gas prediction and removal diagnostics at the $8.80$-$\mu$m element, uncertainty [OD]\ClaudeText{, by its conditioning}} \\")
+L.append(r"\multicolumn{2}{l}{Gas prediction and removal diagnostics at the $8.80$-$\mu$m element, uncertainty [OD], by its conditioning} \\")
 L.append(r"\midrule")
-L.append(r"\ClaudeText{Known-aerosol removal diagnostic (window rows, spectroscopic covariance, gas, temperature, CFC and source-group priors listed above; the seven aerosol and two response parameters held known)}\ClaudeTextOut{Total at $S=2000$} (photon-, line-, prior-driven) & $" + f"{b['snr2000']['sigma_total']*1e4:.2f}" + r"\times10^{-4}$ ($" + f"{b['snr2000']['photon']*1e4:.2f}" + r"$, $" + f"{b['snr2000']['line']*1e4:.2f}" + r"$, $" + f"{b['snr2000']['prior_smoothing']*1e4:.2f}" + r"\times10^{-4}$) \\")
-L.append(r"\ClaudeText{The same diagnostic with the aerosol and response parameters in the state (coarse-radius prior $1000$~nm)} & \ClaudeText{$" + f"{B76['gas_budget_880']['joint_round70_prior']['sigma_total_od']*1e3:.2f}" + r"\times10^{-3}$ ($" + f"{B76['gas_budget_880']['joint_round70_prior']['photon']*1e3:.2f}" + r"$, $" + f"{B76['gas_budget_880']['joint_round70_prior']['line']*1e3:.2f}" + r"$, $" + f"{B76['gas_budget_880']['joint_round70_prior']['prior']*1e3:.2f}" + r"\times10^{-3}$)} \\")
-L.append(r"\ClaudeText{Through the gain of the final retrieval (47 rows, triplet, adopted covariance, flat aerosol prior; aerosol and response parameters co-retrieved). Posterior uncertainty of the gas part of the observable} & \ClaudeText{$" + f"{B76['gas_budget_880']['final_retrieval_gain']['sigma_posterior_od']*1e3:.2f}" + r"\times10^{-3}$; propagated measurement covariance $" + f"{B76['gas_budget_880']['final_retrieval_gain']['from_measurement_covariance']*1e3:.2f}" + r"\times10^{-3}$ (discrepancy term $" + f"{B76['gas_budget_880']['final_retrieval_gain']['discrepancy_term']*1e3:.2f}" + r"$, radiometric $" + f"{B76['gas_budget_880']['final_retrieval_gain']['photon_term']*1e3:.2f}" + r"$, line $" + f"{B76['gas_budget_880']['final_retrieval_gain']['line_prediction_term']*1e3:.3f}" + r"$, triplet $" + f"{B76['gas_budget_880']['final_retrieval_gain']['triplet']*1e3:.2f}" + r"\times10^{-3}$), prior contribution $" + f"{B76['gas_budget_880']['final_retrieval_gain']['from_prior']*1e3:.2f}" + r"\times10^{-3}$}\Claude{Round 76 (item 2): the conditioning of each gas budget stated (\texttt{gas\_\allowbreak budget\_\allowbreak conditioning\_\allowbreak round76.json}).} \\")
-L.append(r"\ClaudeTextOut{Total at $S\to\infty$} & \ClaudeTextOut{$" + f"{b['snr_inf']['sigma_total']*1e4:.2f}" + r"\times10^{-4}$} \\")
+L.append(r"Known-aerosol removal diagnostic (window rows, spectroscopic covariance, gas, temperature, CFC and source-group priors listed above; the seven aerosol and two response parameters held known) (photon-, line-, prior-driven) & $" + f"{b['snr2000']['sigma_total']*1e4:.2f}" + r"\times10^{-4}$ ($" + f"{b['snr2000']['photon']*1e4:.2f}" + r"$, $" + f"{b['snr2000']['line']*1e4:.2f}" + r"$, $" + f"{b['snr2000']['prior_smoothing']*1e4:.2f}" + r"\times10^{-4}$) \\")
+L.append(r"The same diagnostic with the aerosol and response parameters in the state (coarse-radius prior $1000$~nm) & $" + f"{B76['gas_budget_880']['joint_round70_prior']['sigma_total_od']*1e3:.2f}" + r"\times10^{-3}$ ($" + f"{B76['gas_budget_880']['joint_round70_prior']['photon']*1e3:.2f}" + r"$, $" + f"{B76['gas_budget_880']['joint_round70_prior']['line']*1e3:.2f}" + r"$, $" + f"{B76['gas_budget_880']['joint_round70_prior']['prior']*1e3:.2f}" + r"\times10^{-3}$) \\")
+L.append(r"Through the gain of the final retrieval (47 rows, triplet, adopted covariance, flat aerosol prior; aerosol and response parameters co-retrieved). Posterior uncertainty of the gas part of the observable & $" + f"{B76['gas_budget_880']['final_retrieval_gain']['sigma_posterior_od']*1e3:.2f}" + r"\times10^{-3}$; propagated measurement covariance $" + f"{B76['gas_budget_880']['final_retrieval_gain']['from_measurement_covariance']*1e3:.2f}" + r"\times10^{-3}$ (discrepancy term $" + f"{B76['gas_budget_880']['final_retrieval_gain']['discrepancy_term']*1e3:.2f}" + r"$, radiometric $" + f"{B76['gas_budget_880']['final_retrieval_gain']['photon_term']*1e3:.2f}" + r"$, line $" + f"{B76['gas_budget_880']['final_retrieval_gain']['line_prediction_term']*1e3:.3f}" + r"$, triplet $" + f"{B76['gas_budget_880']['final_retrieval_gain']['triplet']*1e3:.2f}" + r"\times10^{-3}$), prior contribution $" + f"{B76['gas_budget_880']['final_retrieval_gain']['from_prior']*1e3:.2f}" + r"\times10^{-3}$ \\")
 L.append(r"Measured ACE scatter at the element (the discrepancy term) & $1.86\times10^{-3}$ \\")
 L.append(r"Element observable versus mean optical depth of the gas at $8.80~\mu$m & $" + f"{C['observable']['y_gas_880']:.3f}" + r"$ against $" + f"{C['observable']['mean_tau_gas_880']:.3f}" + r"$ \\")
 L.append(r"Spectral-grid convergence ($0.005$, $0.0025$, $0.00125$~cm$^{-1}$) & element observable $" + ", ".join(f"{G['y_gas_880'][s]:.4f}" for s in ("0.005", "0.0025", "0.00125")) + r"$; the grid error of the retrieved mass, $" + f"{G['comparison_to_finest']['0.005']['mass_error_tg_per_shell']:+.4f}" + r"$ and $" + f"{G['comparison_to_finest']['0.0025']['mass_error_tg_per_shell']:+.4f}" + r"$~Tg per shell for the two coarser grids against the finest \\")
@@ -87,14 +84,14 @@ L.append(r"\toprule")
 L.append(r"\multicolumn{2}{l}{Marginal silica uncertainty, $3\sigma$ per shell [Tg]: with the triplet / alone} \\")
 L.append(r"\midrule")
 D = B76["silica_posterior_decomposition_1sig_per_shell_tg"]
-L.append(r"\ClaudeText{Posterior $1\sigma$ per shell, band: propagated measurement covariance $\oplus$ prior contribution (discrepancy, radiometric, line, triplet parts of the first); window} & \ClaudeText{$" + f"{D['band']['posterior']:.4f}" + r" = " + f"{D['band']['measurement']:.4f}" + r"\oplus" + f"{D['band']['prior']:.4f}" + r"$ ($" + f"{D['band']['discrepancy']:.4f}" + r"$, $" + f"{D['band']['photon']:.4f}" + r"$, $" + f"{D['band']['line']:.4f}" + r"$, $" + f"{D['band']['triplet']:.4f}" + r"$); $" + f"{D['window']['posterior']:.4f}" + r" = " + f"{D['window']['measurement']:.4f}" + r"\oplus" + f"{D['window']['prior']:.4f}" + r"$}\Claude{Round 76 (item 3): the decomposition.} \\")
+L.append(r"Posterior $1\sigma$ per shell, band: propagated measurement covariance $\oplus$ prior contribution (discrepancy, radiometric, line, triplet parts of the first); window & $" + f"{D['band']['posterior']:.4f}" + r" = " + f"{D['band']['measurement']:.4f}" + r"\oplus" + f"{D['band']['prior']:.4f}" + r"$ ($" + f"{D['band']['discrepancy']:.4f}" + r"$, $" + f"{D['band']['photon']:.4f}" + r"$, $" + f"{D['band']['line']:.4f}" + r"$, $" + f"{D['band']['triplet']:.4f}" + r"$); $" + f"{D['window']['posterior']:.4f}" + r" = " + f"{D['window']['measurement']:.4f}" + r"\oplus" + f"{D['window']['prior']:.4f}" + r"$ \\")
 L.append(r"Adopted model, band / window & $" + f3(M['B_primary']['band_triplet']) + r"$ / $" + f3(M['B_primary']['band_alone']) + r"$; $" + f3(M['B_primary']['window_triplet']) + r"$ / $" + f3(M['B_primary']['window_alone']) + r"$ \\")
 L.append(r"Spectroscopic model alone (no discrepancy term), window / band with the outer elements on the adopted floors & $" + f3(F['round70_window_3sig_flat']) + r"$ / $" + f3(M['A_spectroscopic']['window_alone']) + r"$; $" + f3(F['round70_hybrid_band_3sig_flat']) + r"$ \\")
 L.append(r"Two-stage on the adopted floors (the diagonal-floor scenario), band / window & $" + f3(M['two_stage_diagonal']['adopted_2p47_band_triplet']['mmin_3sig_shell']) + r"$ / $" + f3(M['two_stage_diagonal']['adopted_2p47_band_alone']['mmin_3sig_shell']) + r"$; $" + f3(M['two_stage_diagonal']['adopted_2p47_window_triplet']['mmin_3sig_shell']) + r"$ / $" + f3(M['two_stage_diagonal']['adopted_2p47_window_alone']['mmin_3sig_shell']) + r"$ \\")
 L.append(r"Two-stage on the measured scatter as independent floors, band / window & $" + f3(M['two_stage_diagonal']['measured_1p86_band_triplet']['mmin_3sig_shell']) + r"$ / $" + f3(M['two_stage_diagonal']['measured_1p86_band_alone']['mmin_3sig_shell']) + r"$; $" + f3(M['two_stage_diagonal']['measured_1p86_window_triplet']['mmin_3sig_shell']) + r"$ / $" + f3(M['two_stage_diagonal']['measured_1p86_window_alone']['mmin_3sig_shell']) + r"$ \\")
 L.append(r"Joint fit with the adopted floors as the covariance and the gas state free, window & $" + f3(F['paper_floors_joint_window_flat']) + r"$ \\")
 sc = M["B_snr_scan_band_triplet"]   # round 82: band with the triplet
-L.append(r"Signal-to-noise scan, adopted model (band with the triplet), \ClaudeText{$S_\mathrm{ref}=400$}, $1000$, $2000$, $10^{4}$, $\infty$ & $" + ", ".join(f3(sc[k]) for k in ("400", "1000", "2000", "10000", "1000000000")) + r"$ \\")
+L.append(r"Signal-to-noise scan, adopted model (band with the triplet), $S_\mathrm{ref}=400$, $1000$, $2000$, $10^{4}$, $\infty$ & $" + ", ".join(f3(sc[k]) for k in ("400", "1000", "2000", "10000", "1000000000")) + r"$ \\")
 ps = U["audit"]["prior_width_scan"]
 L.append(r"Prior widths halved / doubled (all gases; temperature $1$ / $4$~K; source groups; response): band & $" + "$, $".join(f3(ps[a]['band_triplet']) + "$ / $" + f3(ps[b_]['band_triplet']) for a, b_ in (("gas_priors_x0.5", "gas_priors_x2"), ("T_prior_1K", "T_prior_4K"), ("group_priors_x0.5", "group_priors_x2"), ("response_priors_x0.5", "response_priors_x2"))) + r"$ \\")
 L.append(r"The same, window & $" + "$, $".join(f3(ps[a]['window_triplet']) + "$ / $" + f3(ps[b_]['window_triplet']) for a, b_ in (("gas_priors_x0.5", "gas_priors_x2"), ("T_prior_1K", "T_prior_4K"), ("group_priors_x0.5", "group_priors_x2"), ("response_priors_x0.5", "response_priors_x2"))) + r"$ \\")
@@ -109,8 +106,8 @@ L.append("")
 T = F76["tests"]
 L.append(r"\begin{table*}[t]")
 L.append(r"\centering")
-HEAD_MC = r"Closure test & $M$ [Tg] & bias [Tg] & SD [Tg] & post.\ $\sigma$ [Tg] & $\le1\sigma$ [\%] & $\le2\sigma$ [\%] & $>3\sigma$ [\%] & $>4.54\sigma$ [\%] & \ClaudeText{initial} \\"
-L.append(r"\caption{\ClaudeText{Synthetic-truth closure test of the final retrieval (Appendix~\ref{app:tracegas_element}). The 47 design elements and the triplet, the adopted covariance of Table~\ref{tab:error_budget} and the flat aerosol prior, i.e. the estimator that gives the quoted sensitivities; the window estimator under the same model; and the spectroscopic-only diagnostic (window rows, radiometric and line terms only, flat aerosol prior). Truths are drawn as described in the text, the per-line scatter through the line profiles, the radiometric noise per element and the discrepancy term from its declared Gaussian covariance, so the test closes the implementation of the declared model, not an independent discrepancy model; seed $76$, $100$ draws per injected mass, damped Gauss--Newton from the prior state. The columns give median bias and standard deviation of the retrieved mass per $0.5$-km shell, median posterior $\sigma$, the fraction of draws within $1\sigma$ and $2\sigma$ of the truth (Gaussian $68$ and $95\,\%$), the fraction detected above $3\sigma$ and above the $4.54\sigma$ decision rule of Sect.~\ref{sec:design_far}, each with its two-sided Clopper--Pearson $95\,\%$ interval as the offsets above and below the value, and the number of draws satisfying the initial gas-step and silica-step rule within 25 iterations. Every summary includes all draws, including those not satisfying that rule. The full-state objective audit and refinement are reported in the text, with per-draw uncertainty and convergence flags archived.}}\Claude{Round 76 (item 1): the closure test rerun on the final estimator (\texttt{reproduce/\allowbreak closure\_\allowbreak final\_\allowbreak round76.py}); the round-70 ensembles with the coarse-radius prior are retired from the tables.}")
+HEAD_MC = r"Closure test & $M$ [Tg] & bias [Tg] & SD [Tg] & post.\ $\sigma$ [Tg] & $\le1\sigma$ [\%] & $\le2\sigma$ [\%] & $>3\sigma$ [\%] & $>4.54\sigma$ [\%] & initial \\"
+L.append(r"\caption{Synthetic-truth closure test of the final retrieval (Appendix~\ref{app:tracegas_element}). The 47 design elements and the triplet, the adopted covariance of Table~\ref{tab:error_budget} and the flat aerosol prior, i.e. the estimator that gives the quoted sensitivities; the window estimator under the same model; and the spectroscopic-only diagnostic (window rows, radiometric and line terms only, flat aerosol prior). Truths are drawn as described in the text, the per-line scatter through the line profiles, the radiometric noise per element and the discrepancy term from its declared Gaussian covariance, so the test closes the implementation of the declared model, not an independent discrepancy model; seed $76$, $100$ draws per injected mass, damped Gauss--Newton from the prior state. The columns give median bias and standard deviation of the retrieved mass per $0.5$-km shell, median posterior $\sigma$, the fraction of draws within $1\sigma$ and $2\sigma$ of the truth (Gaussian $68$ and $95\,\%$), the fraction detected above $3\sigma$ and above the $4.54\sigma$ decision rule of Sect.~\ref{sec:design_far}, each with its two-sided Clopper--Pearson $95\,\%$ interval as the offsets above and below the value, and the number of draws satisfying the initial gas-step and silica-step rule within 25 iterations. Every summary includes all draws, including those not satisfying that rule. The full-state objective audit and refinement are reported in the text, with per-draw uncertainty and convergence flags archived.}")
 L.append(r"\label{tab:element_mc}")
 L.append(r"\scriptsize")
 L.append(r"\setlength{\tabcolsep}{2.5pt}")
@@ -141,7 +138,7 @@ L.append("")
 V76 = T["misspecification_final_band"]
 L.append(r"\begin{table*}[t]")
 L.append(r"\centering")
-L.append(r"\caption{\ClaudeText{Model-misspecification tests of the final band estimator of Table~\ref{tab:element_mc} ($33$ draws per row; the number satisfying the initial stopping rule in the last column; all draws included). Truths drawn at twice the prior widths, the Biermann $70$~wt\,\% member optics in the truth, air-broadening widths $1.1$ times the database's in the truth, and three fixed realizations of the spectroscopic database held over all draws. Columns as in Table~\ref{tab:element_mc}; the two rows of each test are the null and the $0.1$-Tg injection.}}")
+L.append(r"\caption{Model-misspecification tests of the final band estimator of Table~\ref{tab:element_mc} ($33$ draws per row; the number satisfying the initial stopping rule in the last column; all draws included). Truths drawn at twice the prior widths, the Biermann $70$~wt\,\% member optics in the truth, air-broadening widths $1.1$ times the database's in the truth, and three fixed realizations of the spectroscopic database held over all draws. Columns as in Table~\ref{tab:element_mc}; the two rows of each test are the null and the $0.1$-Tg injection.}")
 L.append(r"\label{tab:element_mc_variants}")
 L.append(r"\scriptsize")
 L.append(r"\setlength{\tabcolsep}{2.5pt}")
@@ -162,42 +159,14 @@ L.append(r"\multicolumn{10}{>{\raggedright\arraybackslash}p{16.2cm}}{Observed ac
 L.append(r"\bottomrule")
 L.append(r"\end{tabular}")
 L.append(r"\end{table*}")
-def strip_review(text):
-    """Do not restore review marks already resolved in the canonical manuscript."""
-    import re
-    pattern = re.compile(r"\\(ClaudeTextOut|ClaudeText|Claude)\{")
-    while (m := pattern.search(text)) is not None:
-        depth, end = 1, m.end()
-        while depth:
-            if text[end] == "{" and text[end-1] != "\\": depth += 1
-            if text[end] == "}" and text[end-1] != "\\": depth -= 1
-            end += 1
-        body = text[m.end():end-1] if m.group(1) == "ClaudeText" else ""
-        text = text[:m.start()] + body + text[end:]
-    return text
-
-clean = strip_review("\n".join(L) + "\n")
-clean = clean.replace("Gas prediction and removal diagnostics", r"\ClaudeText{Gas prediction and removal diagnostics}")
-clean = clean.replace("and the gas-prediction and removal diagnostics", r"\ClaudeText{and the gas-prediction and removal diagnostics}")
-clean = clean.replace(" & initial ", r" & \ClaudeText{initial} ")
+clean = "\n".join(L) + "\n"
 for old, new in (("[Tg]: with", "[Tg], with"), ("band: propagated", "band, propagated"), ("triplet):", "triplet),"), ("response): band", "response), band"), ("km: band", "km, band"), ("m: silica bias", "m, silica bias")):
-    clean = clean.replace(old, r"\ClaudeText{" + new + "}")
-clean = clean.replace("Observed across the three fixed-database tests,", r"\ClaudeText{Observed across the three fixed-database tests,}")
+    clean = clean.replace(old, new)
 
-lines = []
-for line in clean.splitlines():
-    if line.strip() == r"&  \\":
-        continue
-    if any(key in line for key in ("Known-aerosol removal diagnostic", "Through the gain", r"\caption{The joint retrieval", r"\caption{Synthetic-truth", r"\caption{Model-misspecification")):
-        if line.startswith(r"\caption{"):
-            line = r"\caption{\ClaudeText{" + line[len(r"\caption{"):-1] + "}}"
-        elif " & " in line:
-            cells = line.removesuffix(r" \\").split(" & ")
-            line = " & ".join(r"\ClaudeText{" + c + "}" for c in cells) + r" \\"
-    lines.append(line)
+lines = clean.splitlines()
 pos = next(i for i, line in enumerate(lines) if line.startswith("Measured ACE scatter"))
 removal = B76['gas_budget_880']['final_retrieval_gain']['line_term_including_the_elements_own_error']
-lines.insert(pos, r"\ClaudeText{Line contribution to the removal residual, \ClaudeText{$\sqrt{(\bm{h}_\mathrm{gas}-\bm{u}_i)\mathbf{C}_\mathrm{line}(\bm{h}_\mathrm{gas}-\bm{u}_i)^\top}$}, separate from the prediction decomposition} & \ClaudeText{$" + f"{removal*1e3:.3f}" + r"\times10^{-3}$~OD} \\")
+lines.insert(pos, r"Line contribution to the removal residual, $\sqrt{(\bm{h}_\mathrm{gas}-\bm{u}_i)\mathbf{C}_\mathrm{line}(\bm{h}_\mathrm{gas}-\bm{u}_i)^\top}$, separate from the prediction decomposition & $" + f"{removal*1e3:.3f}" + r"\times10^{-3}$~OD \\")
 # Keep the gas-budget float clear of the page footer. Numerical forward/grid
 # diagnostics belong with the sensitivity checks in the following table.
 moved = [line for line in lines if line.startswith(("Element observable versus", "Spectral-grid convergence"))]
@@ -205,8 +174,7 @@ lines = [line for line in lines if line not in moved]
 start = lines.index(r"\label{tab:element_closure_sens}")
 end = lines.index(r"\bottomrule", start)
 for line in reversed(moved):
-    cells = line.removesuffix(r" \\").split(" & ")
-    lines.insert(end, " & ".join(r"\ClaudeText{" + c + "}" for c in cells) + r" \\")
-lines = [line.replace("the sensitivities and scans follow", r"\ClaudeText{the sensitivities, scans and numerical checks follow}") for line in lines]
-OUT.write_text(strip_markers("\n".join(lines) + "\n"))
+    lines.insert(end, line)
+lines = [line.replace("the sensitivities and scans follow", "the sensitivities, scans and numerical checks follow") for line in lines]
+OUT.write_text("\n".join(lines) + "\n")
 print("wrote", OUT)

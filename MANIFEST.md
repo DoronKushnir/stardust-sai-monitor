@@ -575,7 +575,6 @@ which RC6-RC9 had not shipped; it needs five H2O node grids and one CO2 grid now
 in D-XSEC), `restored_results_adopted.py`, `outer_elements_gas.py`,
 `inj103_adopted.py` and `silica_layer_normalization.py`.
 `element_closure_table.py` now writes the band rows the manuscript quotes.
-`saimon/texmarkers.py` strips the review markers from every generated table.
 
 Reference values for the five new archives are those of the working
 repository that produced the manuscript. They reproduce here to better than

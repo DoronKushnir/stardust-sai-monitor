@@ -32,7 +32,6 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "reproduce"))
-sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from saimon.texmarkers import strip_markers  # noqa: E402  (submitted tables carry no review markers)
 
 OUT = ROOT / "outputs/adopted_robustness.json"
 CACHE = ROOT / "outputs/adopted_robustness_profiles.npz"
@@ -320,7 +319,7 @@ def write_altitude_table(res):
         r = a[z]
         L.append(f"${z}$ & {f(r['band'])} ({f(r['band_atlas'])}) & {f(r['window'])} ({f(r['window_atlas'])}) & ${scen[z][0]}$ & ${scen[z][1]}$ \\\\")
     L += ["\\bottomrule", "\\end{tabular}", "\\end{table}", "", ] + _history(old, "% ---- round-74 version ----")
-    T.write_text(strip_markers("\n".join(L) + "\n"))
+    T.write_text("\n".join(L) + "\n")
     log("table ->", T)
 
 
@@ -354,14 +353,14 @@ def write_table(res):
         sb["floors"], sw["floors"])
     row("Database line-intensity term vertically coherent (Sect.~\\ref{sec:dz_scaling}; adopted: Appendix~\\ref{app:tracegas_geometry})", "--", "--", sb["coherent"], sw["coherent"])
     e = r["exp_corr"]
-    row("Floors exponentially correlated, \\ClaudeText{$\\ell_\\lambda=0.1$} / $0.25~\\mu$m (independent in parentheses)",
+    row("Floors exponentially correlated, $\\ell_\\lambda=0.1$ / $0.25~\\mu$m (independent in parentheses)",
         f"{f(e['band_l0p1'])} / {f(e['band_l0p25'])} ({f(e['band_indep'])})", f"{f(e['window_l0p1'])} / {f(e['window_l0p25'])} ({f(e['window_indep'])})",
         sb["exp_corr"], sw["exp_corr"])
     lo, hi = r["loading"]["0.003"], r["loading"]["0.01"]
     row("Background loading $\\mathrm{SAOD}_{525}=0.003$--$0.010$", f"{f(lo['band'])}--{f(hi['band'])}", f"{f(lo['window'])}--{f(hi['window'])}", sb["loading"], sw["loading"])
     row("Element width $0.05$ / $0.25~\\mu$m", "--", "--", sb["width"], sw["width"])
-    row("Enlarged background family: third sulfate mode free ($r_\\text{med}$, \\ClaudeText{$\\sigma_\\mathrm{psd}$}, amplitude; ten aerosol parameters\\ClaudeText{, $49$ in the joint state})", f(r["third_mode"]["band"]), f(r["third_mode"]["window"]), sb["third_mode"], sw["third_mode"])
-    row("Enlarged background family: second optics member (Biermann) as a free amplitude (eight aerosol parameters\\ClaudeText{, $47$ in the joint state})", f(r["second_member_column"]["band"]), f(r["second_member_column"]["window"]), sb["second_member"], sw["second_member"])
+    row("Enlarged background family: third sulfate mode free ($r_\\text{med}$, $\\sigma_\\mathrm{psd}$, amplitude; ten aerosol parameters, $49$ in the joint state)", f(r["third_mode"]["band"]), f(r["third_mode"]["window"]), sb["third_mode"], sw["third_mode"])
+    row("Enlarged background family: second optics member (Biermann) as a free amplitude (eight aerosol parameters, $47$ in the joint state)", f(r["second_member_column"]["band"]), f(r["second_member_column"]["window"]), sb["second_member"], sw["second_member"])
     lines.append("\\midrule")
     row("Silica PSD width $\\sigma_\\text{psd}=1.5$ / $1.8$", f"{f(r['sig1.5']['band'])} / {f(r['sig1.8']['band'])}", f"{f(r['sig1.5']['window'])} / {f(r['sig1.8']['window'])}", sb["sigma"], sw["sigma"])
     row("Silica $r_\\text{med}=150$ / $600$~nm", f"{f(r['rmed150']['band'])} / {f(r['rmed600']['band'])}", f"{f(r['rmed150']['window'])} / {f(r['rmed600']['window'])}", sb["rmed"], sw["rmed"])
@@ -376,7 +375,7 @@ def write_table(res):
         f"{f(a16['window'])} / {f(a24['window'])} ({f(a16['window_atlas'])} / {f(a24['window_atlas'])})", sb["alt_16_24"], sw["alt_16_24"])
     lines += ["\\bottomrule", "\\end{tabular}", "\\end{adjustbox}", "\\end{table*}", ""]
     lines += _history(old, "% ---- round-74 version of this table (before the adopted-model columns) ----")
-    TEX.write_text(strip_markers("\n".join(lines) + "\n"))
+    TEX.write_text("\n".join(lines) + "\n")
     log("table ->", TEX)
 
 

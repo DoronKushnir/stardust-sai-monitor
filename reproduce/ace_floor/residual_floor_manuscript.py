@@ -21,8 +21,8 @@ def fmt(x):return '---' if x is None else f'{1000*x:.2f}'
 def ci_text(c):return '---' if c['lower'] is None else f"$[{fmt(c['lower'])}, {fmt(c['upper'])}]$"
 def table(name,caption,label,columns,header,rows):
     body='\n'.join(' & '.join(r)+r' \\' for r in rows)
-    s=(r'\begin{table}[t]'+'\n'+r'\color{ClaudeGreen}'+'\n'+
-       r'\caption{\ClaudeText{'+caption+'}}\n'+r'\label{'+label+'}\n'+
+    s=(r'\begin{table}[t]'+'\n'+
+       r'\caption{'+caption+'}\n'+r'\label{'+label+'}\n'+
        r'\centering\small'+'\n'+r'\begin{tabular}{'+columns+'}\n'+r'\toprule'+'\n'+
        ' & '.join(header)+r' \\'+'\n'+r'\midrule'+'\n'+body+'\n'+
        r'\bottomrule'+'\n'+r'\end{tabular}'+'\n'+r'\end{table}'+'\n')

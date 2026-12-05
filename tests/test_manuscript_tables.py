@@ -14,8 +14,6 @@ from pathlib import Path
 
 import pytest
 
-from saimon.texmarkers import strip_markers
-
 ROOT = Path(__file__).resolve().parents[1]
 GENERATED = ["ace_residual_floors", "altitude_scan", "element_closure", "element_width_scan",
              "optical_constants_provenance", "radiometric_budget",
@@ -26,7 +24,7 @@ NUM = re.compile(r"(?<![A-Za-z{\\])\d+(?:\.\d+)?(?:\\times10\^\{?-?\d+\}?)?")
 
 def numbers(path):
     lines = [l for l in path.read_text().split("\n") if not l.lstrip().startswith("%")]
-    text = strip_markers("\n".join(lines))
+    text = "\n".join(lines)
     for macro in ("\\approx", "\\simeq", "\\sim"):
         text = text.replace(macro, " ")
     text = re.sub(r"\\cmidrule\([^)]*\)\{[^}]*\}|\\multicolumn\{\d+\}|\\begin\{tabular\}\{[^}]*\}", " ", text)
@@ -45,4 +43,4 @@ def test_manuscript_table_is_numeric_subsequence(name):
 def test_manuscript_tables_carry_no_markers():
     for path in (ROOT / "manuscript_tables").glob("*.tex"):
         text = path.read_text()
-        assert "\\Claude" not in text and "\\Doron" not in text, path.name
+        assert not re.search(r"\\[A-Za-z]+Text(Out)?\{", text) and "\\Doron" not in text, path.name

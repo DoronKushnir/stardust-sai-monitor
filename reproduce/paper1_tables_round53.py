@@ -7,14 +7,12 @@ floor anchor and the element grid centred on 8.80 um):
   tables/nulltest_conventions.tex <- outputs/ace_v52/nulltest_convention.json
 
 Numbers therefore trace to the archives by construction.  The tables are
-written plain; --mark wraps the changed text in the paper's review markup.
+written plain.
 """
 from __future__ import annotations
-import sys
 import argparse
 import json
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from saimon.texmarkers import strip_markers  # noqa: E402  (submitted tables carry no review markers)
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT   # tables/ of this repository
@@ -29,7 +27,7 @@ def f3w(x):
     return f"{x:.3f}"
 
 
-def element_width_table(mark):
+def element_width_table():
     R = json.load(open(ROOT / "outputs/resolution_sensitivity_calibrated.json"))
     N = json.load(open(ROOT / "outputs/ace_v52/nulltest_resolution.json"))
     rows = []
@@ -46,13 +44,12 @@ def element_width_table(mark):
         rows.append(" & ".join(cells) + r" \\")
     b0 = R["results"]["band"]["0.1"]["mmin_phase0"]
     w0 = R["results"]["window"]["0.1"]["mmin_phase0"]
-    wrap = (lambda s: r"\ClaudeText{" + s + "}") if mark else (lambda s: s)
     cap = (r"Single-sounding threshold $M_{\min}^{(3\sigma)}$ [Tg] against the spectral element width $\Delta\lambda$, "
            r"for the $7.8$--$13~\mu$m band and its $7.8$--$9.3~\mu$m window (heritage triplet, seven background parameters free): "
-           r"number of elements \ClaudeText{$N_\mathrm{el}$}, the linearized threshold with independent per-element floors and with floors correlated over "
-           r"\ClaudeText{$\ell_\lambda=0.25~\mu$}m (medians over five placements of the element grid), and the ACE null test (median and range over the "
+           r"number of elements $N_\mathrm{el}$, the linearized threshold with independent per-element floors and with floors correlated over "
+           r"$\ell_\lambda=0.25~\mu$m (medians over five placements of the element grid), and the ACE null test (median and range over the "
            r"same five placements, per-shell convention). Dashes: the window cannot support the seven-parameter fit. "
-           + wrap(r"Grid placement 0 of the scan is the design grid centred on $8.80~\mu$m, for which the $0.1$-$\mu$m row gives "
+           + (r"Grid placement 0 of the scan is the design grid centred on $8.80~\mu$m, for which the $0.1$-$\mu$m row gives "
                   + f"${b0:.3f}$ and ${w0:.3f}$~Tg, the baselines of Table~\\ref{{tab:robust_summary}} to $1\\,\\%$ "
                   + r"(fine-grid box averaging of the Mie columns here against the design's per-element quadrature); "
                   + r"the medians over the placements are quoted in the table."))
@@ -67,7 +64,7 @@ def element_width_table(mark):
 \toprule
 & \multicolumn{4}{c}{band $7.8$--$13~\mu$m} & \multicolumn{4}{c}{window $7.8$--$9.3~\mu$m} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}
-$\Delta\lambda$ [$\mu$m] & \ClaudeText{$N_\mathrm{el}$} & indep. & \ClaudeText{$\ell_\lambda=0.25$} & ACE [range] & \ClaudeText{$N_\mathrm{el}$} & indep. & \ClaudeText{$\ell_\lambda=0.25$} & ACE [range] \\
+$\Delta\lambda$ [$\mu$m] & $N_\mathrm{el}$ & indep. & $\ell_\lambda=0.25$ & ACE [range] & $N_\mathrm{el}$ & indep. & $\ell_\lambda=0.25$ & ACE [range] \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -75,11 +72,11 @@ $\Delta\lambda$ [$\mu$m] & \ClaudeText{$N_\mathrm{el}$} & indep. & \ClaudeText{$
 \end{adjustbox}
 \end{table*}
 """)
-    (PAPER / "tables/element_width_scan.tex").write_text(strip_markers(tex))
+    (PAPER / "tables/element_width_scan.tex").write_text(tex)
     print("wrote tables/element_width_scan.tex")
 
 
-def conventions_table(mark):
+def conventions_table():
     d = json.load(open(ROOT / "outputs/ace_v52/nulltest_convention.json"))
     n = d["nulltest_cross_convention"]; g = d["design_cross_convention"]
     rho = d["rho"]
@@ -94,13 +91,12 @@ def conventions_table(mark):
          f3(n['win01']['mmin_emp_slant']) + " / " + f3(n['win01']['mmin_formal_slant']),
          f3(n['win01']['mmin_emp_shell']) + " / " + f3(n['win01']['mmin_formal_shell'])),
     ]
-    for key, label in [("band 8-13 @0.1 | band01 alone", r"\ClaudeText{Diagonal-floor comparison, linearized} $7.8$--$13~\mu$m band alone at $0.1~\mu$m, seven parameters"),
-                       ("window alone | full 7-param", r"\ClaudeText{Diagonal-floor comparison, linearized} window alone, seven parameters"),
-                       ("band 8-13 @0.1 | triplet + band01", r"\ClaudeText{Diagonal-floor comparison, linearized} heritage triplet plus $7.8$--$13~\mu$m band (the design)"),
-                       ("heritage triplet (448,756,1544) | full 7-param", r"\ClaudeText{Diagonal-floor comparison, linearized} heritage triplet plus window")]:
+    for key, label in [("band 8-13 @0.1 | band01 alone", r"Diagonal-floor comparison, linearized $7.8$--$13~\mu$m band alone at $0.1~\mu$m, seven parameters"),
+                       ("window alone | full 7-param", r"Diagonal-floor comparison, linearized window alone, seven parameters"),
+                       ("band 8-13 @0.1 | triplet + band01", r"Diagonal-floor comparison, linearized heritage triplet plus $7.8$--$13~\mu$m band (the design)"),
+                       ("heritage triplet (448,756,1544) | full 7-param", r"Diagonal-floor comparison, linearized heritage triplet plus window")]:
         rows.append((label, f3(g[key]['mmin_slant']), f3(g[key]['mmin_shell'])))
-    wrap = (lambda s: r"\ClaudeText{" + s + "}") if mark else (lambda s: s)
-    cap = wrap(r"The ACE-FTS null tests and the linearized thresholds side by side, in both conventions: $M_{\min}^{(3\sigma)}$ [Tg] "
+    cap = (r"The ACE-FTS null tests and the linearized thresholds side by side, in both conventions: $M_{\min}^{(3\sigma)}$ [Tg] "
                r"for the slant fit at the median $20.5$-km tangent (the convention of the fits of Sect.~\ref{sec:scisat_nulltest}) and per "
                r"$0.5$-km retrieved shell (the convention of the design, Sect.~\ref{sec:solution_threshold}); the two differ by "
                + f"$c_\\mathrm{{sh}}={rho:.2f}$. "
@@ -122,17 +118,16 @@ def conventions_table(mark):
 \end{tabular}
 \end{table*}
 """)
-    (PAPER / "tables/nulltest_conventions.tex").write_text(strip_markers(tex))
+    (PAPER / "tables/nulltest_conventions.tex").write_text(tex)
     print("wrote tables/nulltest_conventions.tex")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mark", action="store_true", help="wrap the changed text in the paper's review markup (\\ClaudeText)")
     ap.add_argument("--only", nargs="*", choices=["width", "conventions"])
     a = ap.parse_args()
     which = a.only or ["width", "conventions"]
     if "width" in which:
-        element_width_table(a.mark)
+        element_width_table()
     if "conventions" in which:
-        conventions_table(a.mark)
+        conventions_table()
