@@ -8,7 +8,7 @@
  ],
  "materials": {
   "silica": {
-   "rho_prescribed": 2.607482066147868,
+   "rho_prescribed": 2.5446500398664242,
    "far_centers_um": [
     18.05,
     18.15,
@@ -116,13 +116,13 @@
    "far_note": "silica 20.4-um band (18-23 um), per-element H2O+HNO3 OE floors; bounded below by the SNR-2000 floor 3.4e-09 m^-1",
    "peak_far_um": 20.35,
    "peak_far_ext_m1_per_tg": 1.7909962495331316e-07,
-   "design_band_adopted_shell": 0.11694682231249019,
-   "design_band_adopted_prescribed_x_rho": 0.11627419795300921,
+   "design_band_adopted_shell": 0.11694666271559834,
+   "design_band_adopted_prescribed_x_rho": 0.11628491536254386,
    "design_band_scenario": 0.09880846123739648,
    "band_plus_farir_adopted": {
-    "1.0": 0.0369630187995434,
-    "3.0": 0.08164093978743812,
-    "10.0": 0.11036517680177112
+    "1.0": 0.036963013896089476,
+    "3.0": 0.08164088346980297,
+    "10.0": 0.1103650378799863
    },
    "farir_only": {
     "1.0": 0.04653485354529843,
@@ -141,7 +141,7 @@
    }
   },
   "calcite": {
-   "rho_prescribed": 2.614608472934176,
+   "rho_prescribed": 2.5516047229103895,
    "far_centers_um": [
     26.05,
     26.15,
@@ -249,13 +249,13 @@
    "far_note": "calcite lattice band (26-31 um), per-element H2O+O3+N2O OE floors; bounded below by the SNR-2000 floor 3.4e-09 m^-1",
    "peak_far_um": 28.55,
    "peak_far_ext_m1_per_tg": 2.4948401961226803e-07,
-   "design_band_adopted_shell": 0.3979161461649604,
-   "design_band_adopted_prescribed_x_rho": 0.40242624273096395,
+   "design_band_adopted_shell": 0.3979135756910276,
+   "design_band_adopted_prescribed_x_rho": 0.4023891635425385,
    "design_band_scenario": 0.8084233922755741,
    "band_plus_farir_adopted": {
-    "1.0": 0.02545180243043066,
-    "3.0": 0.07415869922422018,
-    "10.0": 0.19843619051619693
+    "1.0": 0.025451801934618608,
+    "3.0": 0.07415868610508834,
+    "10.0": 0.19843591102085206
    },
    "farir_only": {
     "1.0": 0.03667737689631743,
@@ -274,7 +274,7 @@
    }
   },
   "dolomite": {
-   "rho_prescribed": 2.6068994702368493,
+   "rho_prescribed": 2.544081482664266,
    "far_centers_um": [
     22.55,
     22.65,
@@ -382,13 +382,13 @@
    "far_note": "dolomite lattice band (22.5-27.5 um), per-element H2O+O3+N2O OE floors; bounded below by the SNR-2000 floor 3.4e-09 m^-1",
    "peak_far_um": 24.55,
    "peak_far_ext_m1_per_tg": 1.8427807518320413e-07,
-   "design_band_adopted_shell": 0.7510060455800489,
-   "design_band_adopted_prescribed_x_rho": 0.7676118892340902,
+   "design_band_adopted_shell": 0.7510020950938306,
+   "design_band_adopted_prescribed_x_rho": 0.7674608251136578,
    "design_band_scenario": 1.1510192121215883,
    "band_plus_farir_adopted": {
-    "1.0": 0.03038426671222812,
-    "3.0": 0.08887847071480232,
-    "10.0": 0.24975150488758036
+    "1.0": 0.03038426675247175,
+    "3.0": 0.08887846920151797,
+    "10.0": 0.2497514203740313
    },
    "farir_only": {
     "1.0": 0.06170629061275475,
@@ -407,7 +407,7 @@
    }
   },
   "alumina": {
-   "rho_prescribed": 2.6101894404973347,
+   "rho_prescribed": 2.547292175103227,
    "far_centers_um": [
     18.3,
     18.4,
@@ -515,13 +515,13 @@
    "far_note": "alumina W band (18.25-23.25 um), per-element H2O+HNO3+O3 OE floors; bounded below by the SNR-2000 floor 3.4e-09 m^-1",
    "peak_far_um": 20.0,
    "peak_far_ext_m1_per_tg": 9.620261596363141e-08,
-   "design_band_adopted_shell": 0.1800709794160691,
-   "design_band_adopted_prescribed_x_rho": 0.17679173861945074,
+   "design_band_adopted_shell": 0.18007110200319237,
+   "design_band_adopted_prescribed_x_rho": 0.17684743110592205,
    "design_band_scenario": 0.15279436859974133,
    "band_plus_farir_adopted": {
-    "1.0": 0.07367244315037685,
-    "3.0": 0.11768595593187545,
-    "10.0": 0.14062575336681396
+    "1.0": 0.07367247541044673,
+    "3.0": 0.11768607898939384,
+    "10.0": 0.14062589417248128
    },
    "farir_only": {
     "1.0": 0.10218057230396227,
@@ -540,5 +540,5 @@
    }
   }
  },
- "runtime_s": 381.67707896232605
+ "runtime_s": 383.17694115638733
 }

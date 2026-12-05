@@ -10,41 +10,41 @@
    "conditioning": "window rows, spectroscopic covariance, round-70 priors; the seven aerosol and two response parameters known"
   },
   "joint_round70_prior": {
-   "sigma_total_od": 0.004639499804445666,
-   "photon": 0.003339381462666402,
-   "line": 0.0018896828965375406,
-   "prior": 0.0026081772241902715,
+   "sigma_total_od": 0.004639500017134144,
+   "photon": 0.0033393814628022017,
+   "line": 0.0018896828966700294,
+   "prior": 0.0026081776022567026,
    "conditioning": "window rows, spectroscopic covariance; aerosol (prior 1e3) and response parameters in the state"
   },
   "final_retrieval_gain": {
-   "sigma_posterior_od": 0.0030978801911493697,
-   "from_measurement_covariance": 0.002674040178850477,
-   "from_prior": 0.0015640878493974326,
-   "photon_term": 0.0007464029548802195,
-   "discrepancy_term": 0.0025241583451633383,
-   "triplet": 0.0002535533611835074,
-   "line_prediction_term": 0.00039712573402839245,
+   "sigma_posterior_od": 0.0030976133938403465,
+   "from_measurement_covariance": 0.0026738041574842606,
+   "from_prior": 0.0015639629360119243,
+   "photon_term": 0.0007463196117190812,
+   "discrepancy_term": 0.002523930696096687,
+   "triplet": 0.000253639346426004,
+   "line_prediction_term": 0.0003970851709508654,
    "input_line_sigma": 0.00034581729612928716,
-   "line_term_including_the_elements_own_error": 0.0005633303065974496,
+   "line_term_including_the_elements_own_error": 0.0005632581984727267,
    "conditioning": "47 design elements + triplet, adopted covariance (Table 2), flat aerosol prior; aerosol and response parameters co-retrieved",
    "note": "sigma of the gas part of the 8.80-um element observable predicted by the posterior state; the measurement part is G S G^T, the prior part (I-A) S_a (I-A)^T"
   },
   "per_window_element_posterior_od": [
-   0.004028698774089499,
-   0.004804573972972222,
-   0.0035540206488509146,
-   0.002906712855869492,
-   0.002086084199185894,
-   0.002289073048615492,
-   0.003283648348817465,
-   0.002591199212901209,
-   0.002253863813907877,
-   0.0028789072731460223,
-   0.0030978801911493697,
-   0.002962718257631769,
-   0.0027143759007153307,
-   0.0031435728109305942,
-   0.0034205362100780826
+   0.0040287268848661255,
+   0.004804568388683991,
+   0.0035540241108477856,
+   0.0029067143598311084,
+   0.0020860895006188087,
+   0.002289076336604695,
+   0.0032836348981687595,
+   0.0025911008560915486,
+   0.002253704639905023,
+   0.0028786940646127845,
+   0.0030976133938403465,
+   0.002962486999540075,
+   0.002714204976662707,
+   0.0031433775624257394,
+   0.0034202378929168776
   ],
   "discrepancy_term_per_window_element_od": [
    0.004076636936064866,
@@ -64,28 +64,28 @@
    0.0030771339355244493
   ],
   "ratio_discrepancy_over_known_aerosol_880": 3.632353938458025,
-  "ratio_discrepancy_over_final_gain_880": 0.5998030625112182
+  "ratio_discrepancy_over_final_gain_880": 0.5998547235233186
  },
  "silica_posterior_decomposition_1sig_per_shell_tg": {
   "band": {
-   "posterior": 0.03875806598433626,
-   "measurement": 0.03488898525461972,
-   "prior": 0.016880355055029383,
-   "photon": 0.013748651690890595,
-   "line": 0.007342865741876032,
-   "discrepancy": 0.031184388095857465,
-   "triplet": 0.001353562175657345,
-   "check_sum": 0.03875806598478475
+   "posterior": 0.038761638454181215,
+   "measurement": 0.03489191937370845,
+   "prior": 0.016882493242209785,
+   "photon": 0.013750153999698998,
+   "line": 0.007343626469769143,
+   "discrepancy": 0.031186890444040723,
+   "triplet": 0.0013521528278415062,
+   "check_sum": 0.038761638454206625
   },
   "window": {
-   "posterior": 0.05477833790954554,
-   "measurement": 0.04410780540160766,
-   "prior": 0.032483346607144796,
-   "photon": 0.014548667404869283,
-   "line": 0.008065071089968222,
-   "discrepancy": 0.040830639040834185,
-   "triplet": 0.0012838683419450912,
-   "check_sum": 0.054778337909670044
+   "posterior": 0.054781262097189504,
+   "measurement": 0.04410975874750752,
+   "prior": 0.03248562544606011,
+   "photon": 0.014550180309637409,
+   "line": 0.008065678769537735,
+   "discrepancy": 0.04083209547928641,
+   "triplet": 0.0012836956327039286,
+   "check_sum": 0.05478126210105993
   }
  }
 }

@@ -52,39 +52,45 @@ def _create_material_sai_layer(
     round 115 the closure integrated the masked profile over ``altitude_m``,
     and the trapezoid from the top grid point to its zeroed neighbour added
     half a grid cell that the layer does not hold (2.0 % of the mass on a
-    500-m grid; the half-cell excess found in Paper 2, round 51).  The grid
-    points that carry the layer are unchanged (tropopause to the grid point
-    nearest ``top_pressure_hpa``).
+    500-m grid; the half-cell excess found in Paper 2, round 51).
+
+    The layer has sharp edges, and they are represented on the grid by the
+    filled fraction of the cell they fall in (paper 1 round 118, referee
+    report 15).  A grid point stands for the shell between the midpoints to
+    its neighbours, which is the shell of ``geometry.tangent_to_slant_paths``
+    and of the trapezoid of ``global_mass_kg``.  A shell that lies inside the
+    layer carries the point value ``kappa * n_air(z_j)``.  A shell cut by the
+    tropopause or by the top carries the mean of ``kappa * n_air`` over its
+    filled part times the filled fraction, so the column of the shell is the
+    column of the continuous layer inside it.  Until round 117 every grid
+    point from the tropopause to the point nearest ``top_pressure_hpa``
+    carried the full point value, which on a 500-m grid added 7.5 % to the
+    vertical column and 2.7 % to the slant column at a 20-km tangent.
     """
     atm = us_standard_atmosphere(altitude_m)
+    altitude_m = np.asarray(altitude_m, dtype=float)
 
-    # Identify top altitude based on pressure (30 hPa = 3000 Pa).
-    pressure_pa = atm.pressure_pa
-    top_idx = np.argmin(np.abs(pressure_pa - (top_pressure_hpa * 100.0)))
-    top_altitude_km = altitude_m[top_idx] / 1000.0
-
-    # Constant mixing ratio means N0(z) is proportional to n_air(z).
-    alt_km = altitude_m / 1000.0
-    mask = (alt_km >= tropopause_km) & (alt_km <= top_altitude_km)
-
-    n0_shape = np.zeros_like(altitude_m, dtype=float)
-    n0_shape[mask] = atm.number_density_m3[mask]
-
-    # Temporary column to compute its natural mass, then scale to target.
-    mode_tmp = LognormalModeProfile(
-        name="sai_mode", rmed_m=rmed_nm * 1e-9, sigma=sigma, n0_m3_profile=n0_shape)
-    col_tmp = SulfateAerosolColumn(
-        altitude_m=altitude_m, modes=[mode_tmp],
-        density_kg_m3=density_kg_m3,
-        weight_percent_h2so4=100.0,  # Dummy, since density is fixed
-        refractive_index=refractive_index, name=name)
-
-    del col_tmp
-    # Mass closure on the continuous layer (see the docstring).
+    # The continuous layer: tropopause to the exact altitude of the top pressure.
     z_trop_m = tropopause_km * 1000.0
     z_scan = np.arange(z_trop_m, 60_000.0 + 0.5, 1.0)
     p_scan = us_standard_atmosphere(z_scan).pressure_pa
     z_top_m = float(np.interp(-top_pressure_hpa * 100.0, -p_scan, z_scan))
+
+    # Shells of the grid points and the part of each that the layer fills.
+    mid = 0.5 * (altitude_m[:-1] + altitude_m[1:])
+    edges = np.concatenate([[altitude_m[0] - 0.5 * (altitude_m[1] - altitude_m[0])], mid,
+                            [altitude_m[-1] + 0.5 * (altitude_m[-1] - altitude_m[-2])]])
+    lo = np.clip(edges[:-1], z_trop_m, z_top_m)
+    hi = np.clip(edges[1:], z_trop_m, z_top_m)
+    fill = (hi - lo) / (edges[1:] - edges[:-1])
+    n0_shape = np.zeros_like(altitude_m, dtype=float)
+    full = fill > 1.0 - 1e-12
+    n0_shape[full] = atm.number_density_m3[full]
+    for j in np.flatnonzero((fill > 0.0) & ~full):
+        zz = np.linspace(lo[j], hi[j], 201)
+        n0_shape[j] = fill[j] * np.trapezoid(us_standard_atmosphere(zz).number_density_m3, zz) / (hi[j] - lo[j])
+
+    # Mass closure on the continuous layer (see the docstring).
     z_cont = np.linspace(z_trop_m, z_top_m, int(np.ceil(z_top_m - z_trop_m)) + 1)
     col_cont = SulfateAerosolColumn(
         altitude_m=z_cont,

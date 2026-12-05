@@ -1,9 +1,9 @@
 {
- "round70_hybrid_band_3sig_prior1e3": 0.056090364198665664,
- "round70_window_3sig_prior1e3": 0.06668253590715319,
- "round70_hybrid_band_3sig_flat": 0.060049216854362576,
- "round70_window_3sig_flat": 0.09229911783949543,
- "round70_window_alone_3sig_flat": 0.2064445111175446,
- "paper_floors_joint_window_flat": 0.19798575062367668,
+ "round70_hybrid_band_3sig_prior1e3": 0.056100735129537595,
+ "round70_window_3sig_prior1e3": 0.06670192670813935,
+ "round70_hybrid_band_3sig_flat": 0.060055263446404085,
+ "round70_window_3sig_flat": 0.09230680612767106,
+ "round70_window_alone_3sig_flat": 0.20644496369098111,
+ "paper_floors_joint_window_flat": 0.19799886412344306,
  "note": "3 sigma per 0.5-km shell at 20 km; 'hybrid band' = window with the gas state + 32 outer elements on the adopted floors (round-70 construction); flat = aerosol prior 1e6"
 }

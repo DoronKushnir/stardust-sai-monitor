@@ -1,3 +1,3 @@
 material,band,target_um,tau_min_1Tg,sigma_stat_snr300,sigma_stat_snr1000,sigma_stat_snr3000,sigma_sys,snr_crossover,sigma_alpha_sys_1m,min_tg_snr300,min_tg_snr1000,min_tg_snr3000,sys_breakdown
-silica,B+ (8.80um),8.8,2.5335e-01,3.5531e-04,1.3408e-04,6.8564e-05,9.4592e-04,113,5.9254e-09,0.00399,0.00377,0.00374,width:o3=5.93e-04; width:n2o=7.37e-04; width:h2o=9.67e-06; cfc_abs:cfc12=5.16e-18; continuum:h2o=4.98e-07
-silica,C (20.40um),20.4,8.4545e-02,5.0728e-04,2.9278e-04,2.4376e-04,8.4941e-04,179,5.3209e-09,0.01170,0.01063,0.01045,width:h2o=1.33e-05; width:hno3=8.49e-04; width:o3=0.00e+00; continuum:h2o=4.10e-07
+silica,B+ (8.80um),8.8,2.4724e-01,3.5398e-04,1.3368e-04,6.8417e-05,9.4367e-04,113,5.9113e-09,0.00408,0.00385,0.00383,width:o3=5.93e-04; width:n2o=7.34e-04; width:h2o=9.65e-06; cfc_abs:cfc12=7.37e-19; continuum:h2o=4.98e-07
+silica,C (20.40um),20.4,8.2508e-02,5.0674e-04,2.9264e-04,2.4373e-04,8.4949e-04,179,5.3214e-09,0.01199,0.01089,0.01071,width:h2o=1.33e-05; width:hno3=8.49e-04; width:o3=0.00e+00; continuum:h2o=4.10e-07

@@ -248,6 +248,9 @@ def main():
                    convention="-ln<T> on 0.02-um boxcars, solar-weighted (5772-K Planck per unit wavelength, dlambda/dnu)",
                    gas_sources=sources, check_vs_round70_max_rel=chk, centres_um=centres.tolist(),
                    y_atlas=y_atlas.tolist(), y_model=y_model.tolist(), y_silica_1tg=y_sil.tolist(), y_sulfate=y_sulf.tolist(),
+                   # round 118: the 0.1-um elements at 8.80 um quoted in Appendix I (mean of the five 0.02-um boxcars)
+                   y_silica_1tg_element_880=float(np.mean(np.asarray(y_sil)[np.abs(centres - 8.80) < 0.0501])),
+                   y_sulfate_element_880=float(np.mean(np.asarray(y_sulf)[np.abs(centres - 8.80) < 0.0501])),
                    y_gas={g: v.tolist() for g, v in y_gas.items()},
                    element_centres_um=el_c.tolist(), y_meas_elements=y_meas_el.tolist(), y_model_elements=y_mod_el.tolist()),
               open(OUT_JSON, "w"), indent=1)

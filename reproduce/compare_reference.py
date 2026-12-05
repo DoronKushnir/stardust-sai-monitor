@@ -141,7 +141,10 @@ def walk(a, b, path, diffs, product="", diagnostics=None):
         if a != b:
             diffs.append((path, f"count {a} vs {b}"))
     elif isinstance(a, (int, float)) and isinstance(b, (int, float)):
-        exact = any(k in path for k in ("coverage_", "p_detect_"))
+        # exact only for the coverage/detection fractions themselves (counts over draws), not for
+        # continuous statistics filed under a parent of that name (referee report 15, T8)
+        leaf = re.split(r"[/.]", re.sub(r"(\[\d+\])+$", "", path))[-1]
+        exact = any(k in leaf for k in ("coverage_", "p_detect_"))
         equal = a == b or (math.isnan(a) and math.isnan(b))
         if not equal and (exact or not math.isclose(a, b, rel_tol=TOL,
                              abs_tol=absolute_tolerance(product, path))):

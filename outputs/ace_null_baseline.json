@@ -25,11 +25,11 @@
   2023,
   2024
  ],
- "median": 0.0110256939488782,
- "mean": 0.012238656655918676,
- "robust_sd": 0.02543641793911668,
- "sd": 0.02142029969645262,
- "formal_sigma_median": 0.0227542808676167,
+ "median": 0.0113843795283837,
+ "mean": 0.012594774566560047,
+ "robust_sd": 0.026451178284778835,
+ "sd": 0.022064176986991195,
+ "formal_sigma_median": 0.0234351395618054,
  "coverage_formal_errors": {
   "zero": {
    "within_1sigma": {
@@ -56,7 +56,7 @@
      0.9997493600492607
     ]
    },
-   "max_abs_z": 3.005029813759346
+   "max_abs_z": 3.005029813950778
   },
   "median": {
    "within_1sigma": {
@@ -83,7 +83,7 @@
      1.0
     ]
    },
-   "max_abs_z": 2.386652258646441
+   "max_abs_z": 2.3878799995039426
   },
   "mean": {
    "within_1sigma": {
@@ -110,31 +110,31 @@
      1.0
     ]
    },
-   "max_abs_z": 2.3384891410227238
+   "max_abs_z": 2.3414636249706198
   }
  },
  "drift": {
-  "slope_tg_per_decade": 0.022339738017080786,
-  "se_ols": 0.00252727255435372,
-  "se_year_block_bootstrap": 0.002740975730511822,
+  "slope_tg_per_decade": 0.02299079876146927,
+  "se_ols": 0.002605065219184201,
+  "se_year_block_bootstrap": 0.0028199257510897052,
   "ci95_year_block_bootstrap": [
-   0.017244064104881066,
-   0.02808484312098394
+   0.01775249060031448,
+   0.02890990715216628
   ],
-  "seasonal_medians_slope_tg_per_decade": 0.02167332415423054,
-  "seasonal_medians_se": 0.003442694574703129,
+  "seasonal_medians_slope_tg_per_decade": 0.022303512721652426,
+  "seasonal_medians_se": 0.003553157172731662,
   "n_seasons": 21,
-  "lag1": 0.41891764340327564
+  "lag1": 0.41731447028246993
  },
  "prospective_split": {
   "2004-2015 -> 2016-2024": {
    "n_train": 47,
    "n_test": 54,
-   "centre_train": -0.0033464739543361,
-   "robust_sd_train": 0.014243793058422133,
-   "centre_test": 0.027715809512829,
-   "robust_sd_test": 0.01344437229350162,
-   "shift_of_centre_in_train_sigma": 2.1807592499947517,
+   "centre_train": -0.003429104471786,
+   "robust_sd_train": 0.014744027912148707,
+   "centre_test": 0.028645055325439102,
+   "robust_sd_test": 0.013807433343674081,
+   "shift_of_centre_in_train_sigma": 2.175400100185432,
    "exceed_3.0sigma": {
     "count": 9,
     "fraction": 0.16666666666666666,
@@ -145,16 +145,16 @@
     "fraction": 0.018518518518518517,
     "ci95_upper": 0.09891515950785125
    },
-   "gaussian_expected_3sigma_fraction_with_shift": 0.20632453480068985
+   "gaussian_expected_3sigma_fraction_with_shift": 0.2047993891515663
   },
   "2016-2024 -> 2004-2015": {
    "n_train": 54,
    "n_test": 47,
-   "centre_train": 0.027715809512829,
-   "robust_sd_train": 0.01344437229350162,
-   "centre_test": -0.0033464739543361,
-   "robust_sd_test": 0.014243793058422133,
-   "shift_of_centre_in_train_sigma": -2.310430177701874,
+   "centre_train": 0.028645055325439102,
+   "robust_sd_train": 0.013807433343674081,
+   "centre_test": -0.003429104471786,
+   "robust_sd_test": 0.014744027912148707,
+   "shift_of_centre_in_train_sigma": -2.3229632183536832,
    "exceed_3.0sigma": {
     "count": 0,
     "fraction": 0.0,
@@ -165,11 +165,11 @@
     "fraction": 0.0,
     "ci95_upper": 0.07548573369105858
    },
-   "gaussian_expected_3sigma_fraction_with_shift": 5.468338945680371e-08
+   "gaussian_expected_3sigma_fraction_with_shift": 5.104519693741175e-08
   }
  },
  "secular_injection": {
-  "sigma_used": 0.02543641793911668,
+  "sigma_used": 0.026451178284778835,
   "threshold_sigma": 4.54,
   "baseline_seasons": 3,
   "start_year": 2010,
@@ -180,110 +180,110 @@
     "mode": "rolling",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0037,
+      "baseline": -0.0038,
       "seasonal_mean_z": 0.46,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": 0.002,
-      "seasonal_mean_z": -1.07,
+      "baseline": 0.0021,
+      "seasonal_mean_z": -1.06,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0056,
-      "seasonal_mean_z": 1.12,
+      "baseline": -0.0057,
+      "seasonal_mean_z": 1.1,
       "single_exceed": 0,
       "n": 5
      },
      "2011": {
       "baseline": -0.0031,
-      "seasonal_mean_z": -0.62,
+      "seasonal_mean_z": -0.63,
       "single_exceed": 0,
       "n": 2
      },
      "2012": {
       "baseline": -0.0031,
-      "seasonal_mean_z": 0.71,
+      "seasonal_mean_z": 0.7,
       "single_exceed": 0,
       "n": 3
      },
      "2013": {
-      "baseline": 0.0084,
+      "baseline": 0.0086,
       "seasonal_mean_z": -0.62,
       "single_exceed": 0,
       "n": 1
      },
      "2014": {
-      "baseline": 0.0027,
-      "seasonal_mean_z": 0.14,
+      "baseline": 0.0026,
+      "seasonal_mean_z": 0.13,
       "single_exceed": 0,
       "n": 2
      },
      "2015": {
-      "baseline": 0.0052,
-      "seasonal_mean_z": 0.86,
+      "baseline": 0.0051,
+      "seasonal_mean_z": 0.84,
       "single_exceed": 0,
       "n": 6
      },
      "2016": {
-      "baseline": 0.0059,
-      "seasonal_mean_z": 1.45,
+      "baseline": 0.0058,
+      "seasonal_mean_z": 1.43,
       "single_exceed": 0,
       "n": 4
      },
      "2017": {
       "baseline": 0.0165,
-      "seasonal_mean_z": 0.58,
+      "seasonal_mean_z": 0.56,
       "single_exceed": 0,
       "n": 4
      },
      "2018": {
-      "baseline": 0.0251,
-      "seasonal_mean_z": 1.53,
+      "baseline": 0.0254,
+      "seasonal_mean_z": 1.51,
       "single_exceed": 0,
       "n": 6
      },
      "2019": {
-      "baseline": 0.0306,
-      "seasonal_mean_z": 0.72,
+      "baseline": 0.0312,
+      "seasonal_mean_z": 0.7,
       "single_exceed": 0,
       "n": 7
      },
      "2020": {
-      "baseline": 0.039,
+      "baseline": 0.0397,
       "seasonal_mean_z": -0.18,
       "single_exceed": 0,
       "n": 6
      },
      "2021": {
-      "baseline": 0.0414,
-      "seasonal_mean_z": 1.6,
+      "baseline": 0.042,
+      "seasonal_mean_z": 1.57,
       "single_exceed": 0,
       "n": 9
      },
      "2022": {
-      "baseline": 0.0486,
-      "seasonal_mean_z": 1.41,
+      "baseline": 0.0495,
+      "seasonal_mean_z": 1.36,
       "single_exceed": 0,
       "n": 8
      },
      "2023": {
-      "baseline": 0.0548,
-      "seasonal_mean_z": 1.12,
+      "baseline": 0.0559,
+      "seasonal_mean_z": 1.1,
       "single_exceed": 0,
       "n": 3
      },
      "2024": {
-      "baseline": 0.0566,
-      "seasonal_mean_z": 0.06,
+      "baseline": 0.0574,
+      "seasonal_mean_z": 0.05,
       "single_exceed": 0,
       "n": 7
      }
@@ -292,18 +292,18 @@
      "2010": 0.0,
      "2011": 0.0,
      "2012": 0.0,
-     "2013": 0.458,
-     "2014": 0.537,
+     "2013": 0.468,
+     "2014": 0.54,
      "2015": 0.832,
      "2016": 0.71,
-     "2017": 0.797,
+     "2017": 0.795,
      "2018": 0.708,
      "2019": 0.741,
      "2020": 0.805,
      "2021": 0.816,
      "2022": 0.873,
      "2023": 0.839,
-     "2024": 0.815
+     "2024": 0.816
     },
     "first_season_seasonal_mean_above_4p54": null,
     "first_season_seasonal_mean_above_3": null,
@@ -320,110 +320,110 @@
     "mode": "frozen",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 0.55,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.54,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": -0.26,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 1.09,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 1.08,
       "single_exceed": 0,
       "n": 5
      },
      "2011": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": -0.5,
+      "baseline": -0.0054,
+      "seasonal_mean_z": -0.51,
       "single_exceed": 0,
       "n": 2
      },
      "2012": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 0.86,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.84,
       "single_exceed": 0,
       "n": 3
      },
      "2013": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": -0.08,
+      "baseline": -0.0054,
+      "seasonal_mean_z": -0.09,
       "single_exceed": 0,
       "n": 1
      },
      "2014": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 0.58,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.56,
       "single_exceed": 0,
       "n": 2
      },
      "2015": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 1.87,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 1.82,
       "single_exceed": 0,
       "n": 6
      },
      "2016": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 2.33,
-      "single_exceed": 0,
-      "n": 4
-     },
-     "2017": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 2.28,
       "single_exceed": 0,
       "n": 4
      },
+     "2017": {
+      "baseline": -0.0054,
+      "seasonal_mean_z": 2.22,
+      "single_exceed": 0,
+      "n": 4
+     },
      "2018": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 4.45,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 4.36,
       "single_exceed": 0,
       "n": 6
      },
      "2019": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 4.45,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 4.35,
       "single_exceed": 0,
       "n": 7
      },
      "2020": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 4.08,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 3.99,
       "single_exceed": 0,
       "n": 6
      },
      "2021": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 7.1,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 6.95,
       "single_exceed": 0,
       "n": 9
      },
      "2022": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 7.4,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 7.23,
       "single_exceed": 0,
       "n": 8
      },
      "2023": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 5.21,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 5.12,
       "single_exceed": 0,
       "n": 3
      },
      "2024": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 6.49,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 6.34,
       "single_exceed": 0,
       "n": 7
      }
@@ -460,110 +460,110 @@
     "mode": "rolling",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0037,
+      "baseline": -0.0038,
       "seasonal_mean_z": 0.46,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": 0.002,
-      "seasonal_mean_z": -1.07,
+      "baseline": 0.0021,
+      "seasonal_mean_z": -1.06,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0056,
-      "seasonal_mean_z": 1.27,
+      "baseline": -0.0057,
+      "seasonal_mean_z": 1.25,
       "single_exceed": 0,
       "n": 5
      },
      "2011": {
       "baseline": -0.0031,
-      "seasonal_mean_z": -0.35,
+      "seasonal_mean_z": -0.37,
       "single_exceed": 0,
       "n": 2
      },
      "2012": {
       "baseline": -0.0031,
-      "seasonal_mean_z": 1.26,
+      "seasonal_mean_z": 1.22,
       "single_exceed": 0,
       "n": 3
      },
      "2013": {
-      "baseline": 0.0119,
-      "seasonal_mean_z": -0.35,
+      "baseline": 0.0121,
+      "seasonal_mean_z": -0.36,
       "single_exceed": 0,
       "n": 1
      },
      "2014": {
-      "baseline": 0.0092,
-      "seasonal_mean_z": 0.55,
+      "baseline": 0.0091,
+      "seasonal_mean_z": 0.52,
       "single_exceed": 0,
       "n": 2
      },
      "2015": {
       "baseline": 0.0182,
-      "seasonal_mean_z": 1.21,
+      "seasonal_mean_z": 1.17,
       "single_exceed": 0,
       "n": 6
      },
      "2016": {
-      "baseline": 0.0197,
-      "seasonal_mean_z": 1.9,
+      "baseline": 0.0196,
+      "seasonal_mean_z": 1.86,
       "single_exceed": 0,
       "n": 4
      },
      "2017": {
-      "baseline": 0.0333,
-      "seasonal_mean_z": 1.03,
+      "baseline": 0.0334,
+      "seasonal_mean_z": 1.0,
       "single_exceed": 0,
       "n": 4
      },
      "2018": {
-      "baseline": 0.0423,
-      "seasonal_mean_z": 2.33,
+      "baseline": 0.0427,
+      "seasonal_mean_z": 2.28,
       "single_exceed": 0,
       "n": 6
      },
      "2019": {
-      "baseline": 0.0518,
-      "seasonal_mean_z": 1.49,
+      "baseline": 0.0523,
+      "seasonal_mean_z": 1.43,
       "single_exceed": 0,
       "n": 7
      },
      "2020": {
-      "baseline": 0.0628,
-      "seasonal_mean_z": 0.58,
+      "baseline": 0.0633,
+      "seasonal_mean_z": 0.56,
       "single_exceed": 0,
       "n": 6
      },
      "2021": {
-      "baseline": 0.069,
-      "seasonal_mean_z": 2.43,
+      "baseline": 0.0698,
+      "seasonal_mean_z": 2.35,
       "single_exceed": 0,
       "n": 9
      },
      "2022": {
-      "baseline": 0.0818,
-      "seasonal_mean_z": 1.91,
+      "baseline": 0.0828,
+      "seasonal_mean_z": 1.84,
       "single_exceed": 0,
       "n": 8
      },
      "2023": {
-      "baseline": 0.0909,
-      "seasonal_mean_z": 1.45,
+      "baseline": 0.0919,
+      "seasonal_mean_z": 1.42,
       "single_exceed": 0,
       "n": 3
      },
      "2024": {
-      "baseline": 0.0922,
-      "seasonal_mean_z": 0.9,
+      "baseline": 0.0931,
+      "seasonal_mean_z": 0.86,
       "single_exceed": 0,
       "n": 7
      }
@@ -572,17 +572,17 @@
      "2010": 0.0,
      "2011": 0.0,
      "2012": 0.0,
-     "2013": 0.386,
-     "2014": 0.497,
-     "2015": 0.801,
+     "2013": 0.39,
+     "2014": 0.498,
+     "2015": 0.804,
      "2016": 0.71,
      "2017": 0.766,
-     "2018": 0.688,
+     "2018": 0.689,
      "2019": 0.741,
-     "2020": 0.772,
-     "2021": 0.805,
+     "2020": 0.77,
+     "2021": 0.808,
      "2022": 0.878,
-     "2023": 0.865,
+     "2023": 0.864,
      "2024": 0.815
     },
     "first_season_seasonal_mean_above_4p54": null,
@@ -600,111 +600,111 @@
     "mode": "frozen",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 0.55,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.54,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": -0.26,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 1.24,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 1.22,
       "single_exceed": 0,
       "n": 5
      },
      "2011": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": -0.23,
+      "baseline": -0.0054,
+      "seasonal_mean_z": -0.25,
       "single_exceed": 0,
       "n": 2
      },
      "2012": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 1.4,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 1.36,
       "single_exceed": 0,
       "n": 3
      },
      "2013": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 0.32,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.3,
       "single_exceed": 0,
       "n": 1
      },
      "2014": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 1.35,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 1.3,
       "single_exceed": 0,
       "n": 2
      },
      "2015": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 3.46,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 3.35,
       "single_exceed": 0,
       "n": 6
      },
      "2016": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 3.86,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 3.75,
       "single_exceed": 0,
       "n": 4
      },
      "2017": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 4.05,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 3.93,
       "single_exceed": 0,
       "n": 4
      },
      "2018": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 6.91,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 6.73,
       "single_exceed": 0,
       "n": 6
      },
      "2019": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 7.42,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 7.21,
       "single_exceed": 0,
       "n": 7
      },
      "2020": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 7.13,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 6.92,
       "single_exceed": 0,
       "n": 6
      },
      "2021": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 11.19,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 10.88,
       "single_exceed": 0,
       "n": 9
      },
      "2022": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 11.59,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 11.27,
       "single_exceed": 2,
       "n": 8
      },
      "2023": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 8.0,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 7.8,
       "single_exceed": 1,
       "n": 3
      },
      "2024": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 11.04,
-      "single_exceed": 1,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 10.71,
+      "single_exceed": 0,
       "n": 7
      }
     },
@@ -728,7 +728,7 @@
     "first_season_seasonal_mean_above_4p54": 2018,
     "first_season_seasonal_mean_above_3": 2015,
     "single_sounding_exceedances_after_start": [
-     4,
+     3,
      73
     ],
     "first_season_above_4p54_with_fixed_pre2010_centre": 2018,
@@ -740,110 +740,110 @@
     "mode": "rolling",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0037,
+      "baseline": -0.0038,
       "seasonal_mean_z": 0.46,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": 0.002,
-      "seasonal_mean_z": -1.07,
+      "baseline": 0.0021,
+      "seasonal_mean_z": -1.06,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0056,
-      "seasonal_mean_z": 1.52,
+      "baseline": -0.0057,
+      "seasonal_mean_z": 1.49,
       "single_exceed": 0,
       "n": 5
      },
      "2011": {
       "baseline": -0.0031,
-      "seasonal_mean_z": 0.1,
+      "seasonal_mean_z": 0.07,
       "single_exceed": 0,
       "n": 2
      },
      "2012": {
       "baseline": -0.0031,
-      "seasonal_mean_z": 2.16,
+      "seasonal_mean_z": 2.08,
       "single_exceed": 0,
       "n": 3
      },
      "2013": {
       "baseline": 0.0189,
-      "seasonal_mean_z": 0.05,
+      "seasonal_mean_z": 0.03,
       "single_exceed": 0,
       "n": 1
      },
      "2014": {
-      "baseline": 0.0213,
-      "seasonal_mean_z": 1.15,
+      "baseline": 0.0212,
+      "seasonal_mean_z": 1.11,
       "single_exceed": 0,
       "n": 2
      },
      "2015": {
-      "baseline": 0.0341,
-      "seasonal_mean_z": 2.34,
+      "baseline": 0.0343,
+      "seasonal_mean_z": 2.23,
       "single_exceed": 0,
       "n": 6
      },
      "2016": {
-      "baseline": 0.0427,
-      "seasonal_mean_z": 2.64,
+      "baseline": 0.0426,
+      "seasonal_mean_z": 2.57,
       "single_exceed": 0,
       "n": 4
      },
      "2017": {
-      "baseline": 0.0613,
-      "seasonal_mean_z": 1.77,
+      "baseline": 0.0614,
+      "seasonal_mean_z": 1.72,
       "single_exceed": 0,
       "n": 4
      },
      "2018": {
-      "baseline": 0.0723,
-      "seasonal_mean_z": 3.54,
+      "baseline": 0.0725,
+      "seasonal_mean_z": 3.45,
       "single_exceed": 0,
       "n": 6
      },
      "2019": {
-      "baseline": 0.0916,
-      "seasonal_mean_z": 2.29,
+      "baseline": 0.092,
+      "seasonal_mean_z": 2.22,
       "single_exceed": 0,
       "n": 7
      },
      "2020": {
-      "baseline": 0.107,
-      "seasonal_mean_z": 1.41,
+      "baseline": 0.1076,
+      "seasonal_mean_z": 1.34,
       "single_exceed": 0,
       "n": 6
      },
      "2021": {
-      "baseline": 0.1154,
-      "seasonal_mean_z": 3.78,
+      "baseline": 0.1157,
+      "seasonal_mean_z": 3.7,
       "single_exceed": 0,
       "n": 9
      },
      "2022": {
-      "baseline": 0.1324,
-      "seasonal_mean_z": 3.28,
+      "baseline": 0.1334,
+      "seasonal_mean_z": 3.15,
       "single_exceed": 0,
       "n": 8
      },
      "2023": {
-      "baseline": 0.1498,
-      "seasonal_mean_z": 2.09,
+      "baseline": 0.1505,
+      "seasonal_mean_z": 2.05,
       "single_exceed": 0,
       "n": 3
      },
      "2024": {
-      "baseline": 0.154,
-      "seasonal_mean_z": 2.05,
+      "baseline": 0.1549,
+      "seasonal_mean_z": 1.96,
       "single_exceed": 0,
       "n": 7
      }
@@ -852,17 +852,17 @@
      "2010": 0.0,
      "2011": 0.0,
      "2012": 0.0,
-     "2013": 0.396,
-     "2014": 0.512,
-     "2015": 0.689,
+     "2013": 0.393,
+     "2014": 0.511,
+     "2015": 0.695,
      "2016": 0.71,
      "2017": 0.756,
-     "2018": 0.696,
-     "2019": 0.79,
+     "2018": 0.695,
+     "2019": 0.788,
      "2020": 0.805,
-     "2021": 0.803,
+     "2021": 0.801,
      "2022": 0.841,
-     "2023": 0.864,
+     "2023": 0.862,
      "2024": 0.832
     },
     "first_season_seasonal_mean_above_4p54": null,
@@ -880,110 +880,110 @@
     "mode": "frozen",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 0.55,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.54,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": -0.26,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 1.49,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 1.46,
       "single_exceed": 0,
       "n": 5
      },
      "2011": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 0.23,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.19,
       "single_exceed": 0,
       "n": 2
      },
      "2012": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 2.31,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 2.23,
       "single_exceed": 0,
       "n": 3
      },
      "2013": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 1.0,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.95,
       "single_exceed": 0,
       "n": 1
      },
      "2014": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 2.63,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 2.53,
       "single_exceed": 0,
       "n": 2
      },
      "2015": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 6.13,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 5.91,
       "single_exceed": 0,
       "n": 6
      },
      "2016": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 6.41,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 6.2,
       "single_exceed": 0,
       "n": 4
      },
      "2017": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 7.01,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 6.77,
       "single_exceed": 0,
       "n": 4
      },
      "2018": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 11.01,
-      "single_exceed": 3,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 10.67,
+      "single_exceed": 2,
       "n": 6
      },
      "2019": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 12.37,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 11.97,
       "single_exceed": 4,
       "n": 7
      },
      "2020": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 12.21,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 11.81,
       "single_exceed": 4,
       "n": 6
      },
      "2021": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 18.01,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 17.44,
       "single_exceed": 9,
       "n": 9
      },
      "2022": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 18.58,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 17.99,
       "single_exceed": 8,
       "n": 8
      },
      "2023": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 12.65,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 12.26,
       "single_exceed": 3,
       "n": 3
      },
      "2024": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 18.61,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 18.0,
       "single_exceed": 7,
       "n": 7
      }
@@ -1008,7 +1008,7 @@
     "first_season_seasonal_mean_above_4p54": 2015,
     "first_season_seasonal_mean_above_3": 2015,
     "single_sounding_exceedances_after_start": [
-     38,
+     37,
      73
     ],
     "first_season_above_4p54_with_fixed_pre2010_centre": 2015,
@@ -1020,110 +1020,110 @@
     "mode": "rolling",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0037,
+      "baseline": -0.0038,
       "seasonal_mean_z": 0.46,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": 0.002,
-      "seasonal_mean_z": -1.07,
+      "baseline": 0.0021,
+      "seasonal_mean_z": -1.06,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0056,
-      "seasonal_mean_z": 2.02,
+      "baseline": -0.0057,
+      "seasonal_mean_z": 1.97,
       "single_exceed": 0,
       "n": 5
      },
      "2011": {
       "baseline": -0.0031,
-      "seasonal_mean_z": 1.01,
+      "seasonal_mean_z": 0.94,
       "single_exceed": 0,
       "n": 2
      },
      "2012": {
       "baseline": -0.0031,
-      "seasonal_mean_z": 3.96,
+      "seasonal_mean_z": 3.81,
       "single_exceed": 0,
       "n": 3
      },
      "2013": {
-      "baseline": 0.0326,
-      "seasonal_mean_z": 0.86,
+      "baseline": 0.0329,
+      "seasonal_mean_z": 0.8,
       "single_exceed": 0,
       "n": 1
      },
      "2014": {
-      "baseline": 0.0494,
-      "seasonal_mean_z": 2.15,
+      "baseline": 0.049,
+      "seasonal_mean_z": 2.08,
       "single_exceed": 0,
       "n": 2
      },
      "2015": {
-      "baseline": 0.0605,
-      "seasonal_mean_z": 5.13,
+      "baseline": 0.0607,
+      "seasonal_mean_z": 4.92,
       "single_exceed": 0,
       "n": 6
      },
      "2016": {
-      "baseline": 0.0932,
-      "seasonal_mean_z": 3.76,
+      "baseline": 0.0928,
+      "seasonal_mean_z": 3.68,
       "single_exceed": 0,
       "n": 4
      },
      "2017": {
-      "baseline": 0.1176,
-      "seasonal_mean_z": 3.25,
+      "baseline": 0.1175,
+      "seasonal_mean_z": 3.15,
       "single_exceed": 0,
       "n": 4
      },
      "2018": {
-      "baseline": 0.1393,
-      "seasonal_mean_z": 5.29,
+      "baseline": 0.1399,
+      "seasonal_mean_z": 5.1,
       "single_exceed": 0,
       "n": 6
      },
      "2019": {
-      "baseline": 0.17,
-      "seasonal_mean_z": 4.03,
+      "baseline": 0.1704,
+      "seasonal_mean_z": 3.9,
       "single_exceed": 0,
       "n": 7
      },
      "2020": {
-      "baseline": 0.1965,
-      "seasonal_mean_z": 2.95,
+      "baseline": 0.1973,
+      "seasonal_mean_z": 2.81,
       "single_exceed": 0,
       "n": 6
      },
      "2021": {
-      "baseline": 0.2063,
-      "seasonal_mean_z": 6.7,
+      "baseline": 0.2073,
+      "seasonal_mean_z": 6.43,
       "single_exceed": 0,
       "n": 9
      },
      "2022": {
-      "baseline": 0.2437,
-      "seasonal_mean_z": 4.88,
+      "baseline": 0.2445,
+      "seasonal_mean_z": 4.72,
       "single_exceed": 0,
       "n": 8
      },
      "2023": {
-      "baseline": 0.2658,
-      "seasonal_mean_z": 3.48,
+      "baseline": 0.2666,
+      "seasonal_mean_z": 3.38,
       "single_exceed": 0,
       "n": 3
      },
      "2024": {
-      "baseline": 0.2758,
-      "seasonal_mean_z": 4.54,
+      "baseline": 0.2766,
+      "seasonal_mean_z": 4.36,
       "single_exceed": 0,
       "n": 7
      }
@@ -1132,17 +1132,17 @@
      "2010": 0.0,
      "2011": 0.0,
      "2012": 0.0,
-     "2013": 0.398,
-     "2014": 0.561,
-     "2015": 0.582,
-     "2016": 0.745,
-     "2017": 0.753,
-     "2018": 0.742,
-     "2019": 0.807,
+     "2013": 0.4,
+     "2014": 0.558,
+     "2015": 0.585,
+     "2016": 0.742,
+     "2017": 0.751,
+     "2018": 0.743,
+     "2019": 0.806,
      "2020": 0.827,
-     "2021": 0.795,
-     "2022": 0.863,
-     "2023": 0.857,
+     "2021": 0.796,
+     "2022": 0.862,
+     "2023": 0.856,
      "2024": 0.834
     },
     "first_season_seasonal_mean_above_4p54": 2015,
@@ -1160,110 +1160,110 @@
     "mode": "frozen",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 0.55,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.54,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": -0.26,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 1.99,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 1.95,
       "single_exceed": 0,
       "n": 5
      },
      "2011": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 1.13,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 1.06,
       "single_exceed": 0,
       "n": 2
      },
      "2012": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 4.11,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 3.96,
       "single_exceed": 0,
       "n": 3
      },
      "2013": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 2.35,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 2.25,
       "single_exceed": 0,
       "n": 1
      },
      "2014": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 5.19,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 4.99,
       "single_exceed": 0,
       "n": 2
      },
      "2015": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 11.46,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 11.04,
       "single_exceed": 3,
       "n": 6
      },
      "2016": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 11.51,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 11.11,
       "single_exceed": 3,
       "n": 4
      },
      "2017": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 12.91,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 12.44,
       "single_exceed": 4,
       "n": 4
      },
      "2018": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 19.21,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 18.56,
       "single_exceed": 6,
       "n": 6
      },
      "2019": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 22.26,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 21.48,
       "single_exceed": 7,
       "n": 7
      },
      "2020": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 22.38,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 21.58,
       "single_exceed": 6,
       "n": 6
      },
      "2021": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 31.65,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 30.56,
       "single_exceed": 9,
       "n": 9
      },
      "2022": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 32.57,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 31.44,
       "single_exceed": 8,
       "n": 8
      },
      "2023": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 21.93,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 21.19,
       "single_exceed": 3,
       "n": 3
      },
      "2024": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 33.77,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 32.57,
       "single_exceed": 7,
       "n": 7
      }
@@ -1300,118 +1300,118 @@
     "mode": "rolling",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0037,
+      "baseline": -0.0038,
       "seasonal_mean_z": 0.46,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": 0.002,
-      "seasonal_mean_z": -1.07,
+      "baseline": 0.0021,
+      "seasonal_mean_z": -1.06,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0056,
-      "seasonal_mean_z": 9.81,
+      "baseline": -0.0057,
+      "seasonal_mean_z": 9.46,
       "single_exceed": 2,
       "n": 5
      },
      "2011": {
-      "baseline": 0.0054,
-      "seasonal_mean_z": 4.29,
+      "baseline": 0.0055,
+      "seasonal_mean_z": 4.08,
       "single_exceed": 0,
       "n": 2
      },
      "2012": {
-      "baseline": 0.0094,
-      "seasonal_mean_z": 6.32,
+      "baseline": 0.0098,
+      "seasonal_mean_z": 6.05,
       "single_exceed": 0,
       "n": 3
      },
      "2013": {
-      "baseline": 0.1052,
-      "seasonal_mean_z": -0.77,
+      "baseline": 0.1054,
+      "seasonal_mean_z": -0.76,
       "single_exceed": 0,
       "n": 1
      },
      "2014": {
       "baseline": 0.0977,
-      "seasonal_mean_z": -0.1,
+      "seasonal_mean_z": -0.09,
       "single_exceed": 0,
       "n": 2
      },
      "2015": {
-      "baseline": 0.096,
-      "seasonal_mean_z": 0.68,
+      "baseline": 0.0959,
+      "seasonal_mean_z": 0.67,
       "single_exceed": 0,
       "n": 6
      },
      "2016": {
-      "baseline": 0.0967,
-      "seasonal_mean_z": 1.16,
+      "baseline": 0.0966,
+      "seasonal_mean_z": 1.15,
       "single_exceed": 0,
       "n": 4
      },
      "2017": {
-      "baseline": 0.1045,
-      "seasonal_mean_z": 0.34,
+      "baseline": 0.1046,
+      "seasonal_mean_z": 0.33,
       "single_exceed": 0,
       "n": 4
      },
      "2018": {
-      "baseline": 0.113,
+      "baseline": 0.1133,
       "seasonal_mean_z": 1.05,
       "single_exceed": 0,
       "n": 6
      },
      "2019": {
-      "baseline": 0.1165,
-      "seasonal_mean_z": 0.21,
+      "baseline": 0.1171,
+      "seasonal_mean_z": 0.2,
       "single_exceed": 0,
       "n": 7
      },
      "2020": {
-      "baseline": 0.122,
-      "seasonal_mean_z": -0.58,
+      "baseline": 0.1227,
+      "seasonal_mean_z": -0.57,
       "single_exceed": 0,
       "n": 6
      },
      "2021": {
-      "baseline": 0.1225,
-      "seasonal_mean_z": 1.1,
+      "baseline": 0.1231,
+      "seasonal_mean_z": 1.09,
       "single_exceed": 0,
       "n": 9
      },
      "2022": {
-      "baseline": 0.1267,
-      "seasonal_mean_z": 1.05,
+      "baseline": 0.1276,
+      "seasonal_mean_z": 1.02,
       "single_exceed": 0,
       "n": 8
      },
      "2023": {
-      "baseline": 0.132,
+      "baseline": 0.133,
       "seasonal_mean_z": 0.82,
       "single_exceed": 0,
       "n": 3
      },
      "2024": {
-      "baseline": 0.1328,
-      "seasonal_mean_z": -0.5,
+      "baseline": 0.1337,
+      "seasonal_mean_z": -0.49,
       "single_exceed": 0,
       "n": 7
      }
     },
     "fraction_of_signal_absorbed_by_baseline": {
      "2010": 0.0,
-     "2011": 0.084,
-     "2012": 0.125,
+     "2011": 0.086,
+     "2012": 0.129,
      "2013": 1.0,
      "2014": 1.0,
      "2015": 1.0,
@@ -1440,111 +1440,111 @@
     "mode": "frozen",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 0.55,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.54,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": -0.26,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 9.78,
-      "single_exceed": 2,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 9.43,
+      "single_exceed": 1,
       "n": 5
      },
      "2011": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 4.88,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 4.66,
       "single_exceed": 0,
       "n": 2
      },
      "2012": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 7.31,
-      "single_exceed": 1,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 7.05,
+      "single_exceed": 0,
       "n": 3
      },
      "2013": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 3.58,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 3.43,
       "single_exceed": 0,
       "n": 1
      },
      "2014": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 5.63,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 5.42,
       "single_exceed": 0,
       "n": 2
      },
      "2015": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 10.43,
-      "single_exceed": 3,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 10.05,
+      "single_exceed": 2,
       "n": 6
      },
      "2016": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 9.17,
-      "single_exceed": 3,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 8.86,
+      "single_exceed": 2,
       "n": 4
      },
      "2017": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 8.96,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 8.65,
       "single_exceed": 2,
       "n": 4
      },
      "2018": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 12.44,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 12.05,
       "single_exceed": 4,
       "n": 6
      },
      "2019": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 12.87,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 12.45,
       "single_exceed": 5,
       "n": 7
      },
      "2020": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 11.68,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 11.3,
       "single_exceed": 3,
       "n": 6
      },
      "2021": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 16.17,
-      "single_exceed": 9,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 15.66,
+      "single_exceed": 8,
       "n": 9
      },
      "2022": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 15.72,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 15.24,
       "single_exceed": 8,
       "n": 8
      },
      "2023": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 10.17,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 9.88,
       "single_exceed": 3,
       "n": 3
      },
      "2024": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 13.86,
-      "single_exceed": 7,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 13.42,
+      "single_exceed": 6,
       "n": 7
      }
     },
@@ -1568,7 +1568,7 @@
     "first_season_seasonal_mean_above_4p54": 2010,
     "first_season_seasonal_mean_above_3": 2010,
     "single_sounding_exceedances_after_start": [
-     50,
+     44,
      73
     ],
     "first_season_above_4p54_with_fixed_pre2010_centre": 2010,
@@ -1580,118 +1580,118 @@
     "mode": "rolling",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0037,
+      "baseline": -0.0038,
       "seasonal_mean_z": 0.46,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": 0.002,
-      "seasonal_mean_z": -1.07,
+      "baseline": 0.0021,
+      "seasonal_mean_z": -1.06,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0056,
-      "seasonal_mean_z": 14.2,
+      "baseline": -0.0057,
+      "seasonal_mean_z": 13.69,
       "single_exceed": 5,
       "n": 5
      },
      "2011": {
-      "baseline": 0.0054,
-      "seasonal_mean_z": 7.07,
+      "baseline": 0.0055,
+      "seasonal_mean_z": 6.75,
       "single_exceed": 1,
       "n": 2
      },
      "2012": {
-      "baseline": 0.0094,
-      "seasonal_mean_z": 9.72,
+      "baseline": 0.0098,
+      "seasonal_mean_z": 9.33,
       "single_exceed": 3,
       "n": 3
      },
      "2013": {
-      "baseline": 0.1552,
-      "seasonal_mean_z": -0.77,
+      "baseline": 0.1554,
+      "seasonal_mean_z": -0.76,
       "single_exceed": 0,
       "n": 1
      },
      "2014": {
       "baseline": 0.1477,
-      "seasonal_mean_z": -0.1,
+      "seasonal_mean_z": -0.09,
       "single_exceed": 0,
       "n": 2
      },
      "2015": {
-      "baseline": 0.146,
-      "seasonal_mean_z": 0.68,
+      "baseline": 0.1459,
+      "seasonal_mean_z": 0.67,
       "single_exceed": 0,
       "n": 6
      },
      "2016": {
-      "baseline": 0.1467,
-      "seasonal_mean_z": 1.16,
+      "baseline": 0.1466,
+      "seasonal_mean_z": 1.15,
       "single_exceed": 0,
       "n": 4
      },
      "2017": {
-      "baseline": 0.1545,
-      "seasonal_mean_z": 0.34,
+      "baseline": 0.1546,
+      "seasonal_mean_z": 0.33,
       "single_exceed": 0,
       "n": 4
      },
      "2018": {
-      "baseline": 0.163,
+      "baseline": 0.1633,
       "seasonal_mean_z": 1.05,
       "single_exceed": 0,
       "n": 6
      },
      "2019": {
-      "baseline": 0.1665,
-      "seasonal_mean_z": 0.21,
+      "baseline": 0.1671,
+      "seasonal_mean_z": 0.2,
       "single_exceed": 0,
       "n": 7
      },
      "2020": {
-      "baseline": 0.172,
-      "seasonal_mean_z": -0.58,
+      "baseline": 0.1727,
+      "seasonal_mean_z": -0.57,
       "single_exceed": 0,
       "n": 6
      },
      "2021": {
-      "baseline": 0.1725,
-      "seasonal_mean_z": 1.1,
+      "baseline": 0.1731,
+      "seasonal_mean_z": 1.09,
       "single_exceed": 0,
       "n": 9
      },
      "2022": {
-      "baseline": 0.1767,
-      "seasonal_mean_z": 1.05,
+      "baseline": 0.1776,
+      "seasonal_mean_z": 1.02,
       "single_exceed": 0,
       "n": 8
      },
      "2023": {
-      "baseline": 0.182,
+      "baseline": 0.183,
       "seasonal_mean_z": 0.82,
       "single_exceed": 0,
       "n": 3
      },
      "2024": {
-      "baseline": 0.1828,
-      "seasonal_mean_z": -0.5,
+      "baseline": 0.1837,
+      "seasonal_mean_z": -0.49,
       "single_exceed": 0,
       "n": 7
      }
     },
     "fraction_of_signal_absorbed_by_baseline": {
      "2010": 0.0,
-     "2011": 0.056,
-     "2012": 0.083,
+     "2011": 0.058,
+     "2012": 0.086,
      "2013": 1.0,
      "2014": 1.0,
      "2015": 1.0,
@@ -1720,110 +1720,110 @@
     "mode": "frozen",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 0.55,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.54,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": -0.26,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 14.18,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 13.66,
       "single_exceed": 5,
       "n": 5
      },
      "2011": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 7.66,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 7.34,
       "single_exceed": 1,
       "n": 2
      },
      "2012": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 10.72,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 10.32,
       "single_exceed": 3,
       "n": 3
      },
      "2013": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 5.54,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 5.32,
       "single_exceed": 1,
       "n": 1
      },
      "2014": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 8.41,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 8.09,
       "single_exceed": 2,
       "n": 2
      },
      "2015": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 15.24,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 14.68,
       "single_exceed": 6,
       "n": 6
      },
      "2016": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 13.1,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 12.64,
       "single_exceed": 4,
       "n": 4
      },
      "2017": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 12.9,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 12.43,
       "single_exceed": 4,
       "n": 4
      },
      "2018": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 17.25,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 16.68,
       "single_exceed": 6,
       "n": 6
      },
      "2019": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 18.08,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 17.46,
       "single_exceed": 7,
       "n": 7
      },
      "2020": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 16.5,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 15.93,
       "single_exceed": 6,
       "n": 6
      },
      "2021": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 22.06,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 21.34,
       "single_exceed": 9,
       "n": 9
      },
      "2022": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 21.28,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 20.58,
       "single_exceed": 8,
       "n": 8
      },
      "2023": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 13.57,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 13.15,
       "single_exceed": 3,
       "n": 3
      },
      "2024": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 19.06,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 18.43,
       "single_exceed": 7,
       "n": 7
      }
@@ -1860,26 +1860,26 @@
     "mode": "rolling",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0037,
+      "baseline": -0.0038,
       "seasonal_mean_z": 0.46,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": 0.002,
-      "seasonal_mean_z": -1.07,
+      "baseline": 0.0021,
+      "seasonal_mean_z": -1.06,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0056,
-      "seasonal_mean_z": 1.02,
+      "baseline": -0.0057,
+      "seasonal_mean_z": 1.01,
       "single_exceed": 0,
       "n": 5
      },
@@ -1896,74 +1896,74 @@
       "n": 3
      },
      "2013": {
-      "baseline": 0.0052,
-      "seasonal_mean_z": -0.77,
+      "baseline": 0.0054,
+      "seasonal_mean_z": -0.76,
       "single_exceed": 0,
       "n": 1
      },
      "2014": {
       "baseline": -0.0023,
-      "seasonal_mean_z": -0.1,
+      "seasonal_mean_z": -0.09,
       "single_exceed": 0,
       "n": 2
      },
      "2015": {
-      "baseline": -0.004,
-      "seasonal_mean_z": 0.68,
+      "baseline": -0.0041,
+      "seasonal_mean_z": 0.67,
       "single_exceed": 0,
       "n": 6
      },
      "2016": {
-      "baseline": -0.0033,
-      "seasonal_mean_z": 1.16,
+      "baseline": -0.0034,
+      "seasonal_mean_z": 1.15,
       "single_exceed": 0,
       "n": 4
      },
      "2017": {
-      "baseline": 0.0045,
-      "seasonal_mean_z": 0.34,
+      "baseline": 0.0046,
+      "seasonal_mean_z": 0.33,
       "single_exceed": 0,
       "n": 4
      },
      "2018": {
-      "baseline": 0.013,
+      "baseline": 0.0133,
       "seasonal_mean_z": 1.05,
       "single_exceed": 0,
       "n": 6
      },
      "2019": {
-      "baseline": 0.0165,
-      "seasonal_mean_z": 0.21,
+      "baseline": 0.0171,
+      "seasonal_mean_z": 0.2,
       "single_exceed": 0,
       "n": 7
      },
      "2020": {
-      "baseline": 0.022,
-      "seasonal_mean_z": -0.58,
+      "baseline": 0.0227,
+      "seasonal_mean_z": -0.57,
       "single_exceed": 0,
       "n": 6
      },
      "2021": {
-      "baseline": 0.0225,
-      "seasonal_mean_z": 1.1,
+      "baseline": 0.0231,
+      "seasonal_mean_z": 1.09,
       "single_exceed": 0,
       "n": 9
      },
      "2022": {
-      "baseline": 0.0267,
-      "seasonal_mean_z": 1.05,
+      "baseline": 0.0276,
+      "seasonal_mean_z": 1.02,
       "single_exceed": 0,
       "n": 8
      },
      "2023": {
-      "baseline": 0.032,
+      "baseline": 0.033,
       "seasonal_mean_z": 0.82,
       "single_exceed": 0,
       "n": 3
      },
      "2024": {
-      "baseline": 0.0328,
-      "seasonal_mean_z": -0.5,
+      "baseline": 0.0337,
+      "seasonal_mean_z": -0.49,
       "single_exceed": 0,
       "n": 7
      }
@@ -1984,110 +1984,110 @@
     "mode": "frozen",
     "seasons": {
      "2007": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.69,
       "single_exceed": 0,
       "n": 4
      },
      "2008": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 0.55,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.54,
       "single_exceed": 0,
       "n": 2
      },
      "2009": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": -0.26,
       "single_exceed": 0,
       "n": 8
      },
      "2010": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 0.99,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.98,
       "single_exceed": 0,
       "n": 5
      },
      "2011": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": -0.68,
       "single_exceed": 0,
       "n": 2
      },
      "2012": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.5,
       "single_exceed": 0,
       "n": 3
      },
      "2013": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": -0.35,
       "single_exceed": 0,
       "n": 1
      },
      "2014": {
-      "baseline": -0.0052,
+      "baseline": -0.0054,
       "seasonal_mean_z": 0.07,
       "single_exceed": 0,
       "n": 2
      },
      "2015": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 0.8,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 0.79,
       "single_exceed": 0,
       "n": 6
      },
      "2016": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 1.31,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 1.3,
       "single_exceed": 0,
       "n": 4
      },
      "2017": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 1.1,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 1.09,
       "single_exceed": 0,
       "n": 4
      },
      "2018": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 2.81,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 2.79,
       "single_exceed": 0,
       "n": 6
      },
      "2019": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 2.47,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 2.45,
       "single_exceed": 0,
       "n": 7
      },
      "2020": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 2.05,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 2.03,
       "single_exceed": 0,
       "n": 6
      },
      "2021": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 4.37,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 4.32,
       "single_exceed": 0,
       "n": 9
      },
      "2022": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 4.6,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 4.54,
       "single_exceed": 0,
       "n": 8
      },
      "2023": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 3.36,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 3.33,
       "single_exceed": 0,
       "n": 3
      },
      "2024": {
-      "baseline": -0.0052,
-      "seasonal_mean_z": 3.46,
+      "baseline": -0.0054,
+      "seasonal_mean_z": 3.42,
       "single_exceed": 0,
       "n": 7
      }

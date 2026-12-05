@@ -1,5 +1,5 @@
 {
- "script": "scripts/dda_uniaxial_round75.py",
+ "script": "reproduce/dda_uniaxial.py",
  "round": 75,
  "n_dipoles": 968,
  "radii_nm": [
@@ -317,7 +317,7 @@
      "dda_aniso_raw_abs": 1.2690652140579874e-14
     }
    ],
-   "seconds": 235.73977494239807
+   "seconds": 195.95037698745728
   },
   {
    "material": "calcite",
@@ -616,7 +616,7 @@
      "dda_aniso_raw_abs": 2.6996383350218538e-14
     }
    ],
-   "seconds": 214.44863486289978
+   "seconds": 196.61424779891968
   },
   {
    "material": "calcite",
@@ -915,7 +915,7 @@
      "dda_aniso_raw_abs": 1.4526402723239041e-13
     }
    ],
-   "seconds": 235.81176018714905
+   "seconds": 193.25194382667542
   },
   {
    "material": "calcite",
@@ -1214,7 +1214,7 @@
      "dda_aniso_raw_abs": 1.3685479529246844e-12
     }
    ],
-   "seconds": 212.97981476783752
+   "seconds": 196.20372605323792
   },
   {
    "material": "calcite",
@@ -1513,7 +1513,7 @@
      "dda_aniso_raw_abs": 6.15114215628964e-14
     }
    ],
-   "seconds": 235.45479917526245
+   "seconds": 196.7548201084137
   },
   {
    "material": "calcite",
@@ -1812,7 +1812,7 @@
      "dda_aniso_raw_abs": 1.898975319040751e-14
     }
    ],
-   "seconds": 213.1254448890686
+   "seconds": 195.834725856781
   },
   {
    "material": "calcite",
@@ -2111,7 +2111,7 @@
      "dda_aniso_raw_abs": 1.0374794614683585e-14
     }
    ],
-   "seconds": 237.59096002578735
+   "seconds": 193.35895109176636
   },
   {
    "material": "dolomite",
@@ -2410,7 +2410,7 @@
      "dda_aniso_raw_abs": 2.3793191955157292e-14
     }
    ],
-   "seconds": 214.13946413993835
+   "seconds": 194.31573104858398
   },
   {
    "material": "dolomite",
@@ -2709,7 +2709,7 @@
      "dda_aniso_raw_abs": 1.0395178854191564e-13
     }
    ],
-   "seconds": 215.60607886314392
+   "seconds": 194.6114559173584
   },
   {
    "material": "dolomite",
@@ -3008,7 +3008,7 @@
      "dda_aniso_raw_abs": 4.283530709080683e-13
     }
    ],
-   "seconds": 216.05526614189148
+   "seconds": 194.71343898773193
   },
   {
    "material": "dolomite",
@@ -3307,7 +3307,7 @@
      "dda_aniso_raw_abs": 8.150952832960214e-13
     }
    ],
-   "seconds": 215.79739594459534
+   "seconds": 195.96955800056458
   },
   {
    "material": "dolomite",
@@ -3606,7 +3606,7 @@
      "dda_aniso_raw_abs": 4.77974632510976e-13
     }
    ],
-   "seconds": 215.4959590435028
+   "seconds": 195.33459305763245
   },
   {
    "material": "dolomite",
@@ -3905,7 +3905,7 @@
      "dda_aniso_raw_abs": 3.600987560125299e-15
     }
    ],
-   "seconds": 216.06611824035645
+   "seconds": 197.8957941532135
   },
   {
    "material": "dolomite",
@@ -4204,7 +4204,7 @@
      "dda_aniso_raw_abs": 6.224681457315358e-15
     }
    ],
-   "seconds": 215.57867813110352
+   "seconds": 197.22439098358154
   },
   {
    "material": "alumina",
@@ -4503,7 +4503,7 @@
      "dda_aniso_raw_abs": 5.864857039975213e-12
     }
    ],
-   "seconds": 217.02498626708984
+   "seconds": 198.5266149044037
   },
   {
    "material": "alumina",
@@ -4802,7 +4802,7 @@
      "dda_aniso_raw_abs": 7.1948022380609756e-12
     }
    ],
-   "seconds": 219.43595600128174
+   "seconds": 200.53604984283447
   },
   {
    "material": "alumina",
@@ -5101,7 +5101,7 @@
      "dda_aniso_raw_abs": 8.09200991812729e-12
     }
    ],
-   "seconds": 192.7590229511261
+   "seconds": 178.50932598114014
   },
   {
    "material": "alumina",
@@ -5400,7 +5400,7 @@
      "dda_aniso_raw_abs": 8.484895361406437e-12
     }
    ],
-   "seconds": 164.76572799682617
+   "seconds": 152.59889888763428
   },
   {
    "material": "alumina",
@@ -5699,7 +5699,7 @@
      "dda_aniso_raw_abs": 8.213791034945016e-12
     }
    ],
-   "seconds": 191.55350303649902
+   "seconds": 178.0466639995575
   },
   {
    "material": "alumina",
@@ -5998,7 +5998,7 @@
      "dda_aniso_raw_abs": 7.059944498512009e-12
     }
    ],
-   "seconds": 163.88272094726562
+   "seconds": 152.8654749393463
   },
   {
    "material": "alumina",
@@ -6297,7 +6297,7 @@
      "dda_aniso_raw_abs": 5.8343545566486135e-12
     }
    ],
-   "seconds": 194.46265387535095
+   "seconds": 181.6034848690033
   }
  ],
  "summary": {
@@ -6634,9 +6634,9 @@
  },
  "thresholds": {
   "calcite": {
-   "adopted_b": 0.41044307195415375,
-   "adopted_exact_corrected": 0.38624214289440184,
-   "change_percent": -5.896293716088142,
+   "adopted_b": 0.4023891635425385,
+   "adopted_exact_corrected": 0.3786661591715507,
+   "change_percent": -5.895537584097966,
    "elements_corrected_um": [
     11.1,
     11.2,
@@ -6648,9 +6648,9 @@
    ]
   },
   "dolomite": {
-   "adopted_b": 0.7829046054925461,
-   "adopted_exact_corrected": 0.802691672577151,
-   "change_percent": 2.5273918362194614,
+   "adopted_b": 0.7674608251136578,
+   "adopted_exact_corrected": 0.786851094790812,
+   "change_percent": 2.5265484624941603,
    "elements_corrected_um": [
     11.0,
     11.1,
@@ -6662,9 +6662,9 @@
    ]
   },
   "alumina": {
-   "adopted_b": 0.18031488916757968,
-   "adopted_exact_corrected": 0.18533239753217928,
-   "change_percent": 2.782636746062872,
+   "adopted_b": 0.17684743110592205,
+   "adopted_exact_corrected": 0.18176927413792102,
+   "change_percent": 2.783101230942431,
    "elements_corrected_um": [
     12.6,
     12.7,
@@ -6676,5 +6676,5 @@
    ]
   }
  },
- "runtime_s": 1288.0587317943573
+ "runtime_s": 1161.2093522548676
 }

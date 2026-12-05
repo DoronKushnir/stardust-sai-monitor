@@ -34,3 +34,4 @@ data/ace/o3_l2_v52/
 # run by-products (round 115)
 outputs/closure_stability.replay.json
 outputs/log_ace_nonlinear_refit*.txt
+outputs/dda_uniaxial.raw.json

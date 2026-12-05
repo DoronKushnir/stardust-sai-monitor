@@ -128,13 +128,13 @@ def test_o3_latitude_measured_extract():
 # ---- paper 1 rounds 62-63 (co-author review): the new archives --------------
 
 def test_signal_vs_background_archive():
-    """0.1 Tg of silica in observables (Sects. 1, 8): 0.09 cm^-3 at 20 km, 8.5e4 cm^-2, 9 % of the
-    calibrated background's particles above 0.15 um, +17 % / +34 % of the vertical optical depth."""
+    """0.1 Tg of silica in observables (Sects. 1, 8): 0.09 cm^-3 at 20 km, 7.9e4 cm^-2, 9 % of the
+    calibrated background's particles above 0.15 um, +16 % / +33 % of the vertical optical depth."""
     d = json.loads((OUT / "signal_vs_background.json").read_text())
     s = d["silica"]["0.1"]; r = d["ratios_0p1Tg_over_background"]
-    assert abs(s["n20_cm3"] - 0.093) < 0.002 and abs(s["column_cm2"] / 8.5e4 - 1) < 0.02
+    assert abs(s["n20_cm3"] - 0.093) < 0.002 and abs(s["column_cm2"] / 7.91e4 - 1) < 0.002
     assert abs(r["n20_cm3_over_bg_above_015um"] - 0.094) < 0.003
-    assert abs(r["vert_525"] - 0.168) < 0.003 and abs(r["vert_880"] - 0.341) < 0.003
+    assert abs(r["vert_525"] - 0.165) < 0.003 and abs(r["vert_880"] - 0.334) < 0.003
 
 
 def test_coated_sphere_archives_share_the_bare_silica_endpoint():
@@ -324,7 +324,7 @@ def test_latitude_declared_level_archive():
     d = json.load(open(OUT / "latitude_declared_level.json"))
     assert abs(d["levels"]["table_level_km"] - 20.4656) < 1e-3
     q = {r["quoted"]: r for r in d["quoted_number_map"]}
-    assert abs(q["f = 3.8 at 20.5 km (cores)"]["value"] - 3.779) < 2e-3
+    assert abs(q["f = 3.8 at 20.5 km (cores)"]["value"] - 3.804) < 2e-3
 
 
 def test_radiometric_budget_archive():
@@ -338,10 +338,10 @@ def test_nulltest_diagnostics_archive():
     """The referee's four numbers for the full-band null test reproduce (Sect. 4.3)."""
     d = json.load(open(OUT / "ace_v52" / "nulltest_diagnostics.json"))
     f = d["rows"]["full"]
-    assert f["n_occ"] == 101 and abs(f["robust_scatter"] - 0.025436) < 2e-6 and abs(f["sd"] - 0.021420) < 2e-6
-    assert abs(f["median_formal"] - 0.022754) < 2e-6 and abs(f["median_M"] - 0.011026) < 2e-6
+    assert f["n_occ"] == 101 and abs(f["robust_scatter"] - 0.026451) < 2e-6 and abs(f["sd"] - 0.022064) < 2e-6
+    assert abs(f["median_formal"] - 0.023435) < 2e-6 and abs(f["median_M"] - 0.011384) < 2e-6
     assert d["sample"]["selection"]["passed"] == 101 and d["sample"]["selection"]["lt2_above_30"] == 42
-    assert abs(d["sample"]["full"]["trend"]["slope_tg_per_decade"] - 0.0223) < 5e-4
+    assert abs(d["sample"]["full"]["trend"]["slope_tg_per_decade"] - 0.0230) < 5e-4
 
 
 def test_round74_archives():
@@ -357,7 +357,7 @@ def test_round74_archives():
     assert abs(u["correlation"]["gaussian_l_um"] - 0.142) < 2e-3
     assert u["response_derivatives"]["shift_max_rel_diff_analytic_vs_fd1e_4"] < 1e-3
     g = u["geometry"]
-    assert abs(g["rho_from_rows_880"] - 2.607) < 5e-3 and 0.15 < g["coherent_o3_2pct"]["dalpha_880_at_20km_m1"] / g["coherent_o3_2pct"]["f_alpha_880_at_20km_m1"] < 0.3
+    assert abs(g["rho_from_rows_880"] - 2.545) < 5e-3 and 0.15 < g["coherent_o3_2pct"]["dalpha_880_at_20km_m1"] / g["coherent_o3_2pct"]["f_alpha_880_at_20km_m1"] < 0.3
     f = json.load(open(OUT / "closure_flat_prior_check.json"))
     assert abs(f["round70_window_3sig_flat"] - 0.0923) < 5e-4 and abs(f["round70_hybrid_band_3sig_flat"] - 0.0600) < 5e-4
     v = json.load(open(OUT / "closure_variants.json"))
@@ -400,7 +400,7 @@ def test_round75_archives():
     r = json.load(open(OUT / "adopted_robustness.json"))["rows"]
     assert abs(r["baseline"]["band"] - 0.1163) < 5e-4 and abs(r["baseline"]["window"] - 0.1643) < 5e-4
     assert abs(r["baseline"]["band_scenario"] - 0.0988) < 5e-4 and abs(r["sig1.8"]["band"] - 0.1977) < 1e-3
-    assert abs(r["altitude"]["16"]["band"] - 0.0743) < 5e-4 and abs(r["altitude"]["24"]["band"] - 0.2008) < 5e-4
+    assert abs(r["altitude"]["16.5"]["band"] - 0.0782) < 5e-4 and abs(r["altitude"]["23.5"]["band"] - 0.1870) < 5e-4   # round 118: shells inside the layer
     m = json.load(open(OUT / "multitangent_retrieval.json"))["scenarios"]
     assert abs(m["sulfate_per_shell_base"]["mmin_3sig_20km_tg"] - 0.0562) < 1e-3
     assert abs(m["sulfate_per_shell_fov_1km"]["mmin_3sig_20km_tg"] - 0.0903) < 1e-3
@@ -439,7 +439,7 @@ def test_round115_archives():
     assert abs(k["coefficient_tg"] - 6.39) < 0.02 and abs(k["mmin_100_channels_tg"] - 0.639) < 0.002      # App. D
     assert abs(k["one_minus_R2_at_16"] - 7.5e-5) < 1e-6
     q = json.load(open(OUT / "ace_v52" / "nulltest_latitude.json"))["quoted"]["sigma_full_phys_20p5km_tg"]     # App. M
-    assert abs(q["tropical"] - 0.0254) < 5e-4 and abs(q["nhmid"] - 0.0170) < 5e-4 and abs(q["ant"] - 0.0171) < 5e-4
+    assert abs(q["tropical"] - 0.0261) < 5e-4 and abs(q["nhmid"] - 0.0176) < 5e-4 and abs(q["ant"] - 0.0175) < 5e-4
     sys.path.insert(0, str(ROOT / "reproduce"))
     import archived_baselines as ab
     assert abs(ab.scenario("band") - 0.0991) < 2e-4 and abs(ab.scenario("window") - 0.1384) < 2e-4

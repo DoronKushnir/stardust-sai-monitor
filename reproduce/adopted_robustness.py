@@ -243,13 +243,14 @@ def main():
     for g in (0.5, 4.0):
         res["rows"][f"vis_noise_x{g:g}"] = evaluate(ref, vis_scale=g, label=f"visible/NIR noise x{g:g}")
     res["rows"]["altitude"] = {}
-    for z in (16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0, 24.0):
+    # round 118: 16.5 and 23.5 km are the lowest and highest shells wholly inside the reference layer
+    for z in (16.5, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0, 23.5):
         tm = E.TangentModel(z * 1e3)
-        r = evaluate(tm, label=f"altitude {z:.0f} km (discrepancy term constant)")
+        r = evaluate(tm, label=f"altitude {z:g} km (discrepancy term constant)")
         r["band_atlas"] = 3 * E.joint_sigma(tm, S_mir=tm.cov_mir("atlas"), rows="band") * tm.rho
         r["window_atlas"] = 3 * E.joint_sigma(tm, S_mir=tm.cov_mir("atlas"), rows="window") * tm.rho
         r["rho"] = tm.rho; r["y880"] = float(tm.y0[C.i880])
-        res["rows"]["altitude"][f"{z:.0f}"] = r
+        res["rows"]["altitude"][f"{z:g}"] = r
     res["atlas_ratio"] = E.ATLAS_RATIO
     res["note"] = ("3 sigma per 0.5-km shell at 20 km (slant amplitude x rho); 'adopted' = joint retrieval under the Table-2 model, flat aerosol prior; "
                    "'scenario' = two-stage diagonal-floor procedure on the adopted (2.47e-3-anchored) floors with the same rows, the check against Table 6; "
@@ -264,9 +265,9 @@ def main():
     res["percent_change"]["altitude"] = {k: dict(band=pct(v, "band"), window=pct(v, "window")) for k, v in res["rows"]["altitude"].items()}
     alt = res["rows"]["altitude"]
     res["altitude_factor_per_km"] = dict(
-        band_below_20=(alt["20"]["band"] / alt["16"]["band"]) ** 0.25, band_above_20=(alt["24"]["band"] / alt["20"]["band"]) ** 0.25,
-        window_below_20=(alt["20"]["window"] / alt["16"]["window"]) ** 0.25, window_above_20=(alt["24"]["window"] / alt["20"]["window"]) ** 0.25,
-        band_16_over_24=alt["16"]["band"] / alt["24"]["band"])
+        band_below_20=(alt["20"]["band"] / alt["16.5"]["band"]) ** (1 / 3.5), band_above_20=(alt["23.5"]["band"] / alt["20"]["band"]) ** (1 / 3.5),
+        window_below_20=(alt["20"]["window"] / alt["16.5"]["window"]) ** (1 / 3.5), window_above_20=(alt["23.5"]["window"] / alt["20"]["window"]) ** (1 / 3.5),
+        band_16p5_over_23p5=alt["16.5"]["band"] / alt["23.5"]["band"], band_20_over_16p5=alt["20"]["band"] / alt["16.5"]["band"])
     res["factors"] = {k: dict(band=res["rows"][k]["band"] / b0["band"], window=res["rows"][k]["window"] / b0["window"])
                       for k in ("third_mode", "second_member_column", "gray_offset", "disc_x2", "disc_x0.5", "coat0.1", "coat0.3")}
     with open(OUT, "w") as f:
@@ -297,8 +298,8 @@ def scenario_values():
             sigma=f"${f3(S['sigma_psd']['1.5'])}$ / ${f3(S['sigma_psd']['1.8'])}$", rmed=f"${f3(S['rmed']['150.0'])}$ / ${f3(S['rmed']['600.0'])}$",
             franta=f"${f3(S['franta'])}$", agg=f"${f3(S['agglomerate']['1 Tg/yr'])}$ / ${f3(S['agglomerate']['8 Tg/yr'])}$",
             coat=f"${f3(co['sets'][st]['0.1']['mmin_tg'])}$ / ${f3(co['sets'][st]['0.3']['mmin_tg'])}$",
-            g_vis=f"${f3(S['g_vis']['0.5'])}$ / ${f3(S['g_vis']['4.0'])}$", alt_16_24=f"${f3(S['altitude']['16'])}$ / ${f3(S['altitude']['24'])}$",
-            altitude={z: f3(S["altitude"][z]) for z in ("16", "18", "20", "22", "24")}, baseline_value=S["baseline_7p"]))
+            g_vis=f"${f3(S['g_vis']['0.5'])}$ / ${f3(S['g_vis']['4.0'])}$", alt_16_24=f"${f3(S['altitude']['16.5'])}$ / ${f3(S['altitude']['23.5'])}$",
+            altitude={z: f3(S["altitude"][z]) for z in ("16.5", "18", "20", "22", "23.5")}, baseline_value=S["baseline_7p"]))
     return out
 
 
@@ -314,8 +315,8 @@ def write_altitude_table(res):
          "\\label{tab:altitude_scan}", "\\centering", "\\small", "\\begin{tabular}{ccccc}", "\\toprule",
          "$z$ [km] & Band, adopted [Tg] & Window, adopted [Tg] & Band, scenario [Tg] & Window, scenario [Tg] \\\\", "\\midrule"]
     sb, sw = scenario_values()
-    scen = {z: (sb["altitude"][z], sw["altitude"][z]) for z in ("16", "18", "20", "22", "24")}
-    for z in ("16", "18", "20", "22", "24"):
+    scen = {z: (sb["altitude"][z], sw["altitude"][z]) for z in ("16.5", "18", "20", "22", "23.5")}
+    for z in ("16.5", "18", "20", "22", "23.5"):
         r = a[z]
         L.append(f"${z}$ & {f(r['band'])} ({f(r['band_atlas'])}) & {f(r['window'])} ({f(r['window_atlas'])}) & ${scen[z][0]}$ & ${scen[z][1]}$ \\\\")
     L += ["\\bottomrule", "\\end{tabular}", "\\end{table}", "", ] + _history(old, "% ---- round-74 version ----")
@@ -370,8 +371,8 @@ def write_table(res):
     lines.append("Reststrahlen peak, $r_\\text{med}=150\\to600$~nm & \\multicolumn{4}{l}{$8.79\\to8.84~\\mu$m} \\\\")
     lines.append("\\midrule")
     row("Visible/NIR noise $\\times0.5$ / $\\times4$", f"{f(r['vis_noise_x0.5']['band'])} / {f(r['vis_noise_x4']['band'])}", f"{f(r['vis_noise_x0.5']['window'])} / {f(r['vis_noise_x4']['window'])}", sb["g_vis"], sw["g_vis"])
-    a16, a24 = r["altitude"]["16"], r["altitude"]["24"]
-    row("Altitude $16$ / $24$~km", f"{f(a16['band'])} / {f(a24['band'])} ({f(a16['band_atlas'])} / {f(a24['band_atlas'])})",
+    a16, a24 = r["altitude"]["16.5"], r["altitude"]["23.5"]
+    row("Altitude $16.5$ / $23.5$~km", f"{f(a16['band'])} / {f(a24['band'])} ({f(a16['band_atlas'])} / {f(a24['band_atlas'])})",
         f"{f(a16['window'])} / {f(a24['window'])} ({f(a16['window_atlas'])} / {f(a24['window_atlas'])})", sb["alt_16_24"], sw["alt_16_24"])
     lines += ["\\bottomrule", "\\end{tabular}", "\\end{adjustbox}", "\\end{table*}", ""]
     lines += _history(old, "% ---- round-74 version of this table (before the adopted-model columns) ----")

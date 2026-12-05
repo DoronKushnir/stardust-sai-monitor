@@ -254,6 +254,21 @@ by the factor 1/0.9805 and are restated here from their rounded values.
 * **RC12 (December 2026).** The latitude figure marks the two injection points
   (`adopted_latitude.py --figure`); citation metadata and the archive DOI added.
   Tag `rc12-round109`.
+* **Round 118 (December 2026).** Internal referee report 15. The sharp edges
+  of the reference silica layer are represented on the altitude grid by the
+  filled fraction of the cells they cut (`saimon/sai.py`); the 500-m grid had
+  added 7.5 % to the layer's vertical column and 2.7 % to its slant column at
+  a 20-km tangent. Thresholds per 0.5-km shell at 20 km are unchanged.
+  Slant-convention values move by about 3 % (ACE-FTS slant-fit threshold
+  0.076 -> 0.079 Tg, shell conversion 2.33 -> 2.27; 0.18 Tg per shell
+  unchanged; null test by latitude 0.026, 0.018 and 0.018 Tg). The latitude
+  maps use the same continuous spherical reference layer (`saimon/sai_2d.py`):
+  enhancement +0.66 %, thresholds -0.65 %, fixed-level coverage 69 % and
+  best-height coverage 98 % of the bins. The altitude scan ends at 16.5 and
+  23.5 km, the shells wholly inside the layer. The two cores are archived
+  separately (`latitude_declared_level.json`, `cores_adopted`). The comparator
+  applies exact comparison only to coverage and detection fractions. The
+  whole pipeline was rerun. Candidate `rc14-round118`.
 * **Round 115 (December 2026).** The reference-layer
   normalization in `saimon/sai.py` now closes the mass on the continuous layer
   from the tropopause to the 30-hPa level; before, the layer of the 500-m
@@ -271,7 +286,7 @@ by the factor 1/0.9805 and are restated here from their rounded values.
   App. D: 6.4 Tg/sqrt(N) beyond 12 visible/NIR channels, 0.64 Tg at 100) and
   `nulllat` (`ace_nulltest_latitude.py`, App. M: the full-spectrum null test
   at 20-25°N, 35-55°N and inside the Antarctic vortex, 0.025, 0.017 and
-  0.017 Tg with the eight-parameter fit of Sect. 4.3; it reads two more
+  0.017 Tg with the eight-parameter fit of Sect. 4.3 (0.026, 0.018 and 0.018 Tg since round 118); it reads two more
   residual sets that `fetch/reduce_ace_v52.py` now writes). Candidate
   `rc13-round115`.
 
@@ -284,7 +299,7 @@ by file in `data/THIRD_PARTY.md`, with the citations of `data/PROVENANCE.md`.
 
 The RC9 candidate `rc9-round80` adds the comparison/provenance corrections and
 stable chronological ordering of the quick persistence diagnostic. The scientific
-retrieval and its headline sensitivities are unchanged. The current candidate is `rc13-round115`, to be archived at Zenodo,
+retrieval and its headline sensitivities are unchanged. The current candidate is `rc14-round118`, to be archived at Zenodo,
 https://doi.org/10.5281/zenodo.24723226; historical release notes above do not assert a new run of
 every heavy analysis.
 

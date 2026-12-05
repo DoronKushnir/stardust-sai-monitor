@@ -3,15 +3,15 @@
     "scenario": "reference-atmosphere floor",
     "support": "US-standard ozone at every latitude; floors re-derived per tangent altitude",
     "z20_level": 20.465590299712925,
-    "fixed20_min": 0.02562808888258408,
-    "fixed20_max": 0.4208102359835321,
+    "fixed20_min": 0.025460466414219226,
+    "fixed20_max": 0.4180578945665843,
     "fixed20_cov": [
       -63.0,
       63.000000000000014,
       0.7111111111111111
     ],
-    "best_min": 0.02562808888258408,
-    "best_worst": 0.08417844135817908,
+    "best_min": 0.025460466414219226,
+    "best_worst": 0.08362786584752706,
     "best_cov": [
       -89.0,
       89.0,
@@ -22,15 +22,15 @@
     "scenario": "measured altitude-dependent floor",
     "support": "ACE 20--25$^\\circ$N Jun--Aug, 16--19 / 19--22 / 22--25 km",
     "z20_level": 20.465590299712925,
-    "fixed20_min": 0.026212666876866738,
-    "fixed20_max": 0.43041339660345673,
+    "fixed20_min": 0.026041220931581607,
+    "fixed20_max": 0.4275982449826506,
     "fixed20_cov": [
       -63.0,
       63.000000000000014,
       0.7111111111111111
     ],
-    "best_min": 0.026212666876866738,
-    "best_worst": 0.20494039152733617,
+    "best_min": 0.026041220931581607,
+    "best_worst": 0.20359996327874724,
     "best_cov": [
       -69.0,
       75.0,
@@ -41,15 +41,15 @@
     "scenario": "measured-ozone rescaled floor",
     "support": "ACE O$_3$ at 20--25$^\\circ$N, 35--55$^\\circ$N, 60--90$^\\circ$S; symmetric, year-round",
     "z20_level": 20.465590299712925,
-    "fixed20_min": 0.024973753535353884,
-    "fixed20_max": 0.249888604384765,
+    "fixed20_min": 0.02481041079719223,
+    "fixed20_max": 0.24825418892463733,
     "fixed20_cov": [
       -69.0,
       71.0,
       0.7888888888888889
     ],
-    "best_min": 0.024973753535353884,
-    "best_worst": 0.08047907715844091,
+    "best_min": 0.02481041079719223,
+    "best_worst": 0.07995269762125307,
     "best_cov": [
       -89.0,
       89.0,
@@ -60,15 +60,15 @@
     "scenario": "measured-ozone + measured floor",
     "support": "both of the above",
     "z20_level": 20.465590299712925,
-    "fixed20_min": 0.025544700900775718,
-    "fixed20_max": 0.25557627524117543,
+    "fixed20_min": 0.025377623837860592,
+    "fixed20_max": 0.2539046591363736,
     "fixed20_cov": [
       -69.0,
       69.0,
       0.7777777777777778
     ],
-    "best_min": 0.025544700900775718,
-    "best_worst": 0.13207323823974765,
+    "best_min": 0.025377623837860592,
+    "best_worst": 0.13120940316019436,
     "best_cov": [
       -79.0,
       89.0,

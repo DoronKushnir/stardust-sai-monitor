@@ -83,7 +83,9 @@ N_VIS = 3
 SIGMAS = (1.05, 1.2, 1.31, 1.5, 1.8)
 RMEDS = (150., 200., 268., 400., 600.)
 G_VIS = (0.5, 1.0, 2.0, 4.0)
-Z_KM = (16, 17, 18, 19, 20, 21, 22, 23, 24)
+# Round 118: the scan ends at 16.5 and 23.5 km, the lowest and highest 0.5-km shells that lie wholly inside the reference
+# layer (16 km to 30 hPa, 23.94 km).  The shells centred on 16 and 24 km are cut by the layer's edges.
+Z_KM = (16.5, 17, 18, 19, 20, 21, 22, 23, 23.5)
 # Lederer (2026) Fig. 2 equilibrium MASS fractions (reproduce/sensitivity_agglomerate.py)
 FN = {'1 Tg/yr': {1: 0.89, 2: 0.10, 4: 0.015, 8: 0.005, 16: 0.0},
       '8 Tg/yr': {1: 0.585, 2: 0.26, 4: 0.12, 8: 0.03, 16: 0.005}}
@@ -282,8 +284,8 @@ def compute(dry_run=False, family_only=False):
         for z in Z_KM:
             k = int(round(z * 1000 / (ALT[1] - ALT[0])))
             m, _, _ = es.mmin(exts, ders, t_nom, k=k, mir_scale=oe_floor_scale(z))
-            res["altitude"][str(z)] = m
-        res["altitude_floor_scale"] = {str(z): oe_floor_scale(z) for z in Z_KM}
+            res["altitude"][f"{z:g}"] = m
+        res["altitude_floor_scale"] = {f"{z:g}": oe_floor_scale(z) for z in Z_KM}
         print("  altitude [km]:", {k: round(v, 3) for k, v in res["altitude"].items()})
         arch["sets"][es.name] = res
 
@@ -386,7 +388,7 @@ def plot(arch):
     h, l = ax[0, 0].get_legend_handles_labels()
     ax[1, 1].legend(h, l, loc="center", bbox_to_anchor=(0.55, 0.5), frameon=False, handlelength=1.6)
     ax[0, 0].xaxis.set_major_locator(FixedLocator([1.0, 1.2, 1.4, 1.6, 1.8]))
-    ax[1, 0].xaxis.set_major_locator(FixedLocator([16, 18, 20, 22, 24]))
+    ax[1, 0].xaxis.set_major_locator(FixedLocator([16.5, 18, 20, 22, 23.5]))
     fig.tight_layout()
     FIG.parent.mkdir(exist_ok=True)
     fig.savefig(FIG, dpi=300, bbox_inches="tight")

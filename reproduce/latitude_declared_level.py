@@ -457,6 +457,22 @@ def main():
     res["persistence"] = pers
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    # Round 118 (referee report 15, comment 4): the two injection cores are not equal.  The enhancement on the declared
+    # level and on its neighbours, and the adopted thresholds on the declared level, at +41 and -41 degrees.
+    ad = np.load(D2D / "map_pm41_adopted.npz")
+    la, zl = ad["lat_deg"], ad["z_lev_km"]
+    kT = int(np.argmin(np.abs(zl - zT)))
+    order = np.argsort(zl); pos = int(np.where(order == kT)[0][0])
+    kB, kA = int(order[pos - 1]), int(order[pos + 1])
+    res["cores_adopted"] = {}
+    for tag, phi in (("north_p41", 41.0), ("south_m41", -41.0)):
+        i = int(np.argmin(np.abs(la - phi)))
+        res["cores_adopted"][tag] = dict(
+            lat_deg=float(la[i]), level_km=float(zl[kT]), level_below_km=float(zl[kB]), level_above_km=float(zl[kA]),
+            f_level=float(ad["f2d"][i, kT]), f_below=float(ad["f2d"][i, kB]), f_above=float(ad["f2d"][i, kA]),
+            mmin_band_const_tg=float(ad["mmin_band_adopted_const"][i, kT]),
+            mmin_band_atlas_tg=float(ad["mmin_band_adopted_atlas"][i, kT]),
+            mmin_band_const_o3lat_tg=float(ad["mmin_band_adopted_const_o3lat"][i, kT]))
     OUT.write_text(json.dumps(res, indent=1))
     print(f"wrote {OUT}  ({time.time() - t0:.0f} s)")
     # console digest

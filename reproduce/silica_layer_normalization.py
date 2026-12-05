@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from saimon.atmosphere import us_standard_atmosphere  # noqa: E402
+from saimon.geometry import tangent_to_slant_paths
 from saimon.sai import create_silica_sai_layer        # noqa: E402
 
 OUT = ROOT / "outputs/silica_layer_normalization.json"
@@ -40,7 +41,10 @@ def evaluate(dz_m: float) -> dict:
     k = int(np.argmin(np.abs(alt - Z_REF_M)))
     assert abs(alt[k] - Z_REF_M) < 1e-6
     return dict(dz_m=dz_m, n_p_20km_m3_per_tg=float(n_p[k]), kappa_per_tg=float(n_p[k] / n_air[k]),
-                mass_check_tg=float(col.global_mass_kg(alt_min_m=16_000.0) / 1e9))
+                mass_check_tg=float(col.global_mass_kg(alt_min_m=None) / 1e9),
+                vertical_column_cm2_per_0p1tg=float(np.trapezoid(n_p, alt) * 0.1 * 1e-4),
+                slant_column_m2_per_tg={f"{h:g}": float(tangent_to_slant_paths(np.array([h * 1e3]), alt)[0] @ n_p)
+                                        for h in (20.0, 20.5, 22.0, 23.0)})
 
 
 def main():

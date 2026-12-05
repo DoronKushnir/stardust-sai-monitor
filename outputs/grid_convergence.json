@@ -22,9 +22,9 @@
   "0.00125": 0.49113913467604026
  },
  "rho": {
-  "0.005": 2.610356052607986,
-  "0.0025": 2.6104127706425393,
-  "0.00125": 2.6103844026000202
+  "0.005": 2.5474547723918204,
+  "0.0025": 2.5475101237020983,
+  "0.00125": 2.547482439239197
  },
  "removal_880": {
   "0.005": [
@@ -47,14 +47,14 @@
   ]
  },
  "sigma_sil_shell_3sig_window_triplet": {
-  "0.005": 0.06618495481115554,
-  "0.0025": 0.06668253590715319,
-  "0.00125": 0.06664329224587584
+  "0.005": 0.06620394198662746,
+  "0.0025": 0.06670192670813935,
+  "0.00125": 0.06666265556107809
  },
  "sigma_sil_shell_3sig_window_triplet_flat_prior": {
-  "0.005": 0.09160527123980082,
-  "0.0025": 0.09229911783949543,
-  "0.00125": 0.0922321333218809
+  "0.005": 0.09161270578209181,
+  "0.0025": 0.09230680612767106,
+  "0.00125": 0.0922398059338795
  },
  "comparison_to_finest": {
   "0.005": {
@@ -77,13 +77,13 @@
     0.0005373981591364485,
     -0.0005225335906899886
    ],
-   "mass_error_tg_per_shell": 0.013797115659832902,
-   "mass_error_tg_per_shell_flat_prior": 0.007685888905259886,
+   "mass_error_tg_per_shell": 0.013799697842520015,
+   "mass_error_tg_per_shell_flat_prior": 0.007686463198946572,
    "max_rel_dK_significant_entries": 0.039812135897834174,
    "median_rel_dK_significant_entries": 0.0003339497937383263,
-   "sigma_sil_rel_change": -0.006866686984025372,
+   "sigma_sil_rel_change": -0.006870331778730754,
    "removal_rel_change": -0.007136337240777779,
-   "posterior_sd_max_rel_change": 0.007116957561474679
+   "posterior_sd_max_rel_change": 0.00711607290316163
   },
   "0.0025": {
    "max_abs_dy_od": 6.007214600900479e-05,
@@ -105,18 +105,18 @@
     7.273616449032794e-06,
     6.007214600900479e-05
    ],
-   "mass_error_tg_per_shell": -0.0006067742230015112,
-   "mass_error_tg_per_shell_flat_prior": -0.0007078164738799652,
+   "mass_error_tg_per_shell": -0.0006069368802621187,
+   "mass_error_tg_per_shell_flat_prior": -0.0007078051796546403,
    "max_rel_dK_significant_entries": 0.006694137388890381,
    "median_rel_dK_significant_entries": 2.1035919655560064e-05,
-   "sigma_sil_rel_change": 0.0005779877211009588,
+   "sigma_sil_rel_change": 0.0005782289851257172,
    "removal_rel_change": 0.00021281154523267176,
-   "posterior_sd_max_rel_change": 0.0011128760784601122
+   "posterior_sd_max_rel_change": 0.0011127025217997355
   },
   "richardson_estimate_finest": {
    "dy_880_od": -3.903198056209867e-06,
    "max_abs_dy_od": 2.0024048669668264e-05,
-   "mass_error_tg_per_shell": -0.00020225807433383705,
+   "mass_error_tg_per_shell": -0.00020231229342070623,
    "convergence_order_880": 4.2688767303809,
    "note": "order from the ratio of successive differences at the 8.80-um element; the 0.001-cm^-1 single-element check of round 70 is superseded by this window-wide comparison"
   }

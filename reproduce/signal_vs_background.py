@@ -45,10 +45,11 @@ from saimon.sai import create_silica_sai_layer  # noqa: E402
 from saimon.psd import LognormalPSD  # noqa: E402
 from saimon.sai_2d import R_EARTH_M  # noqa: E402
 
-from archived_baselines import scenario  # noqa: E402
+from archived_baselines import adopted, scenario  # noqa: E402
 # round 115: the scenario band threshold is read from its archive (was the literal 0.101); the archive key stays "threshold"
-M_TG = (scenario("band"), 0.1)
-M_KEY = ("threshold", "0.1")
+# "threshold": the diagonal-floor scenario; "adopted": the adopted sensitivity of Eq. (2) (round 118)
+M_TG = (scenario("band"), 0.1, adopted("band"))
+M_KEY = ("threshold", "0.1", "adopted")
 Z_TROP_M = 16_000.0
 R_CUT_M = 0.15e-6
 OUT = _ROOT / "outputs" / "signal_vs_background.json"
@@ -69,12 +70,15 @@ def frac_above(rmed_nm, sigma, rcut_m):
     return float(np.trapezoid(p[r >= rcut_m], r[r >= rcut_m]) / np.trapezoid(p, r))
 
 
-def ods(col):
+def ods(col, whole_grid=False):
     """vertical OD above the tropopause and slant OD at 20 km tangent, at
-    525 nm and at the 8.80-um element."""
+    525 nm and at the 8.80-um element.  whole_grid: integrate every grid
+    shell (the silica layer, whose edge shells carry the filled fraction of
+    the layer; cutting the integral at the 16-km grid point would drop a
+    quarter of a shell, round 118)."""
     e525 = col.extinction_profile_m1(np.array([525e-9]))[:, 0]
     e88 = col.extinction_profile_m1(8.8e-6 + SUB).mean(axis=1)
-    mask = ALT >= Z_TROP_M
+    mask = np.ones(len(ALT), bool) if whole_grid else ALT >= Z_TROP_M
     chord = tangent_to_slant_paths(np.array([20_000.0]), ALT)[0]
     return dict(vert_525=float(np.trapezoid(e525[mask], ALT[mask])),
                 vert_880=float(np.trapezoid(e88[mask], ALT[mask])),
@@ -91,7 +95,7 @@ def main():
         lay = create_silica_sai_layer(ALT, M, refractive_index=ri_kp,
                                       rmed_nm=RMED_SIL_NM, sigma=SIGMA_SIL)
         ncol, n = column_number_m2(lay)
-        d = ods(lay)
+        d = ods(lay, whole_grid=True)
         d.update(mass_tg=M, n20_cm3=float(n[iz] * 1e-6), column_cm2=ncol * 1e-4,
                  column_mass_mg_m2=M * 1e9 / area * 1e6,
                  frac_above_015um=frac_above(RMED_SIL_NM, SIGMA_SIL, R_CUT_M))

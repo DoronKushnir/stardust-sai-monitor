@@ -227,10 +227,17 @@ def load_silica_zonal_2d(
     # 1D reference: constant-mixing-ratio layer, same atmosphere
     z_top = np.interp(np.log(layer_top_hpa), np.log(p_fine_hpa[::-1]),
                       z_fine[::-1])
-    in_layer = (z_fine >= layer_bottom_km * 1000.0) & (z_fine <= z_top)
-    area_earth = 4.0 * np.pi * R_EARTH_M**2
-    conc_1d_per_kg = rho_a / (area_earth * np.trapezoid(rho_fine[in_layer],
-                                                    z_fine[in_layer]))
+    # The reference layer of sai._create_material_sai_layer: continuous from
+    # layer_bottom_km to the exact altitude of layer_top_hpa, its mass
+    # integrated over spherical shells.  Until paper 1 round 117 this
+    # denominator used the flat area 4 pi R^2 and the 10-m grid points inside
+    # the layer, 0.65 % above the reference layer of the 1D thresholds
+    # (referee report 15).  The transported burden stays in the mass
+    # accounting of the transport model (column from the pressure integral).
+    z_ref = np.linspace(layer_bottom_km * 1000.0, float(z_top),
+                        int(np.ceil(float(z_top) - layer_bottom_km * 1000.0)) + 1)
+    rho_ref = np.asarray(us_standard_atmosphere(z_ref).number_density_m3) * M_AIR / AVOGADRO
+    conc_1d_per_kg = rho_a / np.trapezoid(4.0 * np.pi * (R_EARTH_M + z_ref) ** 2 * rho_ref, z_ref)
 
     f = (conc_a / total) / conc_1d_per_kg
     f_col = column / (total / area.sum())
