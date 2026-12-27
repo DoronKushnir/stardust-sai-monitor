@@ -449,3 +449,18 @@ def test_round115_archives():
     d = json.load(open(OUT / "density_geometry_revisit.json"))["densities"]["at_sensitivity"]
     assert abs(d["mass_tg"] - ab.adopted("band")) < 1e-12
 
+
+def test_round123_mass_density_conversion():
+    """Round 123 (Table 1): the mass-to-density conversion uses the adopted sensitivity and the layer of step dgr."""
+    sys.path.insert(0, str(ROOT / "reproduce"))
+    import archived_baselines as ab
+    m = json.load(open(OUT / "mass_density_conversion.json"))
+    d = json.load(open(OUT / "density_geometry_revisit.json"))["densities"]
+    assert abs(m["sensitivity_tg"] - ab.adopted("band")) < 1e-12
+    assert abs(m["sensitivity_density_cm3"] - d["at_sensitivity"]["n_p_cm3"]) < 1e-9
+    c = m["cases"]
+    assert abs(c["A"]["n_cm3_for_0p1Tg"] - d["at_0p1_tg"]["n_p_cm3"]) < 1e-9
+    assert abs(c["A"]["mass_tg_at_sensitivity_density"] - ab.adopted("band")) < 1e-12
+    assert abs(c["B"]["mass_tg_at_sensitivity_density"] - 0.0398) < 2e-4            # Sect. 2: about 0.04 Tg
+    assert abs(c["C"]["mass_tg_at_sensitivity_density"] - 0.0069) < 1e-4            # about 0.007 Tg
+    assert abs(c["C"]["n_cm3_for_0p1Tg"] - 1.58) < 0.01 and abs(c["C"]["density_ratio_to_reference"] - 17.0) < 0.1

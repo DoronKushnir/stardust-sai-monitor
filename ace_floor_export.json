@@ -1,9 +1,9 @@
 {
   "analysis_manifest_sha256": "01e1e8ff1e740adeb5dc851e375eaedb30a9705498594a6acfcac0f5a4d8b487",
   "comparison_0p25um_manifest_sha256": "f07901548c88c9732955d2535a35aaead44d3ed0bdf42fd64eec3ace6238839a",
-  "exporter_sha256": "e794b2a7c9fcde764a56d9609f7b0bc77284b06e6a268c7e190b45668eb00f9d",
+  "exporter_sha256": "7e24ecf8e2ab52579ef86a7e5d0e1858add6096ce35e931183352b1da2a9701e",
   "generated_files": {
-    "tables/ace_residual_floors.tex": "eaf3360f071873d8778e1c89ffb0dd310841ae51dd287d08a7c16b8e0d26d168",
+    "tables/ace_residual_floors.tex": "e420e4eaa93dc3b53f91a64332fa9eee2deff752385a2e3bcdd6df60997cab02",
     "figures/ace_floor_atlas.png": "4f883b27d4becb12658be34ac345a58cb5468e2199ac65478c06f925ec9307c4"
   }
 }

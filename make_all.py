@@ -124,6 +124,7 @@ STEPS = [
     ("outer",   ["outer_elements_gas.py"],                "outputs/outer_elements_gas.json (Sect. 3, App. K: what the 32 outer elements carry, their gas-removal tolerance and a proxy explicit gas model)", "10 s", False),
     ("norm",    ["silica_layer_normalization.py"],        "outputs/silica_layer_normalization.json (App. B: mass-closure constant kappa and n_p(20 km) per Tg, converged in the altitude grid)", "s", False),
     ("dgr",     ["density_geometry_revisit.py"],          "outputs/density_geometry_revisit.json, figures/injection_geometry.png (abstract, Sects. 1-2 and 6, App. M: particle densities at the sensitivity, equatorial injection, orbit revisit statistics; round 101)", "20 s", False),
+    ("mdc",     ["mass_density_conversion.py"],           "outputs/mass_density_conversion.json, tables/mass_density_conversion.tex (Table 1, Sect. 2; abstract and Sect. 1: aerosol mass against local particle number density for four assumed distributions; round 123)", "10 s", False),
 ]
 
 # Steps that read the ACE-FTS release extracts, which are not shipped (fetch/README.md).

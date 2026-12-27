@@ -83,6 +83,8 @@ PAIRS = [
     # round 115
     ("outputs/ksweep_scaling.json", "outputs/ksweep_scaling.json"),
     ("outputs/ace_v52/nulltest_latitude.json", "outputs/nulltest_latitude.json"),
+    # round 123 (Table 1)
+    ("outputs/mass_density_conversion.json", "outputs/mass_density_conversion.json"),
 ]
 
 UNIDENTIFIABLE_RC10 = {"/channels/single_element/triplet/six_free/mmin_tg", "/channels/continuum/triplet + 3.8/mmin_tg"}

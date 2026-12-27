@@ -8,7 +8,9 @@ provenance), the files it writes, whether `make_all.py --fast` regenerates it
 or only `--full` does, and which of its inputs are themselves derived products
 shipped with the repository.
 
-**Current candidate.** `rc14-round118` (Zenodo doi:10.5281/zenodo.24723226, reserved) answers internal referee report 15.
+**Current candidate.** `rc15-round125` (Zenodo doi:10.5281/zenodo.24723226, reserved) is the manuscript as submitted to AMT. It adds Table 1
+(`mass_density_conversion.tex`, step `mdc`), the conversion between an assumed aerosol mass and the local particle number density at 20 km,
+and no sensitivity changed. It builds on `rc14-round118`, which answers internal referee report 15.
 The sharp edges of the reference silica layer are represented on the altitude grid by the filled fraction of the cells
 they cut (`saimon/sai.py`); before, the 500-m grid added 7.5 % to the layer's vertical column and 2.7 % to its slant
 column at a 20-km tangent. The thresholds per 0.5-km shell at 20 km are unchanged (band with the triplet 0.116 Tg).
@@ -37,9 +39,9 @@ under the manuscript numbering of their time. The archive is deposited at Zenodo
 ## 0. Manuscript map (RC11)
 
 Objects are identified by file name; the TeX labels are in `manuscript_tables/`
-and the manuscript. `manuscript_tables/` holds the 20 tables exactly as the
+and the manuscript. `manuscript_tables/` holds the 21 tables exactly as the
 manuscript inputs them (captions and approximate signs edited by hand after
-generation). For the eight tables with a producer, `tests/test_manuscript_tables.py`
+generation). For the nine tables with a producer, `tests/test_manuscript_tables.py`
 checks that every number of the manuscript table appears, in order, in the
 table the producer writes to `tables/` (the producers still write every
 configuration, including the retired window and diagonal-floor columns).
@@ -48,6 +50,7 @@ configuration, including the retired window and diagonal-floor columns).
 |---|---|---|---|
 | `spectral_shapes_problem.png` | Sect. 2 | `plot_spectral_shapes_paper.py` (`fig3`) | Mie, D-OPT, D-GLO |
 | `slant_od_landscape.png` | Sect. 3 | `plot_slant_od_landscape_paper.py` (`fig1`) | A-LAND |
+| `mass_density_conversion.tex` (Table 1: 0.1 Tg is 0.093 cm^-3 in the reference layer, 0.27 cm^-3 within 20S-20N, 1.58 cm^-3 in a global 0.5-km shell, 2.31 cm^-3 in a 1-km layer within 20S-20N; the sensitivity density 0.108 cm^-3 is 0.116, 0.040, 0.0069 and 0.0047 Tg) | Sect. 2 (quoted in the abstract and Sect. 1) | `mass_density_conversion.py` (`mdc`) | `mass_density_conversion.json`, `adopted_robustness.json` (`rows/baseline/band`) |
 | `error_budget.tex` | Sect. 3 | TYPED | `uncertainty_model.json` (`models/B_primary`, `noise_constants`), `gas_budget_conditioning.json` |
 | `ace_mir_aerosol.png` | Sect. 4 | `ace_mir_aerosol.py` (`fig5`) | D-ACE143, D-ACEREV, D-FLOOR |
 | `design_baseline.tex` | Sect. 5 | TYPED | `uncertainty_model.json`, `latitude_declared_level.json` (orbits), `radiometric_budget_observable.json` |
@@ -415,7 +418,7 @@ line-list download itself.
 
 * **Zenodo deposit**: doi:10.5281/zenodo.24723226 (reserved December 2026; it resolves once published). The deposit
   captures the tagged release of this repository at the tag the paper's Code and data availability statement
-  names (`rc14-round118`). The deposit will contain the repository tree (code, `data/`,
+  names (`rc15-round125`). The deposit will contain the repository tree (code, `data/`,
   `outputs/`, `figures/`, `tables/`, `reference_outputs/`) with this
   manifest and `CHECKSUMS.sha256`.
 * **Licences**: code MIT (`LICENSE`, Doron Kushnir, Stardust Solutions
