@@ -73,7 +73,7 @@ for p in (_ROOT, _HERE):
         sys.path.insert(0, str(p))
 
 from calibrated_background_thresholds import (  # noqa: E402
-    ALT, iz, CAL_QUIET, CAL_POSTHT, ALPHA_FLOOR, RMED_SIL_NM, SIGMA_SIL,
+    ALT, iz, CAL_QUIET, CAL_POSTHT, ALPHA_FLOOR, RMED_SIL_NM, SIGMA_SIL, component_derivatives,
     QUIET_YEARS, TwoComponentBackground, glossac_2025N_quiet_profile,
     marginal, member_ri)
 from design_sensitivity_calibrated import ElementSet, VIS_NM, VIS_PHI, N_VIS  # noqa: E402
@@ -238,26 +238,20 @@ class Engine:
         if cache is not None and cache.exists():
             d = np.load(cache)
             self.exts = [d["ext0"], d["ext1"]]
-            self.ders = [(d["er0"], d["es0"]), (d["er1"], d["es1"])]
+            self.ders = [tuple(d[f"d{i}_{j}"] for j in range(int(d["nder"][i]))) for i in range(2)]
             return
         ri, wt, T = member_ri(member)
         bg = TwoComponentBackground(alpha525, comps, ri, wt, T)
         cols = bg.columns()
         self.exts = [es.prof(c) for c in cols]
-        self.ders = []
-        for i, (r0, s0, f) in enumerate(comps):
-            dr, ds = bg.fd * r0, bg.fd * s0
-            er = (es.prof(bg.column(i, dr=+dr)) - es.prof(bg.column(i, dr=-dr))) / (2 * dr)
-            es_ = (es.prof(bg.column(i, ds=+ds)) - es.prof(bg.column(i, ds=-ds))) / (2 * ds)
-            self.ders.append((er, es_))
+        self.ders = component_derivatives(bg, es.prof)
         if cache is not None:
-            np.savez(cache, ext0=self.exts[0], ext1=self.exts[1], er0=self.ders[0][0],
-                     es0=self.ders[0][1], er1=self.ders[1][0], es1=self.ders[1][1])
+            np.savez(cache, ext0=self.exts[0], ext1=self.exts[1], nder=np.array([len(g) for g in self.ders]),
+                     **{f"d{i}_{j}": x for i, g in enumerate(self.ders) for j, x in enumerate(g)})
 
     def sigma(self, k, g=1.0, mir_scale=1.0, vis_infl=1.0):
         s_tot = sum(e[k] for e in self.exts)
-        cols = [self.exts[0][k], self.exts[1][k], self.ders[0][0][k], self.ders[0][1][k],
-                self.ders[1][0][k], self.ders[1][1][k]]
+        cols = [self.exts[0][k], self.exts[1][k], *[d[k] for g in self.ders for d in g]]
         sig = np.r_[np.maximum(VIS_PHI * g * s_tot[:N_VIS], ALPHA_FLOOR * vis_infl),
                     mir_scale * self.es.floors]
         sa, _, _ = marginal(np.arange(self.es.n), cols, sig, self.t20)
@@ -272,8 +266,8 @@ def compute():
             "window": ElementSet("window 7.8-9.3 @0.1", thr["window_elements_um"], 0.10,
                                  thr["window_floors_m1"])}
     cq = thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]
-    ref = {"band": cq["band 8-13 @0.1: measured floors"]["full 7-param"]["triplet + band01"]["mmin_tg"],
-           "window": cq["window 7.8-9.3 @0.1: measured floors"]["full 7-param"]["triplet + window"]["mmin_tg"]}
+    ref = {"band": cq["band 8-13 @0.1: measured floors"]["full fit"]["triplet + band01"]["mmin_tg"],
+           "window": cq["window 7.8-9.3 @0.1: measured floors"]["full fit"]["triplet + window"]["mmin_tg"]}
 
     lat_g, alt_g, med = glossac_quiet_median()
     alpha525 = anchor_profile_full(lat_g, alt_g, med)

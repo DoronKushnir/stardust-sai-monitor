@@ -114,9 +114,7 @@ def draw_truth(rng, prior_scale=1.0, T_sig=C.T_PRIOR_K, cfc_sig=C.CFC_PRIOR, grp
         xt[C.I_GAS[g]] = np.clip(1.0 + prior_scale * (Lsa[g] @ rng.standard_normal(C.NN)), 0.2, 3.0)
     xt[C.I_T] = T_sig * rng.standard_normal(); xt[C.I_CFC] = 1.0 + cfc_sig * rng.standard_normal()
     xt[C.I_GRP] = sig_grp * rng.standard_normal(C.NG) if grp_fixed is None else grp_fixed
-    xt[C.I_AER] = [0.0, np.exp(rng.uniform(-0.7, 0.7)), np.exp(rng.uniform(-0.7, 0.7)),
-                   rng.uniform(-0.2, 0.2) * cbt.CAL_QUIET[0][0], rng.uniform(-0.1, 0.1) * cbt.CAL_QUIET[0][1],
-                   rng.uniform(-0.2, 0.2) * cbt.CAL_QUIET[1][0], rng.uniform(-0.1, 0.1) * cbt.CAL_QUIET[1][1]]
+    xt[C.I_AER] = [0.0] + cbt.draw_background_state(cbt.CAL_QUIET, rng)
     xt[C.I_SHIFT] = rng.normal(0.0, resp_sigma_um) if response_pert else 0.0
     xt[C.I_SOFT] = float(np.clip((C.RESP_SOFT0 + rng.normal(0.0, 0.001)) if response_pert else C.RESP_SOFT0, 0.001, 0.02))
     return xt

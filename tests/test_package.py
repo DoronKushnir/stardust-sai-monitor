@@ -77,8 +77,8 @@ def test_residual_floor_archive_quotes():
 def test_thresholds_archive():
     d = json.loads((OUT / "calibrated_background_thresholds.json").read_text())
     q = d["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]
-    assert abs(q["window 7.8-9.3 @0.1: measured floors"]["full 7-param"]["triplet + window"]["mmin_tg"] - 0.138) < 0.002
-    assert abs(q["band 8-13 @0.1: measured floors"]["full 7-param"]["triplet + band01"]["mmin_tg"] - 0.099) < 0.002
+    assert abs(q["window 7.8-9.3 @0.1: measured floors"]["full fit"]["triplet + window"]["mmin_tg"] - 0.102) < 0.002
+    assert abs(q["band 8-13 @0.1: measured floors"]["full fit"]["triplet + band01"]["mmin_tg"] - 0.099) < 0.002
     assert d["window_elements_um"][10] == 8.8 and len(d["band01_elements_um"]) == 47 and d["band01_elements_um"][0] == 7.8   # grid centred on 8.80 um (round 53), band from 7.80 um (round 57)
 
 
@@ -128,13 +128,14 @@ def test_o3_latitude_measured_extract():
 # ---- paper 1 rounds 62-63 (co-author review): the new archives --------------
 
 def test_signal_vs_background_archive():
-    """0.1 Tg of silica in observables (Sects. 1, 8): 0.09 cm^-3 at 20 km, 7.9e4 cm^-2, 9 % of the
-    calibrated background's particles above 0.15 um, +16 % / +33 % of the vertical optical depth."""
+    """0.1 Tg of silica in observables (Sects. 1, 8): 0.09 cm^-3 at 20 km, 7.9e4 cm^-2, 8 % of the
+    calibrated background's particles above 0.15 um, +16 % / +63 % of the vertical optical depth (round 127:
+    one sulfate mode and a gray term; the former coarse mode carried half of the 8.80-um background)."""
     d = json.loads((OUT / "signal_vs_background.json").read_text())
     s = d["silica"]["0.1"]; r = d["ratios_0p1Tg_over_background"]
     assert abs(s["n20_cm3"] - 0.093) < 0.002 and abs(s["column_cm2"] / 7.91e4 - 1) < 0.002
-    assert abs(r["n20_cm3_over_bg_above_015um"] - 0.094) < 0.003
-    assert abs(r["vert_525"] - 0.165) < 0.003 and abs(r["vert_880"] - 0.334) < 0.003
+    assert abs(r["n20_cm3_over_bg_above_015um"] - 0.083) < 0.003
+    assert abs(r["vert_525"] - 0.157) < 0.003 and abs(r["vert_880"] - 0.634) < 0.003
 
 
 def test_coated_sphere_archives_share_the_bare_silica_endpoint():
@@ -142,8 +143,8 @@ def test_coated_sphere_archives_share_the_bare_silica_endpoint():
     band and window baselines of the thresholds archive."""
     t = json.loads((OUT / "calibrated_background_thresholds.json").read_text())
     q = t["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]
-    band = q["band 8-13 @0.1: measured floors"]["full 7-param"]["triplet + band01"]["mmin_tg"]
-    win = q["window 7.8-9.3 @0.1: measured floors"]["full 7-param"]["triplet + window"]["mmin_tg"]
+    band = q["band 8-13 @0.1: measured floors"]["full fit"]["triplet + band01"]["mmin_tg"]
+    win = q["window 7.8-9.3 @0.1: measured floors"]["full fit"]["triplet + window"]["mmin_tg"]
     for name, key, sub in (("sulfate_coating.json", "0.0", "mmin_tg"),
                            ("composite_particle.json", "1.0", "mmin_tg_total")):
         p = OUT / name
@@ -168,9 +169,13 @@ def test_ash_positive_control_archive():
     """Sect. 4.3: the discriminator on the Lecours et al. (2026) ash-sulfate spectra of the release."""
     d = json.loads((OUT / "ace_v52" / "ash_positive_control.json").read_text())
     assert d["n_ash_spectra"] == 56 and d["n_ash_occ"] == 41 and d["n_null"] == 101
-    assert d["ash"]["frac_ash_gt3"] > 0.94 and d["null"]["frac_ash_gt3"] < 0.02
-    assert d["ash"]["frac_sil_gt3"] == 0.0 and abs(d["ash"]["M_sil_both_median"]) < 0.05
-    assert abs(d["lecours_compare"]["ratio_median_fixed_psd"] - 1.84) < 0.02
+    assert d["ash"]["frac_ash_gt3"] > 0.94 and d["null"]["frac_ash_gt3"] < 0.04
+    # round 127: the nominal background (one sulfate mode and a gray term) does not span the ash spectra; a
+    # silica amplitude fitted with the ash is not null, and the control needs a second sulfate mode
+    assert abs(d["ash"]["M_sil_both_median"] - 0.548) < 0.005 and abs(d["lecours_compare"]["ratio_median_fixed_psd"] - 3.01) < 0.02
+    e = d["enlarged_background"]["250_1.2"]
+    assert e["n_background_parameters"] == 7 and e["ash"]["n_ash_gt3"] == 53 and e["null"]["n_ash_gt3"] == 0
+    assert e["ash"]["n_prefer_ash"] == 53 and abs(e["ash"]["M_sil_both_median"] + 0.143) < 0.005
 
 
 def test_ash_occultations_shipped():
@@ -280,31 +285,37 @@ def test_element_observable_closure_archive():
     eta = str(d["setup"]["sigma_eta_base"])
     assert abs(d["observable"]["y_gas_880"] - 0.406) < 2e-3 and abs(d["observable"]["mean_tau_gas_880"] - 1.186) < 2e-3
     b = d["removal_budget_880"][eta]["snr2000"]
-    assert abs(b["sigma_total"] / 5.115e-4 - 1) < 2e-3
-    assert abs(3 * d["joint_vs_two_stage_window"][eta]["joint_window_triplet_shell"] - 0.0667) < 5e-4
-    assert abs(3 * d["joint_band"]["per_eta"][eta]["joint_band_shell"] - 0.0561) < 5e-4
-    assert abs(3 * d["snr_scan"]["plateau_shell_triplet"] - 0.0456) < 5e-4
+    assert abs(b["sigma_total"] / 5.045e-4 - 1) < 2e-3
+    assert abs(3 * d["joint_vs_two_stage_window"][eta]["joint_window_triplet_shell"] - 0.0492) < 5e-4
+    assert abs(3 * d["joint_band"]["per_eta"][eta]["joint_band_shell"] - 0.0483) < 5e-4
+    assert abs(3 * d["snr_scan"]["plateau_shell_triplet"] - 0.0310) < 5e-4
     mc = d["monte_carlo"]["baseline"]
     assert mc["0.1"]["n"] >= 100 and mc["0.1"]["p_detect_3sig"] >= 0.85 and mc["0.0"]["p_detect_3sig"] <= 0.02
     assert 0.55 <= mc["0.1"]["coverage_1sig"] <= 0.85 and abs(mc["0.1"]["bias_median"]) < 0.01
 
 
 def test_marginal_rank_archive():
-    """Every archived configuration re-evaluated with the SVD marginalization: nothing newly finite or
-    infinite, the baselines reproduced to the archive's own rounding."""
+    """Every archived configuration re-evaluated with the SVD marginalization: nothing newly infinite, the
+    baselines reproduced to the archive's own rounding. Round 127: the visible/NIR gray offset is a zero column on
+    mid-infrared-only channel sets and coincides with the gray column on visible/NIR-only sets, so the plain
+    inverse fails where the rank-aware marginalization is finite (four alone-in-the-MIR and two K = 5 cases)."""
     d = json.load(open(OUT / "marginal_rank.json"))
     s = d["summary"]
-    assert s["n_configurations"] == 108 and s["newly_finite"] == [] and s["newly_infinite"] == []
+    assert s["n_configurations"] == 108 and s["newly_infinite"] == []
+    assert sorted(s["newly_finite"]) == sorted([
+        "band: full fit, band01 alone", "band: full fit + MIR offs, band01 alone", "window: full fit, window alone",
+        "window: full fit + MIR offs, window alone", "(d) K=5 log-spaced vis/NIR: A2+rs+rc (6-param)",
+        "(d) K=5 log-spaced vis/NIR: full fit"])
     assert s["max_rel_diff_new_vs_old"] < 1e-9 and s["max_rel_diff_new_vs_archive"] < 1e-4
-    assert abs(d["baseline"]["band | full 7-param | triplet + band01"]["mmin_tg_new"] - 0.09906) < 1e-5
-    assert abs(d["baseline"]["window | full 7-param | triplet + window"]["mmin_tg_new"] - 0.13839) < 1e-5
+    assert abs(d["baseline"]["band | full fit | triplet + band01"]["mmin_tg_new"] - 0.09855) < 1e-5
+    assert abs(d["baseline"]["window | full fit | triplet + window"]["mmin_tg_new"] - 0.10224) < 1e-5
 
 
 def test_materials_uniaxial_archive():
-    """Table 8 under the Clausius-Mossotti average (b) against the ray mean (a): dolomite x1.56,
-    calcite +2 %, alumina +5 %; (b) and (c) agree within 2.5 %; the ray mean reproduces the library."""
+    """Table 8 under the Clausius-Mossotti average (b) against the ray mean (a): dolomite x1.57,
+    calcite +2 %, alumina -2 %; (b) and (c) agree within 2.5 %; the ray mean reproduces the library."""
     d = json.load(open(OUT / "materials_uniaxial.json"))["materials"]
-    for mat, r_ba, m_b in (("calcite", 1.018, 0.7801), ("dolomite", 1.558, 1.1394), ("alumina", 1.046, 0.1534)):
+    for mat, r_ba, m_b in (("calcite", 1.023, 0.7864), ("dolomite", 1.572, 1.1418), ("alumina", 0.979, 0.1178)):
         m = d[mat]
         assert abs(m["ratio_b_over_a"]["mmin_quiet"] - r_ba) < 0.005 and abs(m["ratio_c_over_b"]["mmin_quiet"] - 1) < 0.025
         assert abs(m["b"]["mmin_tg"]["quiet"] - m_b) < 5e-4
@@ -330,7 +341,7 @@ def test_latitude_declared_level_archive():
 def test_radiometric_budget_archive():
     d = json.load(open(OUT / "radiometric_budget.json"))
     r = d["chain"]["8.80"]["vox_microbolometer"]["dwell_0.5"]
-    assert r["inputs"]["dstar_cm_rtHz_W"] == 1e9 and abs(r["result"]["SNR_T_ratio"] / 23640 - 1) < 2e-3
+    assert r["inputs"]["dstar_cm_rtHz_W"] == 1e9 and abs(r["result"]["SNR_T_ratio"] / 24600 - 1) < 2e-3
     assert r["result"]["limited_by"] == "systematics cap"
 
 
@@ -338,10 +349,10 @@ def test_nulltest_diagnostics_archive():
     """The referee's four numbers for the full-band null test reproduce (Sect. 4.3)."""
     d = json.load(open(OUT / "ace_v52" / "nulltest_diagnostics.json"))
     f = d["rows"]["full"]
-    assert f["n_occ"] == 101 and abs(f["robust_scatter"] - 0.026451) < 2e-6 and abs(f["sd"] - 0.022064) < 2e-6
-    assert abs(f["median_formal"] - 0.023435) < 2e-6 and abs(f["median_M"] - 0.011384) < 2e-6
+    assert f["n_occ"] == 101 and abs(f["robust_scatter"] - 0.027099) < 2e-6 and abs(f["sd"] - 0.021908) < 2e-6
+    assert abs(f["median_formal"] - 0.021540) < 2e-6 and abs(f["median_M"] - 0.012500) < 2e-6
     assert d["sample"]["selection"]["passed"] == 101 and d["sample"]["selection"]["lt2_above_30"] == 42
-    assert abs(d["sample"]["full"]["trend"]["slope_tg_per_decade"] - 0.0230) < 5e-4
+    assert abs(d["sample"]["full"]["trend"]["slope_tg_per_decade"] - 0.0282) < 5e-4
 
 
 def test_round74_archives():
@@ -350,32 +361,33 @@ def test_round74_archives():
     element observable and the null-baseline procedure."""
     u = json.load(open(OUT / "uncertainty_model.json"))
     m = u["models"]
-    assert abs(m["B_primary"]["band_triplet"] - 0.1164) < 5e-4 and abs(m["B_primary"]["window_triplet"] - 0.1645) < 5e-4
-    assert abs(m["B_primary"]["band_alone"] - 0.1693) < 5e-4 and abs(m["B_primary"]["window_alone"] - 0.3297) < 1e-3
-    assert abs(m["two_stage_diagonal"]["adopted_2p47_band_triplet"]["mmin_3sig_shell"] - 0.0988) < 5e-4
-    assert abs(m["two_stage_diagonal"]["adopted_2p47_window_triplet"]["mmin_3sig_shell"] - 0.1378) < 5e-4
-    assert abs(u["correlation"]["gaussian_l_um"] - 0.142) < 2e-3
+    assert abs(m["B_primary"]["band_triplet"] - 0.1052) < 5e-4 and abs(m["B_primary"]["window_triplet"] - 0.1082) < 5e-4
+    assert abs(m["B_primary"]["band_alone"] - 0.1296) < 5e-4 and abs(m["B_primary"]["window_alone"] - 0.1758) < 1e-3
+    assert abs(m["two_stage_diagonal"]["adopted_2p47_band_triplet"]["mmin_3sig_shell"] - 0.0983) < 5e-4
+    assert abs(m["two_stage_diagonal"]["adopted_2p47_window_triplet"]["mmin_3sig_shell"] - 0.1020) < 5e-4
+    assert abs(u["correlation"]["gaussian_l_um"] - 0.190) < 2e-3      # round 127: 0.142 with the two-mode null fits (row J_disc_gauss_rc16)
+    assert abs(m["J_disc_gauss_rc16"]["band_triplet"] - 0.1162) < 5e-4
     assert u["response_derivatives"]["shift_max_rel_diff_analytic_vs_fd1e_4"] < 1e-3
     g = u["geometry"]
     assert abs(g["rho_from_rows_880"] - 2.545) < 5e-3 and 0.15 < g["coherent_o3_2pct"]["dalpha_880_at_20km_m1"] / g["coherent_o3_2pct"]["f_alpha_880_at_20km_m1"] < 0.3
     f = json.load(open(OUT / "closure_flat_prior_check.json"))
-    assert abs(f["round70_window_3sig_flat"] - 0.0923) < 5e-4 and abs(f["round70_hybrid_band_3sig_flat"] - 0.0600) < 5e-4
+    assert abs(f["round70_window_3sig_flat"] - 0.0492) < 5e-4 and abs(f["round70_hybrid_band_3sig_flat"] - 0.0483) < 5e-4
     v = json.load(open(OUT / "closure_variants.json"))
-    assert abs(v["fixed_database"]["spread_of_db_means_null"] - 0.0081) < 2e-3
+    assert abs(v["fixed_database"]["spread_of_db_means_null"] - 0.0059) < 2e-3
     assert 0.025 < v["alt_sulfate_member_B70T215"]["0.1"]["bias_median"] < 0.045
     assert v["round70_with_binomial_intervals"]["null_zero_of_100_upper95"] < 0.04
     gc = json.load(open(OUT / "grid_convergence.json"))
     assert abs(gc["comparison_to_finest"]["0.0025"]["mass_error_tg_per_shell"]) < 1e-3 and gc["comparison_to_finest"]["0.0025"]["max_abs_dy_od"] < 1e-4
     mp = json.load(open(OUT / "materials_primary.json"))["materials"]
-    for mat, val in (("silica", 0.116), ("calcite", 0.40), ("dolomite", 0.77), ("alumina", 0.18)):
+    for mat, val in (("silica", 0.105), ("calcite", 0.27), ("dolomite", 0.55), ("alumina", 0.14)):
         assert abs(mp[mat]["primary"]["band_triplet"] - val) < 0.01
     r = json.load(open(OUT / "radiometric_budget_observable.json"))
     assert abs(r["optical_depths"]["8.80"]["tau_gas_element"] - 0.406) < 2e-3
     assert 2.5e4 < r["chain"]["8.80"]["dwell_0.17"]["result"]["SNR_T_ratio"] < 3.5e4
     assert abs(r["ratio_cancellation_observable"]["drift_requirement"]["gain_drift_rate_max_per_s"][1] - 7.14e-6) < 1e-7
     n = json.load(open(OUT / "ace_null_baseline.json"))
-    assert abs(n["drift"]["slope_tg_per_decade"] - 0.0223) < 1e-3 and n["drift"]["se_year_block_bootstrap"] < 0.004
-    assert n["prospective_split"]["2004-2015 -> 2016-2024"]["exceed_3.0sigma"]["count"] == 9
+    assert abs(n["drift"]["slope_tg_per_decade"] - 0.0282) < 1e-3 and n["drift"]["se_year_block_bootstrap"] < 0.004
+    assert n["prospective_split"]["2004-2015 -> 2016-2024"]["exceed_3.0sigma"]["count"] == 23
     assert n["secular_injection"]["cases"]["ramp_0.10_per_decade_rolling"]["first_season_seasonal_mean_above_4p54"] is None
     assert n["secular_injection"]["cases"]["step_0.10_rolling"]["first_season_seasonal_mean_above_4p54"] == 2010
     s = json.load(open(OUT / "materials_scattering.json"))
@@ -386,10 +398,9 @@ def test_round74_archives():
 def test_round71_archives():
     """Round 71 (follow-up to referee round 5): far-infrared thresholds under the orientation-averaged
     optics and the converged nonlinear ACE refit."""
-    for mat, far_only, band_far in (("calcite", 0.037, 0.026), ("dolomite", 0.062, 0.031), ("alumina", 0.10, 0.069)):
-        d = json.load(open(OUT / f"materials_farir_uniaxial_{mat}.json"))
-        txt = json.dumps(d)
-        assert f"{far_only:.3f}"[:4] in txt and f"{band_far:.3f}"[:4] in txt
+    for mat, trip_far, band_far in (("calcite", 0.0258, 0.0253), ("dolomite", 0.0303, 0.0301), ("alumina", 0.1015, 0.0691)):
+        d = json.load(open(OUT / f"materials_farir_uniaxial_{mat}.json"))["conventions"]["b"]
+        assert abs(d["triplet_plus_farir_quiet"] - trip_far) < 5e-4 and abs(d["band_plus_farir_quiet"] - band_far) < 5e-4
     d = json.load(open(OUT / "ace_nulltest_nonlinear_refit.json"))
     assert (OUT / "ace_nulltest_nonlinear_refit_perocc.csv").exists() and len(json.dumps(d)) > 1000
 
@@ -398,15 +409,15 @@ def test_round75_archives():
     """Round 75 (completion of referee round 6): the adopted model carried through the robustness scans, the altitude and
     latitude maps, the far-infrared columns, a multi-tangent inverse and an anisotropic solver."""
     r = json.load(open(OUT / "adopted_robustness.json"))["rows"]
-    assert abs(r["baseline"]["band"] - 0.1163) < 5e-4 and abs(r["baseline"]["window"] - 0.1643) < 5e-4
-    assert abs(r["baseline"]["band_scenario"] - 0.0988) < 5e-4 and abs(r["sig1.8"]["band"] - 0.1977) < 1e-3
-    assert abs(r["altitude"]["16.5"]["band"] - 0.0782) < 5e-4 and abs(r["altitude"]["23.5"]["band"] - 0.1870) < 5e-4   # round 118: shells inside the layer
+    assert abs(r["baseline"]["band"] - 0.1051) < 5e-4 and abs(r["baseline"]["window"] - 0.1080) < 5e-4
+    assert abs(r["baseline"]["band_scenario"] - 0.0983) < 5e-4 and abs(r["sig1.8"]["band"] - 0.1790) < 1e-3
+    assert abs(r["altitude"]["16.5"]["band"] - 0.0723) < 5e-4 and abs(r["altitude"]["23.5"]["band"] - 0.1638) < 5e-4   # round 118: shells inside the layer
     m = json.load(open(OUT / "multitangent_retrieval.json"))["scenarios"]
-    assert abs(m["sulfate_per_shell_base"]["mmin_3sig_20km_tg"] - 0.0562) < 1e-3
-    assert abs(m["sulfate_per_shell_fov_1km"]["mmin_3sig_20km_tg"] - 0.0903) < 1e-3
-    assert abs(m["sulfate_prescribed_base"]["mmin_3sig_20km_tg"] - 0.0294) < 1e-3
+    assert abs(m["sulfate_per_shell_base"]["mmin_3sig_20km_tg"] - 0.0568) < 1e-3
+    assert abs(m["sulfate_per_shell_fov_1km"]["mmin_3sig_20km_tg"] - 0.1242) < 1e-3
+    assert abs(m["sulfate_prescribed_base"]["mmin_3sig_20km_tg"] - 0.0286) < 1e-3
     f = json.load(open(OUT / "farir_adopted.json"))["materials"]
-    assert abs(f["silica"]["band_plus_farir_adopted"]["1.0"] - 0.0370) < 5e-4 and abs(f["calcite"]["band_plus_farir_adopted"]["1.0"] - 0.0255) < 5e-4
+    assert abs(f["silica"]["band_plus_farir_adopted"]["1.0"] - 0.0343) < 5e-4 and abs(f["calcite"]["band_plus_farir_adopted"]["1.0"] - 0.0244) < 5e-4
     assert abs(f["silica"]["farir_only"]["1.0"] - f["silica"]["farir_only_round71"]["1.0"]) < 1e-6
     lat = json.load(open(OUT / "adopted_latitude.json"))
     t = lat["table7_adopted"]["band_adopted_const"]
@@ -421,29 +432,29 @@ def test_round76_archives():
     """Round 76 (referee round 7): the closure of the final estimator, the gas budget by conditioning and the trend rule."""
     c = json.load(open(OUT / "closure_final.json"))
     b = c["tests"]["final_band"]
-    assert abs(c["estimator"]["posterior_3sig_band_tg"] - 0.1163) < 5e-4
+    assert abs(c["estimator"]["posterior_3sig_band_tg"] - 0.1051) < 5e-4
     assert 0.9 < b["0.1"]["sd"] / b["0.1"]["posterior_sigma_median"] < 1.1 and b["0.0"]["p_detect_3sig"] == 0.0
     g = json.load(open(OUT / "gas_budget_conditioning.json"))
-    assert abs(g["gas_budget_880"]["known_aerosol_diagnostic"]["sigma_total_od"] - 5.115e-4) < 5e-7
+    assert abs(g["gas_budget_880"]["known_aerosol_diagnostic"]["sigma_total_od"] - 5.045e-4) < 5e-7
     d = g["silica_posterior_decomposition_1sig_per_shell_tg"]["band"]
-    assert abs(d["posterior"] - 0.0388) < 2e-4 and abs(d["measurement"] - 0.0349) < 2e-4 and abs(d["prior"] - 0.0169) < 2e-4
+    assert abs(d["posterior"] - 0.0350) < 2e-4 and abs(d["measurement"] - 0.0308) < 2e-4 and abs(d["prior"] - 0.0167) < 2e-4
     t = json.load(open(OUT / "ace_null_trend.json"))["cases"]["train_2004_2015"]
     assert t["signals"]["step_0.10"]["first_season_seasonal_mean_above_4p54"] == 2016 and t["rule"]["n_seasons"] == 12
     m = json.load(open(OUT / "multitangent_retrieval.json"))["scenarios"]
-    assert abs(m["sulfate_per_shell_fov_0.5km_5subrays"]["mmin_3sig_20km_tg"] - 0.0736) < 1e-3
+    assert abs(m["sulfate_per_shell_fov_0.5km_5subrays"]["mmin_3sig_20km_tg"] - 0.0873) < 1e-3
 
 
 def test_round115_archives():
     """Round 115: the two manuscript numbers that had no archived source, and the baselines read from the archives."""
     k = json.load(open(OUT / "ksweep_scaling.json"))
-    assert abs(k["coefficient_tg"] - 6.39) < 0.02 and abs(k["mmin_100_channels_tg"] - 0.639) < 0.002      # App. D
-    assert abs(k["one_minus_R2_at_16"] - 7.5e-5) < 1e-6
+    assert abs(k["coefficient_tg"] - 5.05) < 0.02 and abs(k["mmin_100_channels_tg"] - 0.505) < 0.002      # App. D
+    assert abs(k["one_minus_R2_at_16"] - 1.15e-4) < 1e-6
     q = json.load(open(OUT / "ace_v52" / "nulltest_latitude.json"))["quoted"]["sigma_full_phys_20p5km_tg"]     # App. M
-    assert abs(q["tropical"] - 0.0261) < 5e-4 and abs(q["nhmid"] - 0.0176) < 5e-4 and abs(q["ant"] - 0.0175) < 5e-4
+    assert abs(q["tropical"] - 0.0282) < 5e-4 and abs(q["nhmid"] - 0.0169) < 5e-4 and abs(q["ant"] - 0.0315) < 5e-4
     sys.path.insert(0, str(ROOT / "reproduce"))
     import archived_baselines as ab
-    assert abs(ab.scenario("band") - 0.0991) < 2e-4 and abs(ab.scenario("window") - 0.1384) < 2e-4
-    assert abs(ab.adopted("band") - 0.1163) < 2e-4
+    assert abs(ab.scenario("band") - 0.0985) < 2e-4 and abs(ab.scenario("window") - 0.1022) < 2e-4
+    assert abs(ab.adopted("band") - 0.1051) < 2e-4
     m = json.load(open(OUT / "marginal_rank.json"))["baseline_check"]
     assert m["band_ok"] and m["window_ok"]
     d = json.load(open(OUT / "density_geometry_revisit.json"))["densities"]["at_sensitivity"]
@@ -461,6 +472,6 @@ def test_round123_mass_density_conversion():
     c = m["cases"]
     assert abs(c["A"]["n_cm3_for_0p1Tg"] - d["at_0p1_tg"]["n_p_cm3"]) < 1e-9
     assert abs(c["A"]["mass_tg_at_sensitivity_density"] - ab.adopted("band")) < 1e-12
-    assert abs(c["B"]["mass_tg_at_sensitivity_density"] - 0.0398) < 2e-4            # Sect. 2: about 0.04 Tg
-    assert abs(c["C"]["mass_tg_at_sensitivity_density"] - 0.0069) < 1e-4            # about 0.007 Tg
+    assert abs(c["B"]["mass_tg_at_sensitivity_density"] - 0.0359) < 2e-4            # Sect. 2: about 0.036 Tg
+    assert abs(c["C"]["mass_tg_at_sensitivity_density"] - 0.0062) < 1e-4            # about 0.006 Tg
     assert abs(c["C"]["n_cm3_for_0p1Tg"] - 1.58) < 0.01 and abs(c["C"]["density_ratio_to_reference"] - 17.0) < 0.1

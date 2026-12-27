@@ -56,118 +56,118 @@
  "rho": 2.2667348983100615,
  "like_for_like": {
   "win01": {
-   "sigma_formal_linearized": 0.061325641713322145,
-   "one_minus_R2": 0.022598918827010928,
-   "sigma_formal_reported": 0.061807598751449325,
-   "sigma_emp_reported": 0.028971712410531886
+   "sigma_formal_linearized": 0.023289583783430393,
+   "one_minus_R2": 0.15669257261747938,
+   "sigma_formal_reported": 0.023283229996458012,
+   "sigma_emp_reported": 0.021155379814553274
   },
   "win01 (no constant, 7-param)": {
-   "sigma_formal_linearized": 0.05202045391244308,
-   "one_minus_R2": 0.03140679295313331,
+   "sigma_formal_linearized": 0.02307156249684122,
+   "one_minus_R2": 0.1596679870528852,
    "sigma_formal_reported": null,
    "sigma_emp_reported": null
   },
   "win01 std 5-param + const": {
-   "sigma_formal_linearized": 0.036829048456986556,
-   "one_minus_R2": 0.06266006905567711,
+   "sigma_formal_linearized": 0.023289583783430393,
+   "one_minus_R2": 0.15669257261747938,
    "sigma_formal_reported": null,
    "sigma_emp_reported": null
   },
   "win2": {
-   "sigma_formal_linearized": 0.05226309854574426,
-   "one_minus_R2": 0.034178772401414204,
-   "sigma_formal_reported": 0.05226298367417116,
-   "sigma_emp_reported": 0.03259414536462527
+   "sigma_formal_linearized": 0.02262227969992073,
+   "one_minus_R2": 0.18242066443935978,
+   "sigma_formal_reported": 0.02262227969996032,
+   "sigma_emp_reported": 0.024661725520647854
   },
   "full": {
-   "sigma_formal_linearized": 0.021516036568391253,
-   "one_minus_R2": 0.19883758291859188,
-   "sigma_formal_reported": 0.023435139561805415,
-   "sigma_emp_reported": 0.026451178284778804
+   "sigma_formal_linearized": 0.019581397785382544,
+   "one_minus_R2": 0.24006875635930325,
+   "sigma_formal_reported": 0.021540266318651156,
+   "sigma_emp_reported": 0.027098514407894972
   },
   "std": {
-   "sigma_formal_linearized": 0.019306006437131897,
-   "one_minus_R2": 0.24696654682335406,
-   "sigma_formal_reported": 0.021771401658908684,
-   "sigma_emp_reported": 0.021410498211509546
+   "sigma_formal_linearized": 0.019581397785382544,
+   "one_minus_R2": 0.24006875635930325,
+   "sigma_formal_reported": 0.021540266318651156,
+   "sigma_emp_reported": 0.027098514407894972
   }
  },
  "nulltest_cross_convention": {
   "full": {
-   "mmin_emp_slant": 0.07935353485433641,
-   "mmin_formal_slant": 0.07030541868541625,
-   "mmin_emp_shell": 0.17987342675858817,
-   "mmin_formal_shell": 0.1593637460745333
+   "mmin_emp_slant": 0.08129554322368492,
+   "mmin_formal_slant": 0.06462079895595346,
+   "mmin_emp_shell": 0.18427544490220063,
+   "mmin_formal_shell": 0.1464782201501381
   },
   "win2": {
-   "mmin_emp_slant": 0.09778243609387582,
-   "mmin_formal_slant": 0.1567889510225135,
-   "mmin_emp_shell": 0.2216468603357617,
-   "mmin_formal_shell": 0.3553989869521583
+   "mmin_emp_slant": 0.07398517656194356,
+   "mmin_formal_slant": 0.06786683909988096,
+   "mmin_emp_shell": 0.16770478167058908,
+   "mmin_formal_shell": 0.15383613262569398
   },
   "win01": {
-   "mmin_emp_slant": 0.08691513723159566,
-   "mmin_formal_slant": 0.185422796254348,
-   "mmin_emp_shell": 0.19701357475426604,
-   "mmin_formal_shell": 0.42030432321196676
+   "mmin_emp_slant": 0.06346613944365982,
+   "mmin_formal_slant": 0.06984968998937403,
+   "mmin_emp_shell": 0.14386091313795643,
+   "mmin_formal_shell": 0.15833072993505307
   }
  },
  "design_cross_convention": {
-  "full roster (448,756,869,1021,1250,1544) | full 7-param": {
-   "mmin_shell": 0.12506982601820524,
-   "mmin_slant": 0.05517620349492551
+  "full roster (448,756,869,1021,1250,1544) | full fit": {
+   "mmin_shell": 0.10221180297670268,
+   "mmin_slant": 0.045092085118954815
   },
   "full roster (448,756,869,1021,1250,1544) | A2+rs (5-param)": {
-   "mmin_shell": 0.10233234633314695,
-   "mmin_slant": 0.04514526441069031
+   "mmin_shell": 0.09739565430683549,
+   "mmin_slant": 0.042967377605315785
   },
-  "heritage triplet (448,756,1544) | full 7-param": {
-   "mmin_shell": 0.13839452434908495,
-   "mmin_slant": 0.06105456992445981
+  "heritage triplet (448,756,1544) | full fit": {
+   "mmin_shell": 0.10224036868398931,
+   "mmin_slant": 0.04510468725752335
   },
   "heritage triplet (448,756,1544) | A2+rs (5-param)": {
-   "mmin_shell": 0.10258156441542989,
-   "mmin_slant": 0.04525521025502736
+   "mmin_shell": 0.09923654265308743,
+   "mmin_slant": 0.04377950978170059
   },
-  "521 only | full 7-param": {
-   "mmin_shell": 0.31944162280125793,
-   "mmin_slant": 0.1409258855278639
+  "521 only | full fit": {
+   "mmin_shell": 0.15922257554846225,
+   "mmin_slant": 0.070243139445715
   },
   "521 only | A2+rs (5-param)": {
-   "mmin_shell": 0.16310462060056444,
-   "mmin_slant": 0.07195575482698274
+   "mmin_shell": 0.15922257373332427,
+   "mmin_slant": 0.07024313864494293
   },
-  "window alone | full 7-param": {
-   "mmin_shell": 0.35393251974147955,
-   "mmin_slant": 0.15614199966892905
+  "window alone | full fit": {
+   "mmin_shell": 0.15922257554846184,
+   "mmin_slant": 0.07024313944571481
   },
   "window alone | A2+rs (5-param)": {
-   "mmin_shell": 0.2471045214609564,
-   "mmin_slant": 0.1090134191012731
+   "mmin_shell": 0.15922257554846184,
+   "mmin_slant": 0.07024313944571481
   },
   "band 8-13 um @0.25 | vis/NIR 6 + MIR band": {
-   "mmin_shell": 0.20204863555380154,
-   "mmin_slant": 0.08913642071882187
+   "mmin_shell": 0.1941109886747201,
+   "mmin_slant": 0.08563462309573006
   },
   "band 8-13 um @0.25 | MIR band alone": {
-   "mmin_shell": 0.42385626947967153,
-   "mmin_slant": 0.18698978420267529
+   "mmin_shell": 0.35207733790072643,
+   "mmin_slant": 0.15532356172890519
   },
   "band 8-13 um @0.25 | triplet + MIR band": {
-   "mmin_shell": 0.20503439899408993,
-   "mmin_slant": 0.09045362964453893
+   "mmin_shell": 0.20588269860310254,
+   "mmin_slant": 0.0908278682066421
   },
   "band 8-13 @0.1 | vis/NIR 6 + band01": {
-   "mmin_shell": 0.09863117382851185,
-   "mmin_slant": 0.04351244333955647
+   "mmin_shell": 0.09710832416793816,
+   "mmin_slant": 0.04284061812448212
   },
   "band 8-13 @0.1 | band01 alone": {
-   "mmin_shell": 0.17259616076189785,
-   "mmin_slant": 0.07614307296833651
+   "mmin_shell": 0.15091428137734145,
+   "mmin_slant": 0.06657782588067704
   },
   "band 8-13 @0.1 | triplet + band01": {
-   "mmin_shell": 0.0990632359659405,
-   "mmin_slant": 0.04370305325064522
+   "mmin_shell": 0.09854941618440985,
+   "mmin_slant": 0.04347637487642787
   }
  }
 }

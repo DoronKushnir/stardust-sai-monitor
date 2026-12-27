@@ -1,5 +1,22 @@
 """
 calibrated_background_thresholds.py -- detection thresholds under the
+ACE-calibrated background.
+
+ROUND 127 (2026-12-27): the calibrated background is ONE sulfate mode carrying
+the whole GloSSAC 525-nm extinction and a GRAY term (quiet: 60 nm, sigma 1.8,
+Lund-Myhre 65 wt%/223 K, gray 5 % of the 525-nm extinction; post-Hunga:
+80 nm, sigma 1.8, 72 wt%/213 K, gray 4 %; reproduce/
+calibrate_background_fine_gray.py).  The former coarse sulfate mode (1.5 um,
+sigma 1.8, 18 % of the 525-nm extinction) is not sulfate: it stood for gray
+extinction on the ACE lines of sight that the cloud-cleared GloSSAC record
+does not contain.  The full fit has five background parameters,
+[A_f, A_g, r_f, sigma_f, v_g]: v_g is a gray offset of the visible/NIR
+channels only, a zero column on mid-infrared-only channel sets and identical
+to the gray column on visible/NIR-only sets (the rank-aware marginal() handles
+both).  The docstring below this note is the record of the two-mode model
+and its numbers; SAIMON_BACKGROUND=two_sulfate_modes in the environment
+evaluates that model again for comparison.
+
 
 ROUND 43 (2026-09-25, Doron): the silica REFERENCE ELEMENT moved from
 8.74 um (8.69-8.79) to 8.80 um (8.75-8.85), the aerosol-extinction peak of
@@ -79,10 +96,10 @@ PART 1 (broadband: one 8.74-um element), calibrated quiet model:
 PART 2 (R~100 band shape: 18 contiguous 0.25-um MIR elements, measured
 per-element ACE floors, saturated O3 core excluded), calibrated quiet:
   A2+rs 5-param:      0.149 (vis/NIR+band)   0.267 (MIR band alone)
-  full 7-param:       0.167                  0.349
+  full fit:       0.167                  0.349
   7-param + correlated MIR offset: 0.168     0.349
   (uniform 1.5e-8 floors: 0.127-0.140 with vis/NIR)
-  post-HT bracket, full 7-param: 0.166 / 0.388.
+  post-HT bracket, full fit: 0.166 / 0.388.
 So the band shape removes the nuisance-convention sensitivity entirely:
 under the calibrated two-component background a FULL 7-parameter
 background fit costs only ~0.17 Tg -- the broadband 5-param collapse is
@@ -96,13 +113,13 @@ reality from below the linearized figures.
 PART 3 (the Sect.-3.3 window: 7.8-9.3 um at 0.1-um sampling, 15 elements;
 atlas floors interpolated to the centers and inflated by the measured
 narrow-width factor 2.33/2.04), calibrated quiet, with vis/NIR:
-  A2+rs 5-param 0.101, full 7-param 0.121, +correlated offset 0.122
+  A2+rs 5-param 0.101, full fit 0.121, +correlated offset 0.122
   (uniform 1.5e-8 floors: 0.077/0.096/0.097); post-HT bracket 0.117-0.120.
   Window alone: 0.25-0.32; the quiet 7-param window-alone case is
   genuinely degenerate (no visible anchor and no long-wave lever for the
   coarse mode) -- the vis/NIR channels are load-bearing here.
 The Sect.-3.3 window at 0.1-um sampling slightly BEATS the full 8-13 um
-band at 0.25-um elements (0.12 vs 0.17 Tg, full 7-param, measured
+band at 0.25-um elements (0.12 vs 0.17 Tg, full fit, measured
 floors): denser sampling across the reststrahlen band where the floors
 are lowest.  Caveat: at 0.1-um sampling the element-independence
 assumption carries more weight (the width factor corrects the
@@ -149,6 +166,7 @@ Output: printed tables + outputs/calibrated_background_thresholds.json
 
 from __future__ import annotations
 
+import os
 import json
 import sys
 from pathlib import Path
@@ -202,14 +220,119 @@ MEMBERS = {
 
 _SUB = np.linspace(-SPECTRAL_RES_UM / 2, SPECTRAL_RES_UM / 2, 41)
 
-# The anchor-constrained two-component calibrations (Paper 1 Appendix
-# app:acefloor_anchor; outputs/ace_v52/anchor_constrained_fits.json), as
-# (rmed_nm, sigma, fraction of the 525-nm extinction).  Module-level since
-# round 27 so that the demonstration scripts (null test, full-spectrum
-# retrieval, Ruang, atlas and Fig.-4 plots) linearize around the SAME
-# background bit-identically.
-CAL_QUIET = [(60.0, 1.6, 0.8211), (1500.0, 1.8, 0.1789)]
-CAL_POSTHT = [(100.0, 1.5, 0.9561), (1500.0, 1.8, 0.0439)]
+# The calibrated backgrounds (Paper 1 Appendix app:acefloor_anchor;
+# outputs/calibrate_background_fine_gray.json).  Round 127: one fine sulfate
+# mode, as (rmed_nm, sigma, fraction of the GloSSAC 525-nm extinction), and a
+# GRAY component (GrayComponent below) in place of the former coarse sulfate
+# mode.  Module-level since round 27 so that the demonstration scripts
+# linearize around the SAME background bit-identically.
+GRAY_SPLIT_UM = 2.0        # visible/NIR channels below, mid- and far-infrared elements above
+GRAY_PIVOT_UM = 10.5       # pivot of the infrared slope (centre of the 7.8-13.2 um band)
+GRAY_SPAN_UM = 2.7         # half-width of that band: the slope column is +-1 at its edges
+
+
+class GrayComponent(tuple):
+    """The gray (wavelength-independent) component of the calibrated background:
+    extinction by cloud within the field of view, fraction * alpha525(z) at every
+    wavelength.  It unpacks like a mode, (r0, s0, fraction) = (1, 1, fraction).
+
+    Its state-vector entries are the amplitude (one offset common to all
+    channels) and, with vis=True, a further offset of the visible and
+    near-infrared channels alone, so that the two spectral ranges carry
+    independent offsets.  slope=True adds a linear slope across the infrared
+    elements (a robustness variant).  TwoComponentBackground.column(i, dr, ds)
+    of this component returns
+        fraction * alpha525(z) * [1 + dr * V(lambda) + ds * L(lambda)],
+    V = 1 below GRAY_SPLIT_UM (0 above),
+    L = (lambda - GRAY_PIVOT_UM) / GRAY_SPAN_UM above it (0 below)."""
+
+    def __new__(cls, fraction, vis=True, slope=False):
+        self = tuple.__new__(cls, (1.0, 1.0, float(fraction)))
+        self.vis, self.slope = bool(vis), bool(slope)
+        return self
+
+    def __getnewargs__(self):
+        return (self[2], self.vis, self.slope)
+
+    fraction = property(lambda self: self[2])
+
+
+class GrayColumn:
+    """Layer with a wavelength-independent extinction profile (see GrayComponent)."""
+
+    def __init__(self, altitude_m, alpha_m1, dr=0.0, ds=0.0):
+        self.altitude_m = np.asarray(altitude_m, float)
+        self.alpha_m1 = np.asarray(alpha_m1, float)
+        self.dr, self.ds = float(dr), float(ds)
+
+    def extinction_profile_m1(self, wavelength_m):
+        lam = np.atleast_1d(np.asarray(wavelength_m, float)) * 1e6
+        vis = lam < GRAY_SPLIT_UM
+        shape = 1.0 + self.dr * vis + self.ds * np.where(vis, 0.0, (lam - GRAY_PIVOT_UM) / GRAY_SPAN_UM)
+        return self.alpha_m1[:, None] * shape[None, :]
+
+
+def shape_steps(comp):
+    """The shape parameters of a component as (name, keyword of column(), central-difference step)."""
+    if isinstance(comp, GrayComponent):
+        return ([("v", "dr", 0.05)] if comp.vis else []) + ([("l", "ds", 0.05)] if comp.slope else [])
+    return [("r", "dr", 0.05 * comp[0]), ("s", "ds", 0.05 * comp[1])]
+
+
+def component_tag(comps, i):
+    """'f' for the first component, 'g' for a gray one, 'c' for a further sulfate mode ('c2', ... beyond one)."""
+    if i == 0:
+        return "f"
+    if isinstance(comps[i], GrayComponent):
+        return "g"
+    n = sum(1 for c in comps[1:i] if not isinstance(c, GrayComponent))
+    return "c" if n == 0 else f"c{n + 1}"
+
+
+def background_names(comps):
+    """Names of the background state-vector entries: the amplitudes, then the shape parameters."""
+    tags = [component_tag(comps, i) for i in range(len(comps))]
+    return tuple(["A_" + t for t in tags] + [f"{n}_{t}" for c, t in zip(comps, tags) for n, _, _ in shape_steps(c)])
+
+
+def background_columns(bg, prof):
+    """prof(layer) of every state-vector entry of the background bg: (amplitude columns, shape-derivative columns),
+    the derivatives at fixed 525-nm extinction share by central differences.  Order as background_names()."""
+    amps = [prof(bg.column(i)) for i in range(len(bg.comps))]
+    ders = []
+    for i, c in enumerate(bg.comps):
+        for _, kw, h in shape_steps(c):
+            ders.append((prof(bg.column(i, **{kw: +h})) - prof(bg.column(i, **{kw: -h}))) / (2 * h))
+    return amps, ders
+
+
+def component_derivatives(bg, prof):
+    """Shape-derivative columns grouped by component: [(d/dr, d/dsigma) of a sulfate mode, the columns of a gray
+    component (one, two or none), ...], central differences at fixed 525-nm extinction share."""
+    return [tuple((prof(bg.column(i, **{kw: +h})) - prof(bg.column(i, **{kw: -h}))) / (2 * h) for _, kw, h in shape_steps(c))
+            for i, c in enumerate(bg.comps)]
+
+
+def draw_background_state(comps, rng):
+    """A random truth of the background entries for the closure ensembles: amplitudes within a factor of two,
+    median radii within 20 %, widths within 10 %, gray shape parameters within 0.2."""
+    amp = [float(np.exp(rng.uniform(-0.7, 0.7))) for _ in comps]
+    shp = []
+    for c in comps:
+        for n, _, _ in shape_steps(c):
+            shp.append(float(rng.uniform(-0.2, 0.2) * (c[0] if n == "r" else 1.0) if n != "s" else rng.uniform(-0.1, 0.1) * c[1]))
+    return amp + shp
+
+
+CAL_QUIET = [(60.0, 1.8, 1.0), GrayComponent(0.05)]
+CAL_POSTHT = [(80.0, 1.8, 1.0), GrayComponent(0.04)]
+# the calibration of rounds 21-126 (fine and coarse sulfate modes), kept for the continuity rows
+CAL_QUIET_TWO_SULFATE = [(60.0, 1.6, 0.8211), (1500.0, 1.8, 0.1789)]
+# Regression switch: SAIMON_BACKGROUND=two_sulfate_modes runs every script on the calibration of rounds 21-126, which
+# must reproduce the archived results of tag rc16-round126 (tests/test_package.py records the numbers).
+if os.environ.get("SAIMON_BACKGROUND") == "two_sulfate_modes":
+    CAL_QUIET = CAL_QUIET_TWO_SULFATE
+N_BG = len(background_names(CAL_QUIET))          # background state-vector entries of the adopted model (5)
 
 # PART-3 width factor for the 0.1-um window elements.  Rounds 25b-26 used
 # the 0.04-um averaging result of the Appendix-app:acefloor record
@@ -296,52 +419,61 @@ def banded_ext(layer):
 
 
 class TwoComponentBackground:
-    """Calibrated two-component background: each mode is a
-    make_profile_column carrying a prescribed fraction of the 525-nm
-    extinction profile.  Provides per-channel component extinctions and the
-    fixed-525 PSD-derivative columns."""
+    """Calibrated two-component background: each component carries a
+    prescribed fraction of the 525-nm extinction profile.  A component is a
+    lognormal sulfate mode (rmed_nm, sigma, fraction), built by
+    make_profile_column, or a GrayComponent.  Provides per-channel component
+    extinctions and the derivative columns at fixed 525-nm extinction."""
 
     def __init__(self, alpha525, comps, ri, wt, T, fd=0.05):
-        # comps: list of (rmed_nm, sigma, fraction)
+        # comps: list of (rmed_nm, sigma, fraction) or GrayComponent
         self.alpha525, self.comps, self.ri = alpha525, comps, ri
         self.wt, self.T, self.fd = wt, T, fd
 
     def _col(self, rmed, sg, frac):
+        if rmed < 5.0:
+            raise ValueError("a lognormal mode with a median radius below 5 nm: a GrayComponent lost its type?")
         return make_profile_column(ALT, frac * self.alpha525, rmed, sg,
                                    weight_percent_h2so4=self.wt,
                                    temperature_k=self.T,
                                    refractive_index=self.ri)
 
     def column(self, i, dr=0.0, ds=0.0):
-        """SulfateAerosolColumn of component i with its PSD perturbed by
-        (dr [nm], ds) at fixed 525-nm extinction share (round 27: shared
-        with the demonstration scripts)."""
-        r0, s0, f = self.comps[i]
+        """Layer of component i perturbed by (dr, ds) at fixed 525-nm
+        extinction share: for a sulfate mode its PSD (dr in nm), for the
+        gray component the visible/NIR offset and the infrared slope."""
+        c = self.comps[i]
+        if isinstance(c, GrayComponent):
+            return GrayColumn(ALT, c.fraction * self.alpha525, dr, ds)
+        r0, s0, f = c
         return self._col(r0 + dr, s0 + ds, f)
 
     def columns(self):
-        return [self._col(r, s, f) for r, s, f in self.comps]
+        return [self.column(i) for i in range(len(self.comps))]
+
+    _ext = staticmethod(banded_ext)          # channel evaluator, overridden by the subclasses
 
     def component_ext(self):
-        return [banded_ext(self._col(r, s, f)) for r, s, f in self.comps]
+        return [self._ext(c) for c in self.columns()]
 
     def psd_derivs(self, i):
-        """(d ext/d rmed, d ext/d sigma) of component i at fixed 525-nm
-        extinction share (finite differences, +-fd fractional steps)."""
-        r0, s0, f = self.comps[i]
-        dr, ds = self.fd * r0, self.fd * s0
-        er = (banded_ext(self._col(r0 + dr, s0, f))
-              - banded_ext(self._col(r0 - dr, s0, f))) / (2 * dr)
-        es = (banded_ext(self._col(r0, s0 + ds, f))
-              - banded_ext(self._col(r0, s0 - ds, f))) / (2 * ds)
-        return er, es
+        """Shape-derivative columns of component i at fixed 525-nm extinction
+        share (finite differences): (d/dr, d/dsigma) of a sulfate mode, the
+        one or two columns of a gray component."""
+        return tuple((self._ext(self.column(i, **{kw: +h})) - self._ext(self.column(i, **{kw: -h}))) / (2 * h)
+                     for _, kw, h in shape_steps(self.comps[i]))
+
+    def nuisance_columns(self):
+        """All background columns of the channel set: the component extinctions, then the shape derivatives."""
+        amps, ders = background_columns(self, self._ext)
+        return amps + ders
 
     def slant_od(self, wl_m, htan_m=20_500.0):
         """Slant OD spectrum of the full model at a tangent height."""
         chord = tangent_to_slant_paths(np.array([htan_m]), ALT)[0]
         tot = np.zeros(len(wl_m))
-        for r, s, f in self.comps:
-            a = self._col(r, s, f).extinction_profile_m1(np.asarray(wl_m))
+        for c in self.columns():
+            a = c.extinction_profile_m1(np.asarray(wl_m))
             tot += np.array([float(chord @ a[:, j])
                              for j in range(len(wl_m))])
         return tot
@@ -505,20 +637,20 @@ def main():
             exts = bg.component_ext()
             s_total = np.sum(exts, axis=0)
             jr_f, js_f = bg.psd_derivs(0)
-            jr_c, _ = bg.psd_derivs(1)
+            sh_c = list(bg.psd_derivs(1))
             nsets = {
                 'A1+rs (4-param)':   [s_total, jr_f, js_f],
                 'A2 (3-param)':      [exts[0], exts[1]],
                 'A2+rs (5-param)':   [exts[0], exts[1], jr_f, js_f],
-                'A2+rs+rc (6-param)': [exts[0], exts[1], jr_f, js_f, jr_c],
+                'A2+rs+rc (6-param)': [exts[0], exts[1], jr_f, js_f, *sh_c[:1]],
             }
             # calibration closure: slant OD at the 8.74 um element, 20.5 km
             wl_el = (WL_NM[I874] / 1000.0 + _SUB) * 1e-6
             tau874 = float(np.mean(bg.slant_od(wl_el)))
             tau525 = float(bg.slant_od(np.array([525e-9]))[0])
             print(f"  slant OD at 20.5 km: 525 nm {tau525:.4f}, {WL_NM[I874]/1000:.2f} um "
-                  f"element {tau874:.4f} (ACE anchor-constrained fit: "
-                  f"sulfate element ~0.070-0.075 at the 0.206 anchor)")
+                  f"element {tau874:.4f} (the gray term included at both wavelengths; matched "
+                  f"GloSSAC anchor of the ACE quiet epoch 0.206)")
             res['slant_od_20p5km'] = dict(od525=tau525, od874=tau874)
         for fl_lab, fl in [("fractional", 0.0),
                            ("with SNR=2000 floor", ALPHA_FLOOR)]:
@@ -636,17 +768,7 @@ def main():
             return out
 
         class BandBackground(TwoComponentBackground):
-            def component_ext(self):
-                return [bext(self._col(r, s, f)) for r, s, f in self.comps]
-
-            def psd_derivs(self, i):
-                r0, s0, f = self.comps[i]
-                dr, ds = self.fd * r0, self.fd * s0
-                er = (bext(self._col(r0 + dr, s0, f))
-                      - bext(self._col(r0 - dr, s0, f))) / (2 * dr)
-                es = (bext(self._col(r0, s0 + ds, f))
-                      - bext(self._col(r0, s0 - ds, f))) / (2 * ds)
-                return er, es
+            _ext = staticmethod(bext)
 
         t_sil_band = bext(sai)
         offset_mir = is_mir.astype(float)   # fully-correlated floor mode
@@ -664,13 +786,11 @@ def main():
             exts = bg.component_ext()
             s_total = np.sum(exts, axis=0)
             jr_f, js_f = bg.psd_derivs(0)
-            jr_c, js_c = bg.psd_derivs(1)
+            sh_c = list(bg.psd_derivs(1))
             nsets = {
                 'A2+rs (5-param)':    [exts[0], exts[1], jr_f, js_f],
-                'full 7-param':       [exts[0], exts[1], jr_f, js_f, jr_c,
-                                       js_c],
-                '7-param + MIR offs': [exts[0], exts[1], jr_f, js_f, jr_c,
-                                       js_c, offset_mir],
+                'full fit':       [exts[0], exts[1], jr_f, js_f, *sh_c],
+                'full fit + MIR offs': [exts[0], exts[1], jr_f, js_f, *sh_c, offset_mir],
             }
             res = arch["results"].setdefault(label, {})
             for fl_lab, mir_sigma in [("measured floors", sig_el),

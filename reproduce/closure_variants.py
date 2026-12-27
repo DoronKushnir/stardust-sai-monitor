@@ -112,7 +112,7 @@ def perturbed_line_widths(gas, scale):
 
 def alt_member_profiles(member="B70T215"):
     """per-shell extinction of the two sulfate modes (and their PSD derivatives) with another member optics,
-    on the window fine grid and the triplet, in the same (7, nz, n_wl) layout as C.prof_c / C.prof_t."""
+    on the window fine grid and the triplet, in the same (N_AER, nz, n_wl) layout as C.prof_c / C.prof_t."""
     ri, wt, Tm = cbt.member_ri(member)
     bg = cbt.TwoComponentBackground(cbt.glossac_2025N_quiet_profile(), cbt.CAL_QUIET, ri, wt, Tm)
 
@@ -120,14 +120,8 @@ def alt_member_profiles(member="B70T215"):
         return layer.extinction_profile_m1(wl_m)
 
     def cols(wl_m):
-        def jac(i):
-            r0, s0, _ = cbt.CAL_QUIET[i]
-            dr, ds = 0.05 * r0, 0.05 * s0
-            return ((prof(bg.column(i, dr=+dr), wl_m) - prof(bg.column(i, dr=-dr), wl_m)) / (2 * dr),
-                    (prof(bg.column(i, ds=+ds), wl_m) - prof(bg.column(i, ds=-ds), wl_m)) / (2 * ds))
-        P = [np.zeros_like(prof(bg.column(0), wl_m)), prof(bg.column(0), wl_m), prof(bg.column(1), wl_m)]
-        jrf, jsf = jac(0); jrc, jsc = jac(1)
-        return np.array(P + [jrf, jsf, jrc, jsc])
+        amps, ders = cbt.background_columns(bg, lambda layer: prof(layer, wl_m))
+        return np.array([np.zeros_like(amps[0])] + amps + ders)
     return cols(C.lam_coarse * 1e-6), cols(C.WL_TRIPLET_NM * 1e-9)
 
 
@@ -174,9 +168,7 @@ def run_variant(ndraw, rng, masses=(0.0, 0.1), prior_scale=1.0, T_sig=C.T_PRIOR_
         xt[C.I_T] = T_sig * rng.standard_normal()
         xt[C.I_CFC] = 1.0 + cfc_sig * rng.standard_normal()
         xt[C.I_GRP] = sig_grp * rng.standard_normal(C.NG) if grp_fixed is None else grp_fixed
-        xt[C.I_AER] = [0.0, np.exp(rng.uniform(-0.7, 0.7)), np.exp(rng.uniform(-0.7, 0.7)),
-                       rng.uniform(-0.2, 0.2) * cbt.CAL_QUIET[0][0], rng.uniform(-0.1, 0.1) * cbt.CAL_QUIET[0][1],
-                       rng.uniform(-0.2, 0.2) * cbt.CAL_QUIET[1][0], rng.uniform(-0.1, 0.1) * cbt.CAL_QUIET[1][1]]
+        xt[C.I_AER] = [0.0] + cbt.draw_background_state(cbt.CAL_QUIET, rng)
         if dtau_fixed is None:
             dtau = np.zeros(C.n_nu)
             for g in C.GASES:

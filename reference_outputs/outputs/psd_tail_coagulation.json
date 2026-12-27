@@ -61,34 +61,34 @@
    "sulfate_density_kg_m3": 1700.0,
    "K_268nm_60nm_cm3_s": 1.305362261743171e-08,
    "K_psd_mean_silica_cm3_s": 1.3660212092700329e-08,
-   "K_psd_mean_both_sigma1p6_cm3_s": 1.8065914391868074e-08,
+   "K_psd_mean_both_cm3_s": 2.114055937696282e-08,
+   "sulfate_sigma": 1.8,
    "lifetimes": {
     "N_sulfate_1_cm3": {
      "tau_mono_268_60_days": 886.6560964171082,
      "tau_mono_268_60_yr": 2.427532091491056,
      "tau_psd_silica_days": 847.28362894592,
-     "tau_psd_both_days": 640.6580825648027,
+     "tau_psd_both_days": 547.481921726561,
      "rule": "1/(K N_sulfate): mean time for a silica particle to collect one sulfate droplet"
     },
     "N_sulfate_10_cm3": {
      "tau_mono_268_60_days": 88.66560964171082,
      "tau_mono_268_60_yr": 0.2427532091491056,
      "tau_psd_silica_days": 84.728362894592,
-     "tau_psd_both_days": 64.06580825648027,
+     "tau_psd_both_days": 54.748192172656104,
      "rule": "1/(K N_sulfate): mean time for a silica particle to collect one sulfate droplet"
     },
-    "N_sulfate_38.9376_cm3": {
-     "tau_mono_268_60_days": 22.771202541417072,
-     "tau_mono_268_60_yr": 0.06234415480196324,
-     "tau_psd_silica_days": 21.76003436136994,
-     "tau_psd_both_days": 16.453453618409625,
+    "N_sulfate_19.04_cm3": {
+     "tau_mono_268_60_days": 46.56813531601862,
+     "tau_mono_268_60_yr": 0.1274966059302358,
+     "tau_psd_silica_days": 44.50025082243328,
+     "tau_psd_both_days": 28.75434152774689,
      "rule": "1/(K N_sulfate): mean time for a silica particle to collect one sulfate droplet"
     }
    },
    "calibrated_quiet_background_number_density_20km_cm3": {
-    "fine_60nm": 38.9376052847638,
-    "coarse_1500nm": 0.002680790783634727,
-    "total": 38.940286075547434
+    "fine_60nm": 19.039974231309067,
+    "total": 19.039974231309067
    }
   }
  },
@@ -335,8 +335,8 @@
       1.2578482104191455e-07
      ],
      "mmin_tg": {
-      "quiet": 0.09908567513020135,
-      "postHT": 0.09834774698096638
+      "quiet": 0.09856553888977351,
+      "postHT": 0.09928104880531918
      }
     },
     "measured_tail": {
@@ -453,19 +453,19 @@
       1.2416962601758692e-07
      ],
      "first_order_mmin_tg": {
-      "quiet": 0.10048859061250665,
-      "postHT": 0.09974021442601473
+      "quiet": 0.09996108996563313,
+      "postHT": 0.10068673050739639
      },
      "mmin_tg": {
-      "quiet": 0.10052841547866344,
-      "postHT": 0.09977930727737123
+      "quiet": 0.09999428493455781,
+      "postHT": 0.10071964259952412
      },
      "mmin_ratio_to_lognormal": {
-      "quiet": 1.0145605340687873,
-      "postHT": 1.0145561066760576
+      "quiet": 1.014495391197344,
+      "postHT": 1.0144901147954821
      },
      "n_mie_evaluations": 40174,
-     "seconds": 9.54902720451355
+     "seconds": 5.6494481563568115
     },
     "flat_4_10um": {
      "kappa_880_m2_per_kg": 426.4310503356849,
@@ -581,19 +581,19 @@
       1.2483033355640626e-07
      ],
      "first_order_mmin_tg": {
-      "quiet": 0.1003097329459114,
-      "postHT": 0.09956268877947903
+      "quiet": 0.0997831711870674,
+      "postHT": 0.10050752017549812
      },
      "mmin_tg": {
-      "quiet": 0.10048241949275621,
-      "postHT": 0.09973090814982832
+      "quiet": 0.09991499987438279,
+      "postHT": 0.10063759053727422
      },
      "mmin_ratio_to_lognormal": {
-      "quiet": 1.0140963298753276,
-      "postHT": 1.0140639842937087
+      "quiet": 1.0136910019445882,
+      "postHT": 1.013663652311078
      },
      "n_mie_evaluations": 15336,
-     "seconds": 0.5720200538635254
+     "seconds": 0.3306460380554199
     }
    },
    "D300": {
@@ -748,8 +748,8 @@
       1.48962645359944e-07
      ],
      "mmin_tg": {
-      "quiet": 0.10004891070088752,
-      "postHT": 0.09935225212557919
+      "quiet": 0.09924900257367897,
+      "postHT": 0.10009351254936633
      }
     },
     "measured_tail": {
@@ -866,19 +866,19 @@
       1.3559538728375145e-07
      ],
      "first_order_mmin_tg": {
-      "quiet": 0.11070033642192095,
-      "postHT": 0.10992951005192265
+      "quiet": 0.10981526832704334,
+      "postHT": 0.11074968668067993
      },
      "mmin_tg": {
-      "quiet": 0.11104536125943307,
-      "postHT": 0.11027132901111401
+      "quiet": 0.11010679179243245,
+      "postHT": 0.1110396707848082
      },
      "mmin_ratio_to_lognormal": {
-      "quiet": 1.109910747468518,
-      "postHT": 1.1099026610059461
+      "quiet": 1.1093994794627084,
+      "postHT": 1.1093593176684973
      },
      "n_mie_evaluations": 31859,
-     "seconds": 5.192026138305664
+     "seconds": 2.9921510219573975
     },
     "flat_4_10um": {
      "kappa_880_m2_per_kg": 426.4310503356849,
@@ -994,19 +994,19 @@
       1.4007214261595248e-07
      ],
      "first_order_mmin_tg": {
-      "quiet": 0.10922487646147172,
-      "postHT": 0.10846432398477991
+      "quiet": 0.10835160492095404,
+      "postHT": 0.10927356895953014
      },
      "mmin_tg": {
-      "quiet": 0.11063324755041239,
-      "postHT": 0.10983667441556375
+      "quiet": 0.1094082998480862,
+      "postHT": 0.11031795497433954
      },
      "mmin_ratio_to_lognormal": {
-      "quiet": 1.1057916250699467,
-      "postHT": 1.105527776831193
+      "quiet": 1.102361706525618,
+      "postHT": 1.1021489022071285
      },
      "n_mie_evaluations": 15336,
-     "seconds": 0.5689151287078857
+     "seconds": 0.3370480537414551
     }
    },
    "D500": {
@@ -1170,8 +1170,8 @@
       2.3484396167933781e-07
      ],
      "mmin_tg": {
-      "quiet": 0.16426023091209005,
-      "postHT": 0.16368037377869138
+      "quiet": 0.15182399214409759,
+      "postHT": 0.15332190916077268
      }
     },
     "measured_tail": {
@@ -1288,19 +1288,19 @@
       2.1004862712100046e-07
      ],
      "first_order_mmin_tg": {
-      "quiet": 0.18360407905993678,
-      "postHT": 0.18295593596180018
+      "quiet": 0.16970330616263848,
+      "postHT": 0.17137762302453324
      },
      "mmin_tg": {
-      "quiet": 0.18449225273358352,
-      "postHT": 0.183812396373329
+      "quiet": 0.1702369847201884,
+      "postHT": 0.17190637854173993
      },
      "mmin_ratio_to_lognormal": {
-      "quiet": 1.1231705429193106,
-      "postHT": 1.1229959471002777
+      "quiet": 1.1212785431080936,
+      "postHT": 1.1212120921445066
      },
      "n_mie_evaluations": 35138,
-     "seconds": 7.619685888290405
+     "seconds": 4.274886131286621
     },
     "flat_4_10um": {
      "kappa_880_m2_per_kg": 426.4310503356849,
@@ -1416,23 +1416,23 @@
       2.1516568244300032e-07
      ],
      "first_order_mmin_tg": {
-      "quiet": 0.17941582260424627,
-      "postHT": 0.17878246452357158
+      "quiet": 0.16583214506846872,
+      "postHT": 0.16746826850654847
      },
      "mmin_tg": {
-      "quiet": 0.18303412002173386,
-      "postHT": 0.18232040546991254
+      "quiet": 0.1680469184569289,
+      "postHT": 0.16967056967569127
      },
      "mmin_ratio_to_lognormal": {
-      "quiet": 1.1142935755380214,
-      "postHT": 1.1138806764726963
+      "quiet": 1.1068535090121592,
+      "postHT": 1.1066296435023872
      },
      "n_mie_evaluations": 15336,
-     "seconds": 0.5686380863189697
+     "seconds": 0.33041810989379883
     }
    }
   },
-  "silica_reference_mmin_tg": 0.0990632359659405,
+  "silica_reference_mmin_tg": 0.09854941618440985,
   "D300o_reproduces_baseline": true,
   "kappa_880_lognormal_D300o_m2_per_kg": 2731.0322696027274,
   "mean_volume_m3_D300o": 1.1194170991311857e-19

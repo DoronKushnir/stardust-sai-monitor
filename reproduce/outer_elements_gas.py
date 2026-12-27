@@ -10,9 +10,9 @@ unless stated. Thresholds are 3 sigma per 0.5-km shell (slant amplitude x rho), 
  [1] baseline: band (47) and the 15 gas-modeled elements alone.
  [2] which outer elements carry the information: the 15 plus one outer sub-band, and the band minus one
      outer sub-band.
- [3] is the gain the coarse mode? Silica threshold with the coarse-mode parameters (A_c, r_c, s_c) or the
-     fine-mode parameters held known, with and without the outer elements; marginal 1-sigma of the
-     coarse-mode amplitude and radius with and without them.
+ [3] is the gain the second block of the background? Silica threshold with the gray-term parameters (A_g, v_g;
+     round 127, formerly the coarse sulfate mode A_c, r_c, s_c) or the sulfate-mode parameters held known, with and
+     without the outer elements; marginal 1-sigma of the background parameters with and without them.
  [4] tolerance: an extra gas-removal error added to the outer elements only, as a fraction f of each
      element's gas optical depth (independent between elements, or fully correlated across the outer
      band), and as a multiplier on the discrepancy term of the outer elements only.
@@ -23,6 +23,8 @@ unless stated. Thresholds are 3 sigma per 0.5-km shell (slant amplitude x rho), 
  [6] gas optical depth per outer element and per gas (same landscape), for the tolerance of [4].
  [7] the other materials (prescribed profile x rho, Table 4 convention) with and without the outer
      elements, profiles from outputs/restored_results_adopted_profiles.npz.
+
+ [8] one or two channels of the visible/NIR triplet in place of the triplet (round 127).
 
 Output: outputs/outer_elements_gas.json
 """
@@ -45,7 +47,7 @@ t0 = time.time()
 ref = E.REF
 el = E.band_el
 win, outer = E.win, E.outer
-IA = list(range(E.I_AER.start, E.I_AER.stop))           # sil, A_f, A_c, r_f, s_f, r_c, s_c
+IA = list(range(E.I_AER.start, E.I_AER.stop))           # sil and the background parameters
 NAMES = C.names[E.I_AER.start:E.I_AER.stop]
 S_BASE = ref.cov_mir()
 
@@ -54,7 +56,7 @@ def log(*a):
     print(*a, flush=True)
 
 
-def solve(tm, idx, S_mir=None, triplet=True, extra_cols=None, extra_prior_sd=None, fix=(), vis_scale=1.0):
+def solve(tm, idx, S_mir=None, triplet=True, extra_cols=None, extra_prior_sd=None, fix=(), vis_scale=1.0, tri_rows=None):
     """posterior covariance of the joint fit on MIR rows idx (+ triplet); extra nuisance columns on the 47 rows
     (zero on the triplet) with prior SDs extra_prior_sd (None = flat); 'fix' = aerosol parameters held known."""
     S_mir = tm.cov_mir() if S_mir is None else S_mir
@@ -74,6 +76,8 @@ def solve(tm, idx, S_mir=None, triplet=True, extra_cols=None, extra_prior_sd=Non
         j = E.I_AER.start + NAMES.index(name)
         Sa_inv[j, j] = 1e24
     if triplet:
+        if tri_rows is not None:                            # a subset of the visible/NIR triplet (section [8])
+            tr = np.asarray(tri_rows); Kt = Kt[tr]; St = St[np.ix_(tr, tr)]
         K = np.vstack([K, Kt]); S = C._blockdiag(S, St)
     Sinv = np.linalg.inv(S)
     return np.linalg.inv(K.T @ Sinv @ K + Sa_inv)
@@ -113,8 +117,11 @@ for cut in (10.45, 10.95, 11.45, 11.95, 12.45, 13.4):
 log("[2] cumulative outward: " + ", ".join(f"<{k} um {v:.4f}" for k, v in res["cumulative_outward"].items()))
 
 # ---------------------------------------------------------------- [3] coarse mode
-COARSE, FINE = ("A_c", "r_c", "s_c"), ("A_f", "r_f", "s_f")
-res["coarse_mode"] = {}
+# round 127: the second block of the background is the gray term (A_g and its visible/NIR offset v_g), or, under
+# SAIMON_BACKGROUND=two_sulfate_modes, the former coarse sulfate mode.
+FINE = ("A_f", "r_f", "s_f")
+COARSE = tuple(n for n in NAMES[1:] if n not in FINE)
+res["coarse_mode"] = {"second_block_parameters": list(COARSE)}
 for lab, fix in (("none", ()), ("coarse_known", COARSE), ("fine_known", FINE), ("coarse_and_fine_known", COARSE + FINE)):
     res["coarse_mode"][lab] = dict(band=thr(ref, ALL, fix=fix), gasmodeled15=thr(ref, win, fix=fix),
                                    band_alone=thr(ref, ALL, fix=fix, triplet=False), gasmodeled15_alone=thr(ref, win, fix=fix, triplet=False))
@@ -194,5 +201,17 @@ for mat in ("silica", "calcite", "dolomite", "alumina"):
         f"15 {r['gasmodeled15_coarse_known']:.3f}; outer discrepancy x3: {r['band_outer_disc_x3']:.3f}")
 
 res["runtime_s"] = time.time() - t0
+# ---------------------------------------------------------------- [8] one visible/NIR channel in place of the triplet
+res["single_visible_channel"] = {}
+for j, wl in enumerate(C.WL_TRIPLET_NM):
+    res["single_visible_channel"][f"{wl:.0f}"] = dict(band=thr(ref, ALL, tri_rows=[j]), gasmodeled15=thr(ref, win, tri_rows=[j]))
+    r = res["single_visible_channel"][f"{wl:.0f}"]
+    log(f"[8] {wl:.0f} nm alone with the mid-infrared: band {r['band']:.4f}, 15 {r['gasmodeled15']:.4f}")
+for (i, j) in ((0, 1), (0, 2), (1, 2)):
+    key = f"{C.WL_TRIPLET_NM[i]:.0f}+{C.WL_TRIPLET_NM[j]:.0f}"
+    res["single_visible_channel"][key] = dict(band=thr(ref, ALL, tri_rows=[i, j]), gasmodeled15=thr(ref, win, tri_rows=[i, j]))
+    r = res["single_visible_channel"][key]
+    log(f"[8] {key} nm with the mid-infrared: band {r['band']:.4f}, 15 {r['gasmodeled15']:.4f}")
+
 OUT.write_text(json.dumps(res, indent=1))
 log(f"archived -> {OUT.relative_to(ROOT)} ({res['runtime_s']:.0f} s)")

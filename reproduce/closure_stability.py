@@ -71,7 +71,7 @@ def fit(est, y_obs, n_iter=25):
             return cache['r'], cache['J']
         result = least_squares(lambda q: evaluate(q)[0], xr, jac=lambda q: evaluate(q)[1],
                                bounds=(est.lower, est.upper), x_scale='jac',
-                               ftol=1e-11, xtol=1e-11, gtol=1e-9, max_nfev=200)
+                               ftol=1e-11, xtol=1e-11, gtol=1e-9, max_nfev=2000)
         xr = result.x
     after, J = audit(est, y_obs, xr)
     # A scaled information inverse evaluated at the returned state.
@@ -160,7 +160,7 @@ if __name__ == '__main__':
     assert offset == len(RECORDS)
     OUT.write_text(json.dumps(dict(seed=replay['seed'], n_fits=len(RECORDS),
         convergence='max abs projected objective gradient / whitened Jacobian column norm <= 1e-3, all state coordinates; objective=sum squared whitened residuals including prior',
-        refinement='response derivatives at 1e-5 um; bounded trust-region least_squares; ftol=xtol=1e-11, gtol=1e-9; max_nfev=200; no draws discarded',
+        refinement='response derivatives at 1e-5 um; bounded trust-region least_squares; ftol=xtol=1e-11, gtol=1e-9; max_nfev=2000 (200 before round 127); no draws discarded',
         rows=rows), indent=1)+'\n')
     print('Stability archive:',OUT,flush=True)
     from closure_stability_summary import main as summarize_audit

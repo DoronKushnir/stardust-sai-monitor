@@ -65,17 +65,9 @@ def _profiles(layer, lam_c, lam_o, wl_t):
     return (layer.extinction_profile_m1(lam_c * 1e-6), layer.extinction_profile_m1(lam_o * 1e-6), layer.extinction_profile_m1(wl_t * 1e-9))
 
 
-def _bg_columns(bg, comps, lam_c, lam_o, wl_t, modes=(0, 1)):
-    """[A_i, ..., (r_i, s_i), ...] per-shell profiles of a TwoComponentBackground (round-70 finite differences, 5 %)."""
-    amp, der = [], []
-    for i in modes:
-        amp.append(_profiles(bg.column(i), lam_c, lam_o, wl_t))
-        r0, s0 = comps[i][0], comps[i][1]
-        dr, ds = 0.05 * r0, 0.05 * s0
-        pr = [_profiles(bg.column(i, dr=+dr), lam_c, lam_o, wl_t), _profiles(bg.column(i, dr=-dr), lam_c, lam_o, wl_t)]
-        ps = [_profiles(bg.column(i, ds=+ds), lam_c, lam_o, wl_t), _profiles(bg.column(i, ds=-ds), lam_c, lam_o, wl_t)]
-        der.append(([(a - b) / (2 * dr) for a, b in zip(pr[0], pr[1])], [(a - b) / (2 * ds) for a, b in zip(ps[0], ps[1])]))
-    return amp, der
+def _comps(cbt, spec):
+    """component list of a job: tuples are sulfate modes (r_med nm, sigma, share), dicts are gray components."""
+    return [cbt.GrayComponent(**c) if isinstance(c, dict) else tuple(c) for c in spec]
 
 
 def build(job):
@@ -96,25 +88,21 @@ def build(job):
         ri = ri or SilicaRefractiveIndex(str(ROOT / "data/optics/SiO2_KitamuraPopova.yml"))
         return create_silica_sai_layer(cbt.ALT, 1.0, refractive_index=ri, rmed_nm=rmed, sigma=sg)
 
-    if job["kind"] == "background":          # six sulfate columns of a (calibration, member) pair
-        comps = job["comps"]; ri, wt, Tm = cbt.member_ri(job["member"])
+    def bg_stack(comps, member):
+        ri, wt, Tm = cbt.member_ri(member)
         bg = cbt.TwoComponentBackground(cbt.glossac_2025N_quiet_profile(), comps, ri, wt, Tm)
-        amp, der = _bg_columns(bg, comps, lam_c, lam_o, wl_t)
-        cols = [amp[0], amp[1], der[0][0], der[0][1], der[1][0], der[1][1]]          # A_f, A_c, r_f, s_f, r_c, s_c
-        out = stack(cols)
-    elif job["kind"] == "member_column":     # the second member's total background as one column
+        sets = []
+        for lam in (lam_c * 1e-6, lam_o * 1e-6, wl_t * 1e-9):
+            amps, ders = cbt.background_columns(bg, lambda layer: layer.extinction_profile_m1(lam))
+            sets.append(np.array(amps + ders))
+        return dict(c=sets[0], o=sets[1], t=sets[2])
+
+    if job["kind"] == "background":          # the background columns of a (calibration, member) pair, cbt.background_names order
+        out = bg_stack(_comps(cbt, job["comps"]), job["member"])
+    elif job["kind"] == "member_column":     # the second member's sulfate mode as one column
         ri, wt, Tm = cbt.member_ri(job["member"])
         bg = cbt.TwoComponentBackground(cbt.glossac_2025N_quiet_profile(), cbt.CAL_QUIET, ri, wt, Tm)
-        p = [_profiles(c, lam_c, lam_o, wl_t) for c in bg.columns()]
-        out = stack([tuple(p[0][k] + p[1][k] for k in range(3))])
-    elif job["kind"] == "third_mode":        # six base columns with the reduced fine share + three columns of the third mode
-        f_fine = cbt.CAL_QUIET[0][2] * THIRD_MODE["fine_share"]
-        comps3 = [(cbt.CAL_QUIET[0][0], cbt.CAL_QUIET[0][1], cbt.CAL_QUIET[0][2] - f_fine), cbt.CAL_QUIET[1],
-                  (THIRD_MODE["rmed_nm"], THIRD_MODE["sigma"], f_fine)]
-        ri, wt, Tm = cbt.member_ri("LM65T223")
-        bg = cbt.TwoComponentBackground(cbt.glossac_2025N_quiet_profile(), comps3, ri, wt, Tm)
-        amp, der = _bg_columns(bg, comps3, lam_c, lam_o, wl_t, modes=(0, 1, 2))
-        out = stack([amp[0], amp[1], der[0][0], der[0][1], der[1][0], der[1][1], amp[2], der[2][0], der[2][1]])
+        out = stack([_profiles(bg.column(0), lam_c, lam_o, wl_t)])
     elif job["kind"] == "silica":
         kw = job.get("kw", {})
         if "franta" in kw:
@@ -144,11 +132,26 @@ def build(job):
     return out
 
 
+# Background variants (round 127).  Each is a component list; the first two components are the amplitudes of the state.
+FINE, GRAY = (60.0, 1.8, 1.0), dict(fraction=0.05)
 JOBS = [
-    dict(name="postHT", kind="background", comps=[(100.0, 1.5, 0.9561), (1500.0, 1.8, 0.0439)], member="LM72T213"),
-    dict(name="biermann_bg", kind="background", comps=[(60.0, 1.6, 0.8211), (1500.0, 1.8, 0.1789)], member=SECOND_MEMBER),
+    dict(name="postHT", kind="background", comps=[(80.0, 1.8, 1.0), dict(fraction=0.04)], member="LM72T213"),
+    dict(name="biermann_bg", kind="background", comps=[FINE, GRAY], member=SECOND_MEMBER),
     dict(name="biermann_column", kind="member_column", member=SECOND_MEMBER),
-    dict(name="third_mode", kind="third_mode"),
+    # the neighboring points of the calibration valley (reproduce/calibrate_background_fine_gray.py)
+    dict(name="valley_50_1.9", kind="background", comps=[(50.0, 1.9, 1.0), GRAY], member="LM65T223"),
+    dict(name="valley_40_2.0", kind="background", comps=[(40.0, 2.0, 1.0), GRAY], member="LM65T223"),
+    # the gray term: the level of the cloud-affected soundings, a slope across the infrared, one common offset
+    dict(name="gray_0.20", kind="background", comps=[FINE, dict(fraction=0.20)], member="LM65T223"),
+    dict(name="gray_slope", kind="background", comps=[FINE, dict(fraction=0.05, slope=True)], member="LM65T223"),
+    dict(name="gray_common", kind="background", comps=[FINE, dict(fraction=0.05, vis=False)], member="LM65T223"),
+    # a further sulfate mode, free (amplitude, median radius, width): the round-53 third mode, and a second mode of the
+    # size reported for the background by Bagadia and Lu (2026) (median diameter 400-550 nm)
+    dict(name="third_mode", kind="background", member="LM65T223",
+         comps=[(60.0, 1.8, 1.0 - THIRD_MODE["fine_share"]), GRAY, (THIRD_MODE["rmed_nm"], THIRD_MODE["sigma"], THIRD_MODE["fine_share"])]),
+    dict(name="second_mode_250", kind="background", member="LM65T223", comps=[(60.0, 1.8, 0.80), GRAY, (250.0, 1.2, 0.20)]),
+    # the calibration of rounds 21-126 (fine and coarse sulfate modes, six parameters), for continuity
+    dict(name="two_sulfate_modes", kind="background", comps=[(60.0, 1.6, 0.8211), (1500.0, 1.8, 0.1789)], member="LM65T223"),
     dict(name="sig1.5", kind="silica", kw=dict(sg=1.5)), dict(name="sig1.8", kind="silica", kw=dict(sg=1.8)),
     dict(name="rmed150", kind="silica", kw=dict(rmed=150.0)), dict(name="rmed600", kind="silica", kw=dict(rmed=600.0)),
     dict(name="franta", kind="silica", kw=dict(franta=True)),
@@ -177,14 +180,36 @@ def main():
     C, cbt = E.C, E.cbt
     base = (C.prof_c, C.prof_o, C.prof_t)
 
-    def with_bg(six):     # silica column of round 70 + six sulfate columns
-        return (np.vstack([base[0][:1], six["c"][:6]]), np.vstack([base[1][:1], six["o"][:6]]), np.vstack([base[2][:1], six["t"][:6]]))
+    NB = C.N_AER - 1          # background entries of the adopted state
+    ch = E.tangent_to_slant_paths(np.array([20e3]), cbt.ALT)[0]
+
+    def model(stack, order=None):
+        """TangentModel of a background variant.  Its first NB columns (after `order`, a permutation that brings the two
+        amplitudes to the front) take the places of the adopted background entries; further columns are added to the
+        state as extra columns with a flat prior."""
+        n = len(stack["c"]); order = list(range(n)) if order is None else order
+        c, o, t = (stack[k][order] for k in ("c", "o", "t"))
+        if n < NB:            # fewer entries than the adopted state: pad with null columns, held by the prior of their slots
+            pad = lambda a: np.vstack([a, np.zeros((NB - n,) + a.shape[1:])])      # noqa: E731
+            c, o, t = pad(c), pad(o), pad(t)
+        tm = E.TangentModel(20e3, bg_profiles=(np.vstack([base[0][:1], c[:NB]]), np.vstack([base[1][:1], o[:NB]]), np.vstack([base[2][:1], t[:NB]])))
+        tm.padded = n < NB
+        if n <= NB:
+            return tm, None
+        ex_c = np.zeros((E.n_mir, n - NB)); ex_t = np.zeros((3, n - NB))
+        for k in range(n - NB):
+            sl_c = ch @ c[NB + k]; sl_o = ch @ o[NB + k]
+            ex_c[E.win, k] = C.element_mean(tm.tau0, np.interp(C.lam_um, C.lam_coarse, sl_c))
+            ex_c[E.outer, k] = [sl_o[m].mean() for m in E._out_masks]
+            ex_t[:, k] = t[NB + k][tm.iz]
+        return tm, (ex_c, ex_t)
 
     def evaluate(tm, extra_cols=None, vis_scale=1.0, S_mir=None, label=""):
         r = {}
         for rows in ("band", "window"):
             r[rows] = 3 * E.joint_sigma(tm, S_mir=S_mir, rows=rows, extra_cols=extra_cols, vis_scale=vis_scale) * tm.rho
-            r[rows + "_scenario"] = 3 * E.two_stage_sigma(tm, E.s_adopt_od, rows=rows, vis_scale=vis_scale) if extra_cols is None else None
+            r[rows + "_scenario"] = (3 * E.two_stage_sigma(tm, E.s_adopt_od, rows=rows, vis_scale=vis_scale)
+                                     if extra_cols is None and not getattr(tm, "padded", False) else None)
         log(f"  {label:58s} adopted band {r['band']:.4f} window {r['window']:.4f}" +
             (f" | scenario {r['band_scenario']:.4f} / {r['window_scenario']:.4f}" if r['band_scenario'] is not None else ""))
         return r
@@ -193,20 +218,21 @@ def main():
     ref = E.REF
     res["rows"]["baseline"] = evaluate(ref, label="baseline (20 km)")
     # --- sulfate side
-    res["rows"]["post_hunga_tonga"] = evaluate(E.TangentModel(20e3, bg_profiles=with_bg(prof["postHT"])), label="post-Hunga Tonga calibration (LM72T213)")
-    res["rows"]["member_biermann"] = evaluate(E.TangentModel(20e3, bg_profiles=with_bg(prof["biermann_bg"])), label="member optics Biermann 70 wt%, 215 K")
-    # enlarged family: third mode (9 sulfate columns) and the second member as a free column
-    tmode = prof["third_mode"]
-    tm3 = E.TangentModel(20e3, bg_profiles=with_bg(tmode))
-    ex_c = np.zeros((E.n_mir, 3)); ex_t = np.zeros((3, 3))
-    ch = E.tangent_to_slant_paths(np.array([20e3]), cbt.ALT)[0]
-    for k in range(3):
-        sl_c = ch @ tmode["c"][6 + k]; sl_o = ch @ tmode["o"][6 + k]
-        tau_f = np.interp(C.lam_um, C.lam_coarse, sl_c)
-        ex_c[E.win, k] = C.element_mean(tm3.tau0, tau_f)
-        ex_c[E.outer, k] = [sl_o[m].mean() for m in E._out_masks]
-        ex_t[:, k] = tmode["t"][6 + k][tm3.iz]
-    res["rows"]["third_mode"] = evaluate(tm3, extra_cols=(ex_c, ex_t), label="third sulfate mode free (amplitude, r_med, sigma)")
+    def row(key, label, order=None):
+        tm, ex = model(prof[key], order)
+        return evaluate(tm, extra_cols=ex, label=label)
+    res["rows"]["post_hunga_tonga"] = row("postHT", "post-Hunga calibration (80 nm, 1.8, gray 4 %; LM72T213)")
+    res["rows"]["member_biermann"] = row("biermann_bg", "member optics Biermann 70 wt%, 215 K")
+    res["rows"]["valley_50_1.9"] = row("valley_50_1.9", "fine mode 50 nm, sigma 1.9")
+    res["rows"]["valley_40_2.0"] = row("valley_40_2.0", "fine mode 40 nm, sigma 2.0")
+    res["rows"]["gray_0.20"] = row("gray_0.20", "gray term at 20 % of the 525-nm extinction")
+    res["rows"]["gray_slope"] = row("gray_slope", "gray term with a free slope across the infrared")
+    res["rows"]["gray_common"] = row("gray_common", "gray term as one offset common to all channels")
+    # enlarged family: a further sulfate mode (its amplitude and two shape parameters are the extra columns).  Entries of
+    # the three-component lists are [A_f, A_g, A_c, r_f, s_f, v_g, r_c, s_c]: the adopted five first, then the mode.
+    res["rows"]["third_mode"] = row("third_mode", "further sulfate mode free (150 nm, 1.4)", order=[0, 1, 3, 4, 5, 2, 6, 7])
+    res["rows"]["second_mode_250"] = row("second_mode_250", "further sulfate mode free (250 nm, 1.2, 20 %)", order=[0, 1, 3, 4, 5, 2, 6, 7])
+    res["rows"]["two_sulfate_modes"] = row("two_sulfate_modes", "fine and coarse sulfate modes of rounds 21-126 (six parameters)")
     bc = prof["biermann_column"]
     sl_c = ch @ bc["c"][0]; sl_o = ch @ bc["o"][0]
     ex_c = np.zeros((E.n_mir, 1)); ex_c[E.win, 0] = C.element_mean(ref.tau0, np.interp(C.lam_um, C.lam_coarse, sl_c)); ex_c[E.outer, 0] = [sl_o[m].mean() for m in E._out_masks]
@@ -224,6 +250,9 @@ def main():
                                    window_l0p1=UM["D_disc_exp_0p10"]["window_triplet"], window_l0p25=UM["E_disc_exp_0p25"]["window_triplet"],
                                    band_indep=UM["C_disc_independent"]["band_triplet"], window_indep=UM["C_disc_independent"]["window_triplet"],
                                    source="uncertainty_model (Table 2)")
+    res["rows"]["gauss_length_rc16"] = dict(band=UM["J_disc_gauss_rc16"]["band_triplet"], window=UM["J_disc_gauss_rc16"]["window_triplet"],
+                                            length_um=E.UM["correlation"]["gaussian_l_rc16_um"], adopted_length_um=E.UM["correlation"]["gaussian_l_um"],
+                                            source="uncertainty_model (Table 2)")
     # --- background loading: g = SAOD / SAOD_quiet (the quiet calibration SAOD_525 = 0.00446)
     saod0 = float(E.thr["saod_cal_20_25N_quiet"])
     res["rows"]["loading"] = {}
@@ -268,7 +297,8 @@ def main():
         window_below_20=(alt["20"]["window"] / alt["16.5"]["window"]) ** (1 / 3.5), window_above_20=(alt["23.5"]["window"] / alt["20"]["window"]) ** (1 / 3.5),
         band_16p5_over_23p5=alt["16.5"]["band"] / alt["23.5"]["band"], band_20_over_16p5=alt["20"]["band"] / alt["16.5"]["band"])
     res["factors"] = {k: dict(band=res["rows"][k]["band"] / b0["band"], window=res["rows"][k]["window"] / b0["window"])
-                      for k in ("third_mode", "second_member_column", "gray_offset", "disc_x2", "disc_x0.5", "coat0.1", "coat0.3")}
+                      for k in ("third_mode", "second_mode_250", "two_sulfate_modes", "gray_slope", "gray_common", "gray_0.20", "valley_50_1.9", "valley_40_2.0",
+                               "second_member_column", "gray_offset", "disc_x2", "disc_x0.5", "coat0.1", "coat0.3")}
     with open(OUT, "w") as f:
         json.dump(res, f, indent=1)
     log("archived ->", OUT)
@@ -310,7 +340,7 @@ def write_altitude_table(res):
     L = ["% Moved from sections/appendix_sensitivity.tex in round 44 (was an inline tabular).",
          "% Round 75: adopted-model columns added by reproduce/adopted_robustness.py (outputs/adopted_robustness.json); the scenario columns are read from outputs/design_sensitivity_calibrated.json (round 115).",
          "\\begin{table}[t]",
-         "\\caption{Single-sounding threshold $M_{\\min}^{(3\\sigma)}$ against the tangent altitude for the $7.8$--$13~\\mu$m band and its $7.8$--$9.3~\\mu$m window (heritage triplet, six background parameters free beside the silica amplitude, calibrated undisturbed background). Adopted model: the joint retrieval of Table~\\ref{tab:error_budget} re-evaluated at each tangent, with the discrepancy term constant with altitude (in parentheses, scaled by the measured $16$--$19$ and $22$--$25$-km bins of Appendix~\\ref{app:acefloor}). Scenario: the diagonal-floor scenario with the per-element floors re-derived per tangent altitude.}",
+         "\\caption{Single-sounding threshold $M_{\\min}^{(3\\sigma)}$ against the tangent altitude for the $7.8$--$13~\\mu$m band and its $7.8$--$9.3~\\mu$m window (heritage triplet, five background parameters free beside the silica amplitude, calibrated undisturbed background). Adopted model: the joint retrieval of Table~\\ref{tab:error_budget} re-evaluated at each tangent, with the discrepancy term constant with altitude (in parentheses, scaled by the measured $16$--$19$ and $22$--$25$-km bins of Appendix~\\ref{app:acefloor}). Scenario: the diagonal-floor scenario with the per-element floors re-derived per tangent altitude.}",
          "\\label{tab:altitude_scan}", "\\centering", "\\small", "\\begin{tabular}{ccccc}", "\\toprule",
          "$z$ [km] & Band, adopted [Tg] & Window, adopted [Tg] & Band, scenario [Tg] & Window, scenario [Tg] \\\\", "\\midrule"]
     sb, sw = scenario_values()
@@ -332,7 +362,7 @@ def write_table(res):
              "% Round 75: regenerated by reproduce/adopted_robustness.py (outputs/adopted_robustness.json): the two 'adopted model'",
              "% columns are new; the scenario columns are read from the scenario archives (round 115: scenario_values()). The round-74 version of this file is kept below as comments.",
              "\\begin{table*}[t]",
-             "\\caption{Sensitivity of the single-sounding threshold $M_{\\min}^{(3\\sigma)}$ at $z=20$~km (heritage triplet, the six background parameters free, silica amplitude fitted, calibrated undisturbed background) for the $7.8$--$13~\\mu$m band at $0.1~\\mu$m sampling and for its $7.8$--$9.3~\\mu$m window subset. "
+             "\\caption{Sensitivity of the single-sounding threshold $M_{\\min}^{(3\\sigma)}$ at $z=20$~km (heritage triplet, the five background parameters free, silica amplitude fitted, calibrated undisturbed background) for the $7.8$--$13~\\mu$m band at $0.1~\\mu$m sampling and for its $7.8$--$9.3~\\mu$m window subset. "
              "``Adopted'' is the joint retrieval under the measurement model of Table~\\ref{tab:error_budget} (baselines $" + f"{r['baseline']['band']:.3f}" + "$ and $" + f"{r['baseline']['window']:.3f}" + "$~Tg); ``scenario'' is the diagonal-floor scenario of that table (baselines $" + f"{sb['baseline_value']:.3f}" + "$ and $" + f"{sw['baseline_value']:.3f}" + "$~Tg), in which the scans of Appendix~\\ref{app:sensitivity} were made. In the adopted column the rows that scale the floors scale the discrepancy term (all three mid-infrared terms in parentheses), the constant offset and the exponential correlation are the scenarios of Table~\\ref{tab:error_budget}, the element-width row is not repeated (no measured scatter exists at $0.05~\\mu$m), and the vertically coherent database row is superseded by the multi-tangent retrieval of Appendix~\\ref{app:tracegas_geometry}. The altitude rows carry the discrepancy term constant with altitude (scaled by the measured $16$--$19$ and $22$--$25$-km bins of Appendix~\\ref{app:acefloor} in parentheses).}",
              "\\label{tab:robust_summary}", "\\centering", "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}",
              "\\begin{adjustbox}{max width=\\textwidth}", "\\begin{tabular}{p{7.0cm}cccc}", "\\toprule",
@@ -343,9 +373,16 @@ def write_table(res):
     b = r["baseline"]
     row("Baseline", f(b["band"]), f(b["window"]), sb["baseline"], sw["baseline"])
     lines.append("\\midrule")
-    row("Sulfate microphysics: post--Hunga Tonga calibration", f(r["post_hunga_tonga"]["band"]), f(r["post_hunga_tonga"]["window"]), sb["post_ht"], sw["post_ht"])
+    def arow(label, key):          # rows that exist under the adopted model only
+        row(label, f(r[key]["band"]), f(r[key]["window"]), "--", "--")
+    row("Background: post--Hunga calibration ($80$~nm, $\\sigma_\\mathrm{psd}=1.8$, gray term $4\\,\\%$)", f(r["post_hunga_tonga"]["band"]), f(r["post_hunga_tonga"]["window"]), sb["post_ht"], sw["post_ht"])
+    v1, v2 = r["valley_50_1.9"], r["valley_40_2.0"]
+    row("Sulfate mode along the calibration valley: $50$~nm and $1.9$ / $40$~nm and $2.0$", f"{f(v1['band'])} / {f(v2['band'])}", f"{f(v1['window'])} / {f(v2['window'])}", "--", "--")
+    arow("Gray term at $20\\,\\%$ of the $525$-nm extinction (cloud-affected sounding)", "gray_0.20")
+    arow("Gray term with a free slope across the infrared band (seven aerosol parameters)", "gray_slope")
+    arow("Gray term as one offset common to all channels (five aerosol parameters)", "gray_common")
+    arow("Fine and coarse sulfate modes of the former calibration (seven aerosol parameters)", "two_sulfate_modes")
     row("Sulfate member optics: Biermann $70$~wt\\,\\%, $215$~K", f(r["member_biermann"]["band"]), f(r["member_biermann"]["window"]), sb["optics_swap"], sw["optics_swap"])
-    row("Constant offset common to all MIR elements, free", f(r["gray_offset"]["band"]), f(r["gray_offset"]["window"]), sb["mir_offset"], sw["mir_offset"])
     row("Uniform floors (adopted: discrepancy term at the $8.80$-$\\mu$m level everywhere)", f(r["uniform_level"]["band"]), f(r["uniform_level"]["window"]), sb["uniform"], sw["uniform"])
     row("MIR floors $\\times2$ / $\\times0.5$ (adopted: discrepancy term; all terms in parentheses)",
         f"{f(r['disc_x2']['band'])} / {f(r['disc_x0.5']['band'])} ({f(r['all_terms_x2']['band'])} / {f(r['all_terms_x0.5']['band'])})",
@@ -356,11 +393,14 @@ def write_table(res):
     row("Floors exponentially correlated, $\\ell_\\lambda=0.1$ / $0.25~\\mu$m (independent in parentheses)",
         f"{f(e['band_l0p1'])} / {f(e['band_l0p25'])} ({f(e['band_indep'])})", f"{f(e['window_l0p1'])} / {f(e['window_l0p25'])} ({f(e['window_indep'])})",
         sb["exp_corr"], sw["exp_corr"])
+    gl = r["gauss_length_rc16"]      # round 127: the correlation length of the released version (fits with two sulfate modes)
+    row(f"Gaussian correlation length ${gl['length_um']:.2f}~\\mu$m in place of ${gl['adopted_length_um']:.2f}~\\mu$m", f(gl["band"]), f(gl["window"]), "--", "--")
     lo, hi = r["loading"]["0.003"], r["loading"]["0.01"]
     row("Background loading $\\mathrm{SAOD}_{525}=0.003$--$0.010$", f"{f(lo['band'])}--{f(hi['band'])}", f"{f(lo['window'])}--{f(hi['window'])}", sb["loading"], sw["loading"])
     row("Element width $0.05$ / $0.25~\\mu$m", "--", "--", sb["width"], sw["width"])
-    row("Enlarged background family: third sulfate mode free ($r_\\text{med}$, $\\sigma_\\mathrm{psd}$, amplitude; ten aerosol parameters, $49$ in the joint state)", f(r["third_mode"]["band"]), f(r["third_mode"]["window"]), sb["third_mode"], sw["third_mode"])
-    row("Enlarged background family: second optics member (Biermann) as a free amplitude (eight aerosol parameters, $47$ in the joint state)", f(r["second_member_column"]["band"]), f(r["second_member_column"]["window"]), sb["second_member"], sw["second_member"])
+    row("Enlarged background family: second sulfate mode free ($150$~nm, $1.4$; amplitude, $r_\\text{med}$, $\\sigma_\\mathrm{psd}$; nine aerosol parameters)", f(r["third_mode"]["band"]), f(r["third_mode"]["window"]), sb["third_mode"], sw["third_mode"])
+    arow("Enlarged background family: second sulfate mode free ($250$~nm, $1.2$, $20\\,\\%$ of the $525$-nm extinction; nine aerosol parameters)", "second_mode_250")
+    row("Enlarged background family: second optics member (Biermann) as a free amplitude (seven aerosol parameters)", f(r["second_member_column"]["band"]), f(r["second_member_column"]["window"]), sb["second_member"], sw["second_member"])
     lines.append("\\midrule")
     row("Silica PSD width $\\sigma_\\text{psd}=1.5$ / $1.8$", f"{f(r['sig1.5']['band'])} / {f(r['sig1.8']['band'])}", f"{f(r['sig1.5']['window'])} / {f(r['sig1.8']['window'])}", sb["sigma"], sw["sigma"])
     row("Silica $r_\\text{med}=150$ / $600$~nm", f"{f(r['rmed150']['band'])} / {f(r['rmed600']['band'])}", f"{f(r['rmed150']['window'])} / {f(r['rmed600']['window'])}", sb["rmed"], sw["rmed"])

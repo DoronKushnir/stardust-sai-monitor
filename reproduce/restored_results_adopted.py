@@ -103,20 +103,13 @@ def build(job):
         p = _profiles(lay, lam_c, lam_o, wl_t)
         out = dict(c=p[0], o=p[1], t=p[2])
     elif job["kind"] == "extra_wl":
-        # silica + the six sulfate columns (A_f, A_c, r_f, s_f, r_c, s_c; 5 % central differences as round 70)
+        # silica + the background columns (cbt.background_names; 5 % central differences as round 70)
         wl = np.r_[WL_VIS_EXTRA_NM, WL_LOG16_NM, WL_CONT_NM] * 1e-9
         ri, wt, Tm = cbt.member_ri("LM65T223")
         comps = cbt.CAL_QUIET
         bg = cbt.TwoComponentBackground(cbt.glossac_2025N_quiet_profile(), comps, ri, wt, Tm)
-        cols = [sil().extinction_profile_m1(wl)]
-        amps, ders = [], []
-        for i in (0, 1):
-            amps.append(bg.column(i).extinction_profile_m1(wl))
-            r0, s0 = comps[i][0], comps[i][1]
-            dr, ds = 0.05 * r0, 0.05 * s0
-            ders.append(((bg.column(i, dr=+dr).extinction_profile_m1(wl) - bg.column(i, dr=-dr).extinction_profile_m1(wl)) / (2 * dr),
-                         (bg.column(i, ds=+ds).extinction_profile_m1(wl) - bg.column(i, ds=-ds).extinction_profile_m1(wl)) / (2 * ds)))
-        cols += [amps[0], amps[1], ders[0][0], ders[0][1], ders[1][0], ders[1][1]]
+        amps, ders = cbt.background_columns(bg, lambda layer: layer.extinction_profile_m1(wl))
+        cols = [sil().extinction_profile_m1(wl)] + amps + ders
         out = dict(x=np.array(cols), wl_nm=wl * 1e9)
     out["name"] = job["name"]; out["seconds"] = time.time() - t0
     return out
@@ -237,8 +230,8 @@ def main():
     def solve(mir_idx, vis, extra_rows=None, fix=(), tie=False, label=""):
         # the amplitude is per shell directly when every row is a per-shell extinction row; with slant MIR rows
         # it is the prescribed-profile mass and the per-shell value is x rho (the convention of the joint retrieval)
-        """3 sigma per shell (x rho) of the silica amplitude with the given rows; fix: aerosol indices (0-5 = A_f, A_c, r_f, s_f, r_c, s_c)
-        held by a tight prior; tie: A_c column folded into A_f."""
+        """3 sigma per shell (x rho) of the silica amplitude with the given rows; fix: background indices (positions in C.AER_NAMES[1:])
+        held by a tight prior; tie: the second amplitude column folded into A_f."""
         blocks_K, blocks_S = [], []
         if len(mir_idx):
             S_mir = ref.cov_mir()
@@ -252,7 +245,7 @@ def main():
         for b in blocks_S[1:]:
             S = C._blockdiag(S, b)
         Sa_inv = E.S_A_INV.copy()
-        bgi = [E.I_AER.start + 1 + q for q in range(6)]
+        bgi = [E.I_AER.start + 1 + q for q in range(C.N_AER - 1)]
         if tie:
             K = K.copy(); K[:, bgi[0]] += K[:, bgi[1]]; fix = tuple(set(fix) | {1})
         for q in fix:
@@ -270,8 +263,11 @@ def main():
     E_res["check_triplet_band"] = check
     for name, wls in rost.items():
         r = {}
-        r["six_free"] = solve([i880], vis_rows(wls), label=f"{name} + 8.80-um element, six free")
-        r["coarse_fixed"] = solve([i880], vis_rows(wls), fix=(1, 4, 5), label=f"{name} + 8.80-um element, coarse mode fixed")
+        # the keys keep their names of rounds 76-126 (the comparator and the tables read them): 'six_free' = all
+        # background entries free, 'coarse_fixed' = the second component (round 127: the gray term) held fixed
+        second = tuple(k for k, n in enumerate(C.AER_NAMES[1:]) if not n.endswith("_f"))
+        r["six_free"] = solve([i880], vis_rows(wls), label=f"{name} + 8.80-um element, all background entries free")
+        r["coarse_fixed"] = solve([i880], vis_rows(wls), fix=second, label=f"{name} + 8.80-um element, second component fixed")
         r["amplitudes_tied"] = solve([i880], vis_rows(wls), tie=True, label=f"{name} + 8.80-um element, amplitudes tied")
         E_res["single_element"][name] = r
     k38, v38, s38 = cont_row(3800.0)

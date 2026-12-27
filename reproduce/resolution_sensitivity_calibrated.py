@@ -128,7 +128,7 @@ def sigma_marg(cols, t, cov_or_sig):
 
 def compute():
     from calibrated_background_thresholds import (
-        ALT, iz, RMED_SIL_NM, SIGMA_SIL, ALPHA_FLOOR, CAL_QUIET,
+        ALT, iz, RMED_SIL_NM, SIGMA_SIL, ALPHA_FLOOR, CAL_QUIET, component_derivatives,
         TwoComponentBackground, glossac_2025N_quiet_profile, member_ri)
     from saimon.materials import SilicaRefractiveIndex
     from saimon.sai import create_silica_sai_layer
@@ -148,12 +148,7 @@ def compute():
         bg = TwoComponentBackground(glossac_2025N_quiet_profile(), CAL_QUIET, ri, wt, T)
         print("fine-grid Mie: background columns ...", flush=True)
         exts = [row(c) for c in bg.columns()]
-        ders = []
-        for i, (r0, s0, f) in enumerate(CAL_QUIET):
-            dr, ds = bg.fd * r0, bg.fd * s0
-            er = (row(bg.column(i, dr=+dr)) - row(bg.column(i, dr=-dr))) / (2 * dr)
-            es = (row(bg.column(i, ds=+ds)) - row(bg.column(i, ds=-ds))) / (2 * ds)
-            ders += [er, es]
+        ders = [d for grp in component_derivatives(bg, row) for d in grp]
         sil = create_silica_sai_layer(ALT, 1.0, refractive_index=SilicaRefractiveIndex(
             "data/optics/SiO2_KitamuraPopova.yml"), rmed_nm=RMED_SIL_NM, sigma=SIGMA_SIL)
         t_fine = row(sil)

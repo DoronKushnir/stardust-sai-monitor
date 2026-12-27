@@ -68,6 +68,17 @@ def main(src):
     nfiles = 0
     for occ in occs:
         nfiles += copy_occ(src / "residual" / occ, OUT / "residual" / occ)
+    # round 127 (background calibration): the 1.02-um imager extinction profiles of the 143-occultation
+    # sample, where the mirror holds them (imager/<occ>_extinction-nirv5.2.asc); copied as they are
+    nimg = 0
+    for occ in [r["occultation"] for r in csv.DictReader(SAMPLE.open())]:
+        f = src / "imager" / f"{occ}_extinction-nirv5.2.asc"
+        if f.exists():
+            (OUT / "imager").mkdir(parents=True, exist_ok=True)
+            with gzip.open(OUT / "imager" / (f.name + ".gz"), "wb") as g:
+                g.write(f.read_bytes())
+            nimg += 1
+    print(f"imager profiles: {nimg}")
     for s, names in lat.items():
         for occ in names:
             d = src / "residual" / occ

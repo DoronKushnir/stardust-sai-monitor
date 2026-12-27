@@ -1,6 +1,7 @@
 """Write the GloSSAC V2.23 subset shipped with this repository.
 
-The paper uses GloSSAC only at 525 nm (and 1020 nm in one legacy plot), at all
+The paper uses GloSSAC at 525 nm (and at 452 and 1020 nm for the color
+constraint of the background calibration, reproduce/calibrate_background_fine_gray.py), at all
 latitudes (the tropical mean, the 20-25 N bin and the zonal field of Sect. 6),
 from the tropopause to 40 km.
 This script cuts exactly that slice out of the full 530-MB NASA file
@@ -22,7 +23,7 @@ import netCDF4 as nc
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "glossac" / "GloSSAC_V2.23_subset.nc"
 LAT_MIN, LAT_MAX = -90.0, 90.0          # all latitude bins (Sect. 6 uses the zonal 525-nm field)
-WAVELENGTHS_NM = (525.0, 1020.0)
+WAVELENGTHS_NM = (452.0, 525.0, 1020.0)   # round 127: 452 nm added (the color constraint of the background calibration)
 ALT_MAX_KM = 40.5
 
 
@@ -34,7 +35,7 @@ def main(src):
     wi = np.array([int(np.argmin(np.abs(wls - w))) for w in WAVELENGTHS_NM])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     o = nc.Dataset(OUT, "w", format="NETCDF4")
-    o.setncattr("title", "GloSSAC V2.23 subset (525 and 1020 nm; all latitudes; <=40 km) for stardust-sai-monitor")
+    o.setncattr("title", "GloSSAC V2.23 subset (452, 525 and 1020 nm; all latitudes; <=40 km) for stardust-sai-monitor")
     o.setncattr("source", str(Path(src).name))
     o.setncattr("history", "fetch/reduce_glossac.py")
     for name, n in [("time", len(ds["time"][:])), ("lat", len(li)), ("alt", len(ai)),

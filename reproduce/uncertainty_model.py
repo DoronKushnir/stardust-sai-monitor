@@ -19,9 +19,11 @@ rows; 38-parameter state and priors of round 70):
       (c) a model-discrepancy term: the measured sounding-to-sounding scatter of the ACE-FTS
           residual product on the design grid (Appendix E, unscaled: 1.86e-3 OD at 8.80 um),
           with an inter-element correlation R(|dl|) fitted to the measured neighbour
-          correlations (0.61 at 0.1 um, 0.14 at 0.2 um): Gaussian exp(-(dl/l)^2) with
-          l = 0.14 um matches both; the exponential form cannot (l = 0.20 from the first pair,
-          0.10 from the second) and is kept as a bracket; vertical structure: independent
+          correlations: Gaussian exp(-(dl/l)^2) with l fitted to the 0.1-um pair (round 127, residuals
+          of the fit with one sulfate mode: 0.76 at 0.1 um, 0.39 at 0.2 um, l = 0.19 um, which
+          underpredicts the 0.2- and 0.3-um pairs; release rc16, two sulfate modes: 0.61 and 0.14,
+          l = 0.14 um, kept as scenario J; a least-squares length to 0.4 um is scenario K); the
+          exponential forms are kept as brackets; vertical structure: independent
           between tangent heights (it is a scatter across soundings); physical content: the
           instrument-line-shape, calibration and atmospheric-variability residual of a product
           after gas removal, which the spectroscopic model of (a)-(b) does not contain.
@@ -101,9 +103,16 @@ corr_meas = {float(k): v["median_corr"] for k, v in resn["residual_correlation_b
 r1, r2 = corr_meas[0.10], corr_meas[0.20]
 ell_gauss = 0.1 / np.sqrt(-np.log(r1))                                     # Gaussian length fitted to the 0.1-um pair
 ell_exp_1, ell_exp_2 = -0.1 / np.log(r1), -0.2 / np.log(r2)                # exponential lengths from each pair
+# round 127: the Gaussian length that fits the measured pairs to 0.4 um in the least-squares sense (bracket), and the
+# length of the release rc16 (0.142 um, from the residuals of the fit with two sulfate modes) kept as a scenario
+_lags = np.array([0.10, 0.20, 0.30, 0.40]); _meas = np.array([corr_meas[k] for k in _lags])
+_grid = np.linspace(0.05, 0.60, 5501)
+ell_gauss_lsq = float(_grid[np.argmin([np.sum((np.exp(-(_lags / g) ** 2) - _meas) ** 2) for g in _grid])])
+ELL_GAUSS_RC16 = 0.1420334925191693
 corr_fits = dict(measured={f"{k:.2f}": v for k, v in corr_meas.items()},
                  gaussian_l_um=float(ell_gauss), gaussian_predicts_0p2=float(np.exp(-(0.2 / ell_gauss) ** 2)),
                  gaussian_predicts_0p3=float(np.exp(-(0.3 / ell_gauss) ** 2)),
+                 gaussian_l_lsq_to_0p4_um=ell_gauss_lsq, gaussian_l_rc16_um=ELL_GAUSS_RC16,
                  exponential_l_from_0p1=float(ell_exp_1), exponential_l_from_0p2=float(ell_exp_2),
                  exponential_0p25_predicts=[float(np.exp(-0.1 / 0.25)), float(np.exp(-0.2 / 0.25))],
                  exponential_0p1_predicts=[float(np.exp(-0.1 / 0.1)), float(np.exp(-0.2 / 0.1))])
@@ -218,7 +227,7 @@ def two_stage(floors_od, rows="band", triplet=True):
     marginalisation on the per-shell columns (cbt.marginal), band or window, with or without the triplet."""
     idx = np.arange(n_mir) if rows == "band" else win
     sig_ext = floors_od[idx] * M1_PER_OD
-    shell_rows = np.zeros((n_mir, 7))
+    shell_rows = np.zeros((n_mir, C.N_AER))
     for n, c in enumerate(band_el):
         if c < 9.25:
             m = (C.lam_coarse >= c - C.EL_HALF_UM) & (C.lam_coarse < c + C.EL_HALF_UM)
@@ -227,7 +236,7 @@ def two_stage(floors_od, rows="band", triplet=True):
             m = (C.lam_outer >= c - C.EL_HALF_UM) & (C.lam_outer < c + C.EL_HALF_UM + 1e-9)
             shell_rows[n] = C.shell_o[:, m].mean(axis=1)
     t_all = np.r_[C.shell_trip[0], shell_rows[idx, 0]]
-    nuis = [np.r_[C.shell_trip[j], shell_rows[idx, j]] for j in range(1, 7)]
+    nuis = [np.r_[C.shell_trip[j], shell_rows[idx, j]] for j in range(1, C.N_AER)]
     sig_all = np.r_[np.sqrt(np.diag(S_tri)), sig_ext]
     ch = np.arange(len(t_all)) if triplet else np.arange(3, len(t_all))
     sa, _, R2 = cbt.marginal(ch, nuis, sig_all, t_all)
@@ -245,7 +254,7 @@ arch = dict(script="reproduce/uncertainty_model.py", round=74,
 log("[1] measurement models (3 sigma per 0.5-km shell at 20 km, Tg)")
 models = {
     "A_spectroscopic": dict(noise="round70", disc="none", kind="indep", note="photon e^{y/2}/2000 + per-line scatter (window); outer elements photon only (no gas model): window numbers only are meaningful"),
-    "B_primary": dict(noise="round70", disc="measured", kind="gauss", note="A + measured ACE scatter per element with Gaussian correlation l = 0.14 um (fitted to 0.61/0.14)"),
+    "B_primary": dict(noise="round70", disc="measured", kind="gauss", note=f"A + measured ACE scatter per element with Gaussian correlation l = {ell_gauss:.3f} um (fitted to the measured {r1:.2f} at 0.1 um)"),
     "B2_primary_separated_noise": dict(noise="separated", disc="measured", kind="gauss", note="B with detector noise e^y/S_det + floor 1/2000 + shared reference"),
     "C_disc_independent": dict(noise="round70", disc="measured", kind="indep", note="B with the discrepancy term independent between elements"),
     "D_disc_exp_0p10": dict(noise="round70", disc="measured", kind="exp", ell=0.10, note="B with exponential correlation l = 0.10 um"),
@@ -253,6 +262,8 @@ models = {
     "F_disc_exp_0p20": dict(noise="round70", disc="measured", kind="exp", ell=0.20, note="B with exponential correlation l = 0.20 um (the 1/e length of the measured profile)"),
     "G_disc_adopted_level": dict(noise="round70", disc="adopted", kind="gauss", note="B with the discrepancy term at the 2.47e-3-anchored level (x1.33)"),
     "H_disc_adopted_indep": dict(noise="round70", disc="adopted", kind="indep", note="adopted floors, independent, with the gas state and photon term (round-70 'paper floors as covariance')"),
+    "J_disc_gauss_rc16": dict(noise="round70", disc="measured", kind="gauss", ell=ELL_GAUSS_RC16, note="B with the Gaussian correlation length of the release rc16 (0.142 um)"),
+    "K_disc_gauss_lsq": dict(noise="round70", disc="measured", kind="gauss", ell=ell_gauss_lsq, note=f"B with the Gaussian length fitted to the measured pairs to 0.4 um (l = {ell_gauss_lsq:.3f} um)"),
     "I_detector_only_no_floor": dict(noise="detector_only", disc="measured", kind="gauss", note="B without the 1/2000 systematic floor (detector noise and reference only)"),
 }
 res_models = {}
@@ -274,7 +285,7 @@ for key, m in models.items():
 S_B = full_cov("round70", "measured", "gauss")
 off = np.ones(n_mir)
 res_models["B_plus_gray_offset"] = {f"{rows}_triplet": 3 * joint_sigma(S_B, rows, True, extra_nuis=off)[0] * RHO for rows in ("window", "band")}
-res_models["B_plus_gray_offset"]["note"] = "primary model with a constant slant-OD offset common to all MIR elements as a 48th parameter (flat prior)"
+res_models["B_plus_gray_offset"]["note"] = "primary model with a constant slant-OD offset common to all MIR elements as a further parameter (flat prior; round 127: degenerate with the gray amplitude A_g of the state, so it changes nothing)"
 log(f"   B + gray offset: window {res_models['B_plus_gray_offset']['window_triplet']:.4f}, band {res_models['B_plus_gray_offset']['band_triplet']:.4f}")
 # the two-stage diagonal-floor procedure on the same levels
 ts = {}
@@ -306,15 +317,20 @@ arch["models"] = res_models
 log("[2] audit: Jacobians, priors, covariance, gain and averaging kernel; prior-width scan")
 s_B, S_hat, G, K_used, S_used = joint_sigma(S_B, "band", True)
 A = G @ K_used
+_BG_UNITS = {"A_f": "dimensionless (fine sulfate amplitude)", "A_g": "dimensionless (gray amplitude, all channels)",
+             "r_f": "nm (fine median radius)", "s_f": "dimensionless (fine geometric width)",
+             "v_g": "dimensionless (further gray offset of the visible and near-infrared channels, in units of the gray amplitude)",
+             "l_g": "dimensionless (gray slope across the infrared band)"}
 units = (["dimensionless (profile multiplier)"] * (C.NGAS * C.NN) + ["K"] + ["dimensionless (amplitude)"] + ["dimensionless (intensity scaling)"] * C.NG
-         + ["Tg (mass of the prescribed silica profile)", "dimensionless (fine amplitude)", "dimensionless (coarse amplitude)",
-            "nm (fine median radius)", "dimensionless (fine geometric width)", "nm (coarse median radius)", "dimensionless (coarse geometric width)",
-            "um (wavelength registration)", "um (edge softness)"])
+         + ["Tg (mass of the prescribed silica profile)"] + [_BG_UNITS[n] for n in C.AER_NAMES[1:]]
+         + ["um (wavelength registration)", "um (edge softness)"])
 assert len(units) == C.N_STATE
-nominal = [1.0] * (C.NGAS * C.NN) + [0.0, 1.0] + [0.0] * C.NG + [0.0, 1.0, 1.0, cbt.CAL_QUIET[0][0], cbt.CAL_QUIET[0][1], cbt.CAL_QUIET[1][0], cbt.CAL_QUIET[1][1], 0.0, C.RESP_SOFT0]
+_bg_nominal = {"r_f": cbt.CAL_QUIET[0][0], "s_f": cbt.CAL_QUIET[0][1]}
+nominal = ([1.0] * (C.NGAS * C.NN) + [0.0, 1.0] + [0.0] * C.NG + [0.0]
+           + [1.0 if n.startswith("A_") else _bg_nominal.get(n, 0.0) for n in C.AER_NAMES[1:]] + [0.0, C.RESP_SOFT0])
 prior_sd = np.sqrt(np.diag(C.S_a))
 audit = dict(state=C.names, units=units, nominal=nominal, prior_sd=prior_sd.tolist(),
-             prior_note="gas nodes: Gaussian prior with 6-km correlation length; aerosol parameters: 1e3 in their own units (nominal 60/1500 nm radii, widths 1.6/1.8), i.e. unconstrained; silica 1e3 Tg",
+             prior_note="gas nodes: Gaussian prior with 6-km correlation length; aerosol parameters: flat, i.e. unconstrained (fine sulfate mode: amplitude, median radius, width; gray term: one offset common to all channels and a further offset of the visible and near-infrared channels); silica flat",
              rows=row_labels, jacobian_units="MIR rows: slant OD per unit of the state parameter; triplet rows: m^-1 per unit",
              silica_column_mir_slant_od_per_tg=K_mir[:, C.I_SIL].tolist(), silica_column_triplet_m1_per_tg=K_tri[:, C.I_SIL].tolist(),
              measurement_sd_od=np.sqrt(np.diag(S_used)).tolist(),
@@ -355,8 +371,7 @@ variants = {
     "response_priors_x0.5": dict(resp_scale=0.5), "response_priors_x2": dict(resp_scale=2.0),
     "aerosol_prior_10": dict(aer=10.0), "aerosol_prior_1e3": dict(aer=1e3), "aerosol_prior_1e4": dict(aer=1e4),
     "aerosol_prior_1e5": dict(aer=1e5), "aerosol_prior_1e8": dict(aer=1e8),
-    "r_c_prior_1e3_only": dict(aer_only=("r_c", 1e3)), "r_f_prior_1e3_only": dict(aer_only=("r_f", 1e3)),
-    "s_c_prior_1e3_only": dict(aer_only=("s_c", 1e3)), "A_c_prior_1e3_only": dict(aer_only=("A_c", 1e3)),
+    **{f"{n}_prior_1e3_only": dict(aer_only=(n, 1e3)) for n in C.AER_NAMES[1:]},      # round 127: one per background entry
 }
 pscan = {}
 for key, kw in variants.items():

@@ -184,7 +184,7 @@ class TangentModel:
         ch121 = tangent_to_slant_paths(np.array([self.h]), cbt.ALT)[0]
         self.iz = iz_of(self.h)
         self.g_bg = float(g_bg)
-        scale = np.array([1.0, g_bg, g_bg, g_bg, g_bg, g_bg, g_bg])
+        scale = np.r_[1.0, np.full(len(prof_c) - 1, float(g_bg))]
         sl_c = np.einsum("z,czw->cw", ch121, prof_c) * scale[:, None]
         sl_o = np.einsum("z,czw->cw", ch121, prof_o) * scale[:, None]
         self.shell_c = prof_c[:, self.iz, :] * scale[:, None]; self.shell_o = prof_o[:, self.iz, :] * scale[:, None]
@@ -339,14 +339,14 @@ def threshold(tm, **kw):
 def two_stage_sigma(tm, floors_od, rows="band", triplet=True, vis_scale=1.0):
     """the diagonal-floor scenario at this tangent (per-element OD floors -> white extinction -> Fisher marginalisation)."""
     idx = np.arange(n_mir) if rows == "band" else win
-    shell_rows = np.zeros((n_mir, 7))
+    shell_rows = np.zeros((n_mir, C.N_AER))
     for n in range(n_mir):
         if band_el[n] < 9.25:
             shell_rows[n] = tm.shell_c[:, _coarse_masks[n]].mean(axis=1)
         else:
             shell_rows[n] = tm.shell_o[:, _out_masks[list(outer).index(n)]].mean(axis=1)
     t_all = np.r_[tm.shell_t[0], shell_rows[idx, 0]]
-    nuis = [np.r_[tm.shell_t[j], shell_rows[idx, j]] for j in range(1, 7)]
+    nuis = [np.r_[tm.shell_t[j], shell_rows[idx, j]] for j in range(1, C.N_AER)]
     sig_all = np.r_[np.sqrt(np.diag(tm.S_tri)) * vis_scale, floors_od[idx] * M1_PER_OD]
     ch = np.arange(len(t_all)) if triplet else np.arange(3, len(t_all))
     sa, _, R2 = cbt.marginal(ch, nuis, sig_all, t_all)
@@ -391,18 +391,9 @@ def bg_profiles_full():
     bg = cbt.TwoComponentBackground(alpha525, cbt.CAL_QUIET, ri, wt, Tm)
 
     def cols(wl_m):
-        def prof(layer):
-            return layer.extinction_profile_m1(wl_m)
-
-        def jac(i):
-            r0, s0, _ = cbt.CAL_QUIET[i]
-            dr, ds = 0.05 * r0, 0.05 * s0
-            return ((prof(bg.column(i, dr=+dr)) - prof(bg.column(i, dr=-dr))) / (2 * dr),
-                    (prof(bg.column(i, ds=+ds)) - prof(bg.column(i, ds=-ds))) / (2 * ds))
-        P = [prof(bg.column(0)), prof(bg.column(1))]
-        jrf, jsf = jac(0); jrc, jsc = jac(1)
-        return np.array(P + [jrf, jsf, jrc, jsc])
-    log("building the full-profile background (7 columns x 3 wavelength sets) ...")
+        amps, ders = cbt.background_columns(bg, lambda layer: layer.extinction_profile_m1(wl_m))
+        return np.array(amps + ders)
+    log(f"building the full-profile background ({C.N_AER} columns x 3 wavelength sets) ...")
     pc = np.vstack([C.prof_c[:1], cols(C.lam_coarse * 1e-6)]); po = np.vstack([C.prof_o[:1], cols(C.lam_outer * 1e-6)]); pt = np.vstack([C.prof_t[:1], cols(C.WL_TRIPLET_NM * 1e-9)])
     np.savez_compressed(BG_FULL, prof_c=pc, prof_o=po, prof_t=pt)
     return pc, po, pt

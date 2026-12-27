@@ -10,7 +10,7 @@ PART 0  baseline reproduction from the cached 2-D engine
         (outputs/detectability_2d_calibrated/engine_band_quiet.npz: triplet + 47 band
         elements, calibrated quiet background, profile bit-identical to the thresholds
         script at 20 km): band 0.101039 Tg, window 0.141152 Tg, and the other archived
-        band/window rows (5-param, 7-param, 7-param + MIR offset; triplet and MIR-alone
+        band/window rows (5-param, 7-param, full fit + MIR offset; triplet and MIR-alone
         rosters), old function vs new function vs archive.
 PART 1  the single 8.80-um element (PART 1 of calibrated_background_thresholds.py,
         7-channel machinery, measured vis/NIR errors, element floor SIG_874_ABS):
@@ -156,7 +156,7 @@ def main():
     es_win = ElementSet("window 7.8-9.3 @0.1", thr["window_elements_um"], 0.10, thr["window_floors_m1"])
     assert np.allclose(es_win.c, es_band.c[:15]) and np.allclose(es_win.floors, es_band.floors[:15])
     d = np.load(ENGINE_DIR / "engine_band_quiet.npz")
-    cols_band = [d["ext0"][iz], d["ext1"][iz], d["er0"][iz], d["es0"][iz], d["er1"][iz], d["es1"][iz]]
+    cols_band = [d["ext0"][iz], d["ext1"][iz]] + [d[f"d{i}_{j}"][iz] for i in range(2) for j in range(int(d["nder"][i]))]
     t_band = es_band.prof(sai)[iz]
     print(f"  silica band profile: {time.time() - t0:.0f} s")
     n_band = es_band.n
@@ -172,16 +172,16 @@ def main():
         s_tot = cols[0] + cols[1]
         sig = np.r_[np.maximum(VIS_PHI * s_tot[:N_VIS], ALPHA_FLOOR), es.floors]
         offs = (np.arange(len(isel)) >= N_VIS).astype(float)
-        nsets = {'A2+rs (5-param)': cols[:4], 'full 7-param': cols,
-                 '7-param + MIR offs': cols + [offs]}
+        nsets = {'A2+rs (5-param)': cols[:4], 'full fit': cols,
+                 'full fit + MIR offs': cols + [offs]}
         rosters = {rkeys[0]: np.arange(len(isel)), rkeys[1]: np.arange(N_VIS, len(isel))}
         for ns, cl in nsets.items():
             for rl, idx in rosters.items():
                 arch = cq[key][ns][rl]["mmin_tg"]
                 r = evaluate(f"{sname}: {ns}, {rl}", idx, cl, sig, t, archived=arch)
                 res["baseline"][f"{sname} | {ns} | {rl}"] = r
-    bl = res["baseline"]["band | full 7-param | triplet + band01"]["mmin_tg_new"]
-    wl_ = res["baseline"]["window | full 7-param | triplet + window"]["mmin_tg_new"]
+    bl = res["baseline"]["band | full fit | triplet + band01"]["mmin_tg_new"]
+    wl_ = res["baseline"]["window | full fit | triplet + window"]["mmin_tg_new"]
     print(f"  baseline check: band {bl:.6f} Tg (quoted {ARCH_BAND:.6f}), window {wl_:.6f} Tg (quoted {ARCH_WIN:.6f})")
     res["baseline_check"] = dict(band_tg=bl, window_tg=wl_, band_quoted=ARCH_BAND, window_quoted=ARCH_WIN,
                                  band_ok=bool(abs(bl - ARCH_BAND) < 5e-6), window_ok=bool(abs(wl_ - ARCH_WIN) < 5e-6))
@@ -192,14 +192,14 @@ def main():
     exts = bg.component_ext()
     s_total = np.sum(exts, axis=0)
     jr_f, js_f = bg.psd_derivs(0)
-    jr_c, js_c = bg.psd_derivs(1)
+    sh_c = list(bg.psd_derivs(1))
     t_sil = banded_ext(sai)
     print(f"  background columns: {time.time() - t0:.0f} s")
     nsets1 = {'A1+rs (4-param)': [s_total, jr_f, js_f],
               'A2 (3-param)': [exts[0], exts[1]],
               'A2+rs (5-param)': [exts[0], exts[1], jr_f, js_f],
-              'A2+rs+rc (6-param)': [exts[0], exts[1], jr_f, js_f, jr_c],
-              'full 7-param': [exts[0], exts[1], jr_f, js_f, jr_c, js_c]}
+              'A2+rs+rc (6-param)': [exts[0], exts[1], jr_f, js_f, *sh_c[:1]],
+              'full fit': [exts[0], exts[1], jr_f, js_f, *sh_c]}
     rosters1 = {'(a) triplet alone 448/756/1544': [0, 1, 5],
                 '(b) triplet + 8.80 um element': [0, 1, 5, I874],
                 'vis/NIR six alone': [0, 1, 2, 3, 4, 5],
@@ -210,8 +210,8 @@ def main():
                   'extended roster (+869) + element': 'extended (+869)'}
     res["part1_single_element"] = {}
     res["part1_inputs"] = dict(wl_nm=WL_NM.tolist(), phi=[None if not np.isfinite(p) else float(p) for p in PHI],
-                               s_fine=exts[0].tolist(), s_coarse=exts[1].tolist(), t_sil=t_sil.tolist(),
-                               jr_f=jr_f.tolist(), js_f=js_f.tolist(), jr_c=jr_c.tolist(), js_c=js_c.tolist())
+                               s_fine=exts[0].tolist(), s_gray=exts[1].tolist(), t_sil=t_sil.tolist(),
+                               jr_f=jr_f.tolist(), js_f=js_f.tolist(), shape_c=[c.tolist() for c in sh_c])
     for fl_lab, fl in (("fractional", 0.0), ("with SNR=2000 floor", ALPHA_FLOOR)):
         sig = noise(s_total, fl)
         print(f"  -- {fl_lab} --")
@@ -234,12 +234,12 @@ def main():
         exts_c = bg_c.component_ext()
         s_tc = np.sum(exts_c, axis=0)
         jrf, jsf = bg_c.psd_derivs(0)
-        jrc, jsc = bg_c.psd_derivs(1)
+        shc = list(bg_c.psd_derivs(1))
         t_c = bext_c(sai)
         nsets_c = {'A1+rs (4-param)': [s_tc, jrf, jsf], 'A2 (3-param)': [exts_c[0], exts_c[1]],
                    'A2+rs (5-param)': [exts_c[0], exts_c[1], jrf, jsf],
-                   'A2+rs+rc (6-param)': [exts_c[0], exts_c[1], jrf, jsf, jrc],
-                   'full 7-param': [exts_c[0], exts_c[1], jrf, jsf, jrc, jsc]}
+                   'A2+rs+rc (6-param)': [exts_c[0], exts_c[1], jrf, jsf, *shc[:1]],
+                   'full fit': [exts_c[0], exts_c[1], jrf, jsf, *shc]}
         for sig_mir in (SIG_874_ABS, 1.5e-8):
             sig = np.r_[np.maximum(PHI[:3] * s_tc[:3], ALPHA_FLOOR), sig_mir]
             for ns, cl in nsets_c.items():
@@ -254,11 +254,11 @@ def main():
     bext_e = make_bext(wl_e, np.r_[np.zeros(I874), SPECTRAL_RES_UM])
     bg_e = GenBackground(bext_e, alpha_cal, CAL_QUIET, ri65, wt65, T65)
     exts_e = bg_e.component_ext(); s_te = np.sum(exts_e, axis=0)
-    jrf, jsf = bg_e.psd_derivs(0); jrc, jsc = bg_e.psd_derivs(1)
+    jrf, jsf = bg_e.psd_derivs(0); shc = list(bg_e.psd_derivs(1))
     t_e = bext_e(sai)
     sig_e = np.r_[np.maximum(PHI[:I874] * s_te[:I874], ALPHA_FLOOR), 1.5e-8]
     for ns, cl in (('A2+rs (5-param)', [exts_e[0], exts_e[1], jrf, jsf]),
-                   ('full 7-param', [exts_e[0], exts_e[1], jrf, jsf, jrc, jsc])):
+                   ('full fit', [exts_e[0], exts_e[1], jrf, jsf, *shc])):
         arch = prob["continuum"][f"extended+3.8um {ns}"]["mmin_tg"]
         r = evaluate(f"six vis/NIR + 3.8 um: {ns} [floor 1.5e-8]", np.arange(7), cl, sig_e, t_e, archived=arch)
         res["part2_continuum"][f"six + 3.8 um | floor 1.500e-08 | {ns}"] = r
@@ -268,19 +268,19 @@ def main():
     print("\nPART 3: K log-spaced vis/NIR channels 385-1550 nm, phi = 4 % (K = 3 ... 8)")
     res["part3_ksweep"] = {}
     res["part3_note"] = ("calibrated_background_problem.py scans KS = [4, 5, 6, 7, 8, 12, ...]: K = 3 was never "
-                         "scanned; the archive holds None for 'full 7-param' at K = 4, 5, 6 and for "
+                         "scanned; the archive holds None for 'full fit' at K = 4, 5, 6 and for "
                          "'A2+rs (5-param)' at K = 4, all returned by the K < N + 1 shortcut")
     for K in range(3, 9):
         wl = np.geomspace(385.0, 1550.0, K)
         bext = make_bext(wl)
         bgk = GenBackground(bext, alpha_cal, CAL_QUIET, ri65, wt65, T65)
         ek = bgk.component_ext(); s_tk = np.sum(ek, axis=0)
-        jrf, jsf = bgk.psd_derivs(0); jrc, jsc = bgk.psd_derivs(1)
+        jrf, jsf = bgk.psd_derivs(0); shc = list(bgk.psd_derivs(1))
         tk = bext(sai)
         sig = PHI_SWEEP * s_tk
         nsets_k = {'A2 (3-param)': [ek[0], ek[1]], 'A2+rs (5-param)': [ek[0], ek[1], jrf, jsf],
-                   'A2+rs+rc (6-param)': [ek[0], ek[1], jrf, jsf, jrc],
-                   'full 7-param': [ek[0], ek[1], jrf, jsf, jrc, jsc]}
+                   'A2+rs+rc (6-param)': [ek[0], ek[1], jrf, jsf, *shc[:1]],
+                   'full fit': [ek[0], ek[1], jrf, jsf, *shc]}
         for ns, cl in nsets_k.items():
             arch = None
             if str(K) in prob["ksweep"] and ns in prob["ksweep"][str(K)]:

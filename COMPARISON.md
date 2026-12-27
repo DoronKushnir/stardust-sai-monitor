@@ -91,3 +91,12 @@ cent between BLAS libraries; the manuscript reports both only as
 unidentifiable. Every other field of the five RC10 archives is checked with
 the default tolerance.
 
+## Round 127: one unconverged diagnostic draw
+
+With the background of round 127 one noise realization of the spectroscopic-only
+diagnostic (`spectroscopic_flat_window`: no discrepancy term, flat aerosol prior,
+7.8-9.3 um rows) does not reach the projected-gradient criterion in the refit,
+at two of the four truth levels, within 2000 function evaluations (200 before).
+The comparator accepts at most one such draw per row of that diagnostic and
+none in the rows of the final estimator. The draw is retained in every summary
+and counted in `n_refined_unconverged`.

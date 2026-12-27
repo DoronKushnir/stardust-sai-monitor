@@ -22,7 +22,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "outputs" / "calibrated_background_problem.json"
 OUT = ROOT / "outputs" / "ksweep_scaling.json"
-LABEL = "full 7-param"
+LABEL = "full fit"
 K_MIN = 12
 
 

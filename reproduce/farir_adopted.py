@@ -56,7 +56,7 @@ def build_far(mat):
     lay = layers_for(mat)["b"]
     t_far = fs.prof(lay)[iz]
     return dict(mat=mat, centers=np.asarray(c_far), floors=np.asarray(f_far), note=note,
-                cols=np.array([exts[0][iz], exts[1][iz], ders[0][0][iz], ders[0][1][iz], ders[1][0][iz], ders[1][1][iz]]),
+                cols=np.array([exts[0][iz], exts[1][iz], *[d[iz] for g in ders for d in g]]),
                 t_far=t_far, seconds=time.time() - t0)
 
 
@@ -89,7 +89,7 @@ def main():
         tm_p = E.TangentModel(20e3, template=prof_c, template_outer=prof_o, template_trip=prof_t)   # prescribed profile (Table 8 convention)
         f = far[mat]
         n_far = len(f["centers"])
-        K_far = np.zeros((n_far, C.N_STATE)); K_far[:, C.I_SIL] = f["t_far"]; K_far[:, C.I_SIL + 1:C.I_SIL + 7] = f["cols"].T
+        K_far = np.zeros((n_far, C.N_STATE)); K_far[:, C.I_SIL] = f["t_far"]; K_far[:, C.I_SIL + 1:C.I_SIL + C.N_AER] = f["cols"].T
         r = dict(rho_prescribed=tm_p.rho, far_centers_um=f["centers"].tolist(), far_floors_m1=f["floors"].tolist(), far_note=f["note"],
                  peak_far_um=float(f["centers"][int(np.argmax(f["t_far"]))]), peak_far_ext_m1_per_tg=float(f["t_far"].max()),
                  design_band_adopted_shell=3 * E.joint_sigma(tm), design_band_adopted_prescribed_x_rho=3 * E.joint_sigma(tm_p) * tm_p.rho,
@@ -99,9 +99,9 @@ def main():
             S_far = np.diag((f["floors"] * mult) ** 2)
             r["band_plus_farir_adopted"][str(mult)] = 3 * E.joint_sigma(tm, extra_rows=(K_far, S_far))
             # far-IR only: triplet + far-IR rows (per-shell, Fisher marginalisation on the aerosol columns; no design band)
-            cols_t = np.vstack([tm.K_tri[:, C.I_SIL:C.I_SIL + 7], K_far[:, C.I_SIL:C.I_SIL + 7]])
+            cols_t = np.vstack([tm.K_tri[:, C.I_AER], K_far[:, C.I_AER]])
             sig = np.r_[np.sqrt(np.diag(tm.S_tri)), f["floors"] * mult]
-            sa, _, _ = cbt.marginal(np.arange(len(sig)), [cols_t[:, j] for j in range(1, 7)], sig, cols_t[:, 0])
+            sa, _, _ = cbt.marginal(np.arange(len(sig)), [cols_t[:, j] for j in range(1, cols_t.shape[1])], sig, cols_t[:, 0])
             r["farir_only"][str(mult)] = 3 * float(sa)
             a71 = arch71["materials"][mat]["conventions"]["b"]["floor_scan"][str(mult)]
             r["band_plus_farir_round71"][str(mult)] = a71["band_plus_farir"]; r["farir_only_round71"][str(mult)] = a71["triplet_plus_farir"]

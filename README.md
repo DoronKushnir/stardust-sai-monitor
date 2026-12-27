@@ -104,20 +104,34 @@ guide/             the guide: model, assumptions, data, and how the results map 
 
 ## What the numbers depend on
 
-The primary result is the 46-parameter joint gas/aerosol retrieval with 47
+The primary result is the 45-parameter joint gas/aerosol retrieval with 47
 mid-infrared elements and the visible/NIR triplet. Its covariance includes
 radiometric noise, input line covariance and an empirical discrepancy term
-with spectral correlation; the seven aerosol parameters have effectively flat
-priors. The conditional three-sigma sensitivities at 20 km are **0.116 Tg
-per 0.5-km shell for the band** and **0.165 Tg for the window** (0.169 and
-0.330 Tg without the triplet). The declared PSD, atmosphere and covariance
-are part of these predictions; they are not demonstrated flight performance.
+with spectral correlation; the six aerosol parameters (silica, the sulfate
+and gray amplitudes, the radius and width of the sulfate mode and a gray
+offset of the visible/NIR channels) have effectively flat priors. The
+conditional three-sigma sensitivities at 20 km are **0.105 Tg per 0.5-km
+shell for the band** and **0.108 Tg for the fifteen 7.8-9.3 µm elements**
+(0.130 and 0.176 Tg without the triplet). The declared PSD, atmosphere and
+covariance are part of these predictions; they are not demonstrated flight
+performance.
+
+Since round 127 the calibrated background is one sulfate mode at the GloSSAC
+525-nm extinction and a gray term (5 % of that extinction in the undisturbed
+epoch). The former coarse sulfate mode (1.5 µm, 18 % of the 525-nm
+extinction) was not sulfate. The change of the band sensitivity from 0.116 to
+0.105 Tg comes from the correlation length of the discrepancy term, which is
+refitted to the null residuals of the new background (0.19 µm, 0.14 µm
+before); with the earlier length the band value is 0.116 Tg (row
+`J_disc_gauss_rc16` of `outputs/uncertainty_model.json`).
+`SAIMON_BACKGROUND=two_sulfate_modes` evaluates the earlier background in
+`reproduce/calibrated_background_thresholds.py` for comparison.
 
 `outputs/uncertainty_model.json`, `outputs/gas_budget_conditioning.json`
 and `outputs/closure_final.json` contain the primary sensitivity, posterior
 decomposition and closure ensemble. `outputs/closure_stability.json` adds
 the full-state convergence audit and per-draw uncertainties. The diagonal-floor
-comparison gives 0.099/0.138 Tg and uses independent errors per element; it
+comparison gives 0.098/0.102 Tg and uses independent errors per element; it
 must not be confused with the adopted joint model. See the current-model map
 at the beginning of `MANIFEST.md` for commands and outputs.
 
@@ -299,6 +313,32 @@ by the factor 1/0.9805 and are restated here from their rounded values.
   0.017 Tg with the eight-parameter fit of Sect. 4.3 (0.026, 0.018 and 0.018 Tg since round 118); it reads two more
   residual sets that `fetch/reduce_ace_v52.py` now writes). Candidate
   `rc13-round115`.
+* **Round 127 (comments of Y. Lederer, December 2026).** The calibrated
+  background is one sulfate mode carrying the whole GloSSAC 525-nm extinction
+  and a gray term: 60 nm, width 1.8, Lund-Myhre 65 wt%/223 K and a gray term
+  of 5 % in the undisturbed epoch, 80 nm, 1.8, 72 wt%/213 K and 4 % after
+  Hunga (`reproduce/calibrate_background_fine_gray.py`, step `calbg`,
+  `outputs/ace_v52/background_fine_gray.json`). The earlier coarse sulfate
+  mode (1.5 µm, width 1.8, 18 % of the 525-nm extinction) is not physical as
+  sulfate; it stood for gray extinction on the ACE-FTS lines of sight. The
+  state vector has 45 parameters, six of them aerosol
+  (`A_sil, A_f, A_g, r_f, s_f, v_g`); `v_g` is a gray offset of the
+  visible/NIR channels only. The whole pipeline was rerun twice. Band with
+  the triplet 0.116 -> 0.105 Tg per shell, the 7.8-9.3 µm elements with the
+  triplet 0.165 -> 0.108 Tg, band alone 0.169 -> 0.130 Tg. The change of the
+  band value is the refitted correlation length of the discrepancy term
+  (0.14 -> 0.19 µm); with the earlier length it is 0.116 Tg. The ACE-FTS
+  null test gives 0.18 Tg per shell (unchanged) against 0.13 Tg for the
+  corresponding model. The ash positive control needs a second sulfate mode
+  in the background (with the nominal background a co-fitted silica
+  amplitude is not null). Other changes: App. D scaling 5.1 Tg/sqrt(N)
+  (0.51 Tg at 100 channels); null test by latitude 0.028, 0.017 and 0.032 Tg
+  (the vortex value was 0.018 Tg); calcite, dolomite and alumina in the
+  design band 0.27, 0.55 and 0.14 Tg. `reproduce/
+  plot_slant_od_landscape_paper.py` no longer reuses an archive computed for
+  another background, `fig4` runs after `closure` (both write the atlas
+  figure), and `closure_stability.py` allows 2000 function evaluations in the
+  refit. Candidate `rc17-round127`.
 
 ## Licence
 
@@ -309,8 +349,8 @@ by file in `data/THIRD_PARTY.md`, with the citations of `data/PROVENANCE.md`.
 
 The RC9 candidate `rc9-round80` adds the comparison/provenance corrections and
 stable chronological ordering of the quick persistence diagnostic. The scientific
-retrieval and its headline sensitivities are unchanged. The current release is `rc16-round126`, archived at Zenodo,
-https://doi.org/10.5281/zenodo.25682252 (the arXiv version of the paper cites `rc14-round118`,
+retrieval and its headline sensitivities are unchanged. The current candidate is `rc17-round127` (not yet deposited; the last archived release is `rc16-round126`,
+https://doi.org/10.5281/zenodo.25682252, the manuscript as first submitted to AMT; the arXiv version of the paper cites `rc14-round118`,
 https://doi.org/10.5281/zenodo.24723226; https://doi.org/10.5281/zenodo.24723225 resolves to the latest version); historical release notes above do not assert a new run of
 every heavy analysis.
 

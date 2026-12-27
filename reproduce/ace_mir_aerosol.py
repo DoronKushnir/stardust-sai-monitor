@@ -400,6 +400,25 @@ def _two_component_scans(d_st, lib_st, pair_names, c_anchor, c_grid):
 
 
 _ENSEMBLE_CACHE = None
+_FINE_LIB = {}
+
+
+def _fine_spectrum(r_nm, sigma, member):
+    """Spectrum of a fine sulfate mode on the canonical grid per unit 525-nm extinction, from the library of
+    reproduce/calibrate_background_fine_gray.py (members LM 65 wt%, 223 K for the quiet epoch and LM 72 wt%, 213 K for
+    the post-Hunga epoch)."""
+    import calibrate_background_fine_gray as K
+    if "lib" not in _FINE_LIB:
+        _FINE_LIB["lib"] = K.library()
+    return _FINE_LIB["lib"][member + "_spec"][K.MODES.index((int(r_nm), float(sigma)))]
+
+
+def _fine_modes():
+    from calibrated_background_thresholds import CAL_QUIET, CAL_POSTHT
+    return {"q": CAL_QUIET[0][:2] + ("Lt65T223",), "h": CAL_POSTHT[0][:2] + ("Lt72T213",)}
+
+
+_FINE_MODE = _fine_modes()
 
 
 def panel_e_ensemble():
@@ -494,16 +513,24 @@ def panel_e_ensemble():
             return A + (amps[0] * lib[rec["pair"][0] + "_spec"]
                         + amps[1] * lib[rec["pair"][1] + "_spec"])
 
-        lead_model = _model(best_cold, "con")
+        # round 127: the LEADING model is the calibrated background of
+        # reproduce/calibrate_background_fine_gray.py -- one fine sulfate
+        # mode at the matched GloSSAC anchor (member LM 65 wt%, 223 K) and a
+        # gray term, the mean of what the fine mode leaves on the strict
+        # bins.  The former leading fit (fine + coarse sulfate modes, the
+        # best anchor-constrained pair among the cold members) is kept in
+        # the archive as 'former_lead'.
+        r_f, s_f, mem_f = _FINE_MODE[key]
+        S_f = _fine_spectrum(r_f, s_f, mem_f)          # per unit 525-nm slant OD
+        gray = max(float(np.mean(d_st - anchor * S_f[st])), 0.0)
+        lead_model = A + anchor * S_f + gray
+        rms_lead = float(np.sqrt(np.mean((tau - lead_model)[st] ** 2)))
         # fine-mode share of the leading model's MIR signal (mean over
         # strict bins, and over the 8.74-um element bins): the constraint
         # is NOT absorbed by an MIR-invisible small-particle reservoir
         el = (grid >= BANDS["874"][0]) & (grid <= BANDS["874"][1])
-        parts = [a * lib[n + "_spec"]
-                 for n, a in zip(best_cold["pair"], best_cold["amps_con"])]
-        i_fine = int(np.argmax(
-            [float(n.split("_r")[1].split("s")[0]) < 500
-             for n in best_cold["pair"]]))
+        parts = [anchor * S_f, np.full(len(S_f), gray)]
+        i_fine = 0
         tot = parts[0] + parts[1]
         fine_share = float(np.mean(parts[i_fine][st]) / np.mean(tot[st]))
         fine_share_el = float(np.mean(parts[i_fine][st & el])
@@ -535,10 +562,13 @@ def panel_e_ensemble():
                            amps=(float(coef[0]), float(coef[1])),
                            rms=rms_can, ampsum=float(coef.sum()),
                            model=model_can),
-            lead=dict(pair=best_cold["pair"], amps=best_cold["amps_con"],
-                      rms=best_cold["rms_con"], model=lead_model,
+            lead=dict(pair=(f"{mem_f}_r{r_f:g}s{s_f:g}", "gray"), amps=(anchor, gray),
+                      amps_unit="slant optical depth (fine mode at 525 nm; gray term at every wavelength)",
+                      gray_od=gray, gray_over_anchor=gray / anchor,
+                      rms=rms_lead, model=lead_model,
                       fine_share=fine_share, fine_share_el=fine_share_el,
                       sulf874_el=sulf874),
+            former_lead=dict(pair=best_cold["pair"], amps=best_cold["amps_con"], rms=best_cold["rms_con"]),
             profile874=(h_prof, prof874),
             best_all=dict(pair=best_all["pair"],
                           amps=best_all["amps_con"],
@@ -563,11 +593,11 @@ def panel_e_ensemble():
               f"(amplitude sum {c_anchor:.3f} in BASE_COLUMN={base:.4f} "
               f"units; implied SAOD525 {c_anchor * ref['saod_ref']:.4f}; "
               f"20.5-km vs height-avg geometry ratio {geom_ratio:.3f})")
-        print(f"  LEAD (anchor-constrained, T<={COLD_TMAX:.0f}K): "
-              f"{best_cold['pair'][0]}+{best_cold['pair'][1]}, amps "
-              f"{best_cold['amps_con'][0]:.3f}/"
-              f"{best_cold['amps_con'][1]:.3f}, "
-              f"rms {best_cold['rms_con']:.5f} OD; fine-mode MIR share "
+        print(f"  LEAD (fine sulfate mode {r_f:g} nm, sigma {s_f:g} at the anchor + gray): "
+              f"gray {gray:.4f} OD ({gray / anchor:.3f} of the anchor), "
+              f"rms {rms_lead:.5f} OD; former lead (two sulfate modes) "
+              f"{best_cold['pair'][0]}+{best_cold['pair'][1]}, rms "
+              f"{best_cold['rms_con']:.5f} OD; sulfate share of the model "
               f"{fine_share:.2f} (strict mean) / {fine_share_el:.2f} "
               f"({SILICA_UM:g} um element)")
         print(f"  constrained best (all members): "
@@ -731,10 +761,13 @@ def main():
             c_anchor=e["c_anchor"], geom_ratio=e["geom_ratio"],
             implied_saod525=e["c_anchor"] * ens["saod_ref"],
             lead=dict(pair=list(e["lead"]["pair"]),
-                      amps=list(e["lead"]["amps"]),
+                      amps=list(e["lead"]["amps"]), amps_unit=e["lead"]["amps_unit"],
+                      gray_od=e["lead"]["gray_od"], gray_over_anchor=e["lead"]["gray_over_anchor"],
                       rms=e["lead"]["rms"],
                       fine_share=e["lead"]["fine_share"],
                       fine_share_el=e["lead"]["fine_share_el"]),
+            former_lead_two_sulfate_modes=dict(pair=list(e["former_lead"]["pair"]), amps=list(e["former_lead"]["amps"]),
+                                               rms=e["former_lead"]["rms"]),
             best_all_constrained=dict(pair=list(e["best_all"]["pair"]),
                                       amps=list(e["best_all"]["amps"]),
                                       rms=e["best_all"]["rms"]),

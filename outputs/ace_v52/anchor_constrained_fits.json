@@ -14,6 +14,22 @@
   "implied_saod525": 0.0043966106397832945,
   "lead": {
    "pair": [
+    "Lt65T223_r60s1.8",
+    "gray"
+   ],
+   "amps": [
+    0.2057093331612046,
+    0.04116477699515951
+   ],
+   "amps_unit": "slant optical depth (fine mode at 525 nm; gray term at every wavelength)",
+   "gray_od": 0.04116477699515951,
+   "gray_over_anchor": 0.20011137250102617,
+   "rms": 0.002770524729107691,
+   "fine_share": 0.29719434560312424,
+   "fine_share_el": 0.41431810565100646
+  },
+  "former_lead_two_sulfate_modes": {
+   "pair": [
     "Lt65T223_r1500s1.8",
     "Lt65T223_r60s1.6"
    ],
@@ -21,9 +37,7 @@
     0.08048328934656439,
     0.36938971245066615
    ],
-   "rms": 0.0034863929831095678,
-   "fine_share": 0.33474165170683046,
-   "fine_share_el": 0.4484936572056449
+   "rms": 0.0034863929831095678
   },
   "best_all_constrained": {
    "pair": [
@@ -191,6 +205,22 @@
   "implied_saod525": 0.009680790034501324,
   "lead": {
    "pair": [
+    "Lt72T213_r80s1.8",
+    "gray"
+   ],
+   "amps": [
+    0.4529463774779606,
+    0.019992567840750944
+   ],
+   "amps_unit": "slant optical depth (fine mode at 525 nm; gray term at every wavelength)",
+   "gray_od": 0.019992567840750944,
+   "gray_over_anchor": 0.04413892865656871,
+   "rms": 0.002501164127185153,
+   "fine_share": 0.6353129889700668,
+   "fine_share_el": 0.7491112300004819
+  },
+  "former_lead_two_sulfate_modes": {
+   "pair": [
     "Lt72T213_r100s1.5",
     "Lt72T213_r1500s1.8"
    ],
@@ -198,9 +228,7 @@
     0.9471246727902585,
     0.043439748171176906
    ],
-   "rms": 0.0028930836079815174,
-   "fine_share": 0.6176019309923758,
-   "fine_share_el": 0.7260185361736947
+   "rms": 0.0028930836079815174
   },
   "best_all_constrained": {
    "pair": [

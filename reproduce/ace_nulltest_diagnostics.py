@@ -67,8 +67,7 @@ RCONDS_F = [1e-6, 1e-8, 1e-10, 1e-12, 1e-14]      # on the normal matrix F
 NAMES_FULL = F.VARIANTS["full"]
 ISIL = len(NAMES_FULL) - 1
 # admissible PSD ranges for the iterated step (nm, sigma)
-ADMISSIBLE = {"fine": ((30.0, 150.0), (1.3, 2.0)),
-              "coarse": ((800.0, 3000.0), (1.4, 2.2))}
+ADMISSIBLE = {"fine": ((30.0, 150.0), (1.3, 2.2))}
 # the nonlinear-background cases of part 4: (member, comps)
 CASES = {
     "postHT_LM72T213": ("LM72T213", CAL_POSTHT),
@@ -76,10 +75,10 @@ CASES = {
                                    CAL_QUIET[1]]),
     "quiet_rf_x1.4": ("LM65T223", [(1.4 * CAL_QUIET[0][0],) + CAL_QUIET[0][1:],
                                    CAL_QUIET[1]]),
-    "quiet_rc_x0.7": ("LM65T223", [CAL_QUIET[0],
-                                   (0.7 * CAL_QUIET[1][0],) + CAL_QUIET[1][1:]]),
-    "quiet_rc_x1.4": ("LM65T223", [CAL_QUIET[0],
-                                   (1.4 * CAL_QUIET[1][0],) + CAL_QUIET[1][1:]]),
+    # round 127: the fine-mode width, and the neighboring point of the calibration valley
+    "quiet_sf_x0.9": ("LM65T223", [(CAL_QUIET[0][0], 0.9 * CAL_QUIET[0][1], CAL_QUIET[0][2]), CAL_QUIET[1]]),
+    "quiet_sf_x1.1": ("LM65T223", [(CAL_QUIET[0][0], 1.1 * CAL_QUIET[0][1], CAL_QUIET[0][2]), CAL_QUIET[1]]),
+    "valley_50_1.9": ("LM65T223", [(50.0, 1.9, CAL_QUIET[0][2]), CAL_QUIET[1]]),
 }
 
 
@@ -104,18 +103,12 @@ def build_basis_case(args):
     def prof(layer):
         return layer.extinction_profile_m1(wl_m)
 
-    def jac(i):
-        r0, s0, _ = comps[i]
-        dr, ds = F.FD * r0, F.FD * s0
-        jr = (prof(bg.column(i, dr=+dr)) - prof(bg.column(i, dr=-dr))) / (2 * dr)
-        js = (prof(bg.column(i, ds=+ds)) - prof(bg.column(i, ds=-ds))) / (2 * ds)
-        return jr, js
-
-    jrf, jsf = jac(0)
-    jrc, jsc = jac(1)
+    r0, s0, _ = comps[0]
+    dr, ds = F.FD * r0, F.FD * s0
+    jrf = (prof(bg.column(0, dr=+dr)) - prof(bg.column(0, dr=-dr))) / (2 * dr)
+    jsf = (prof(bg.column(0, ds=+ds)) - prof(bg.column(0, ds=-ds))) / (2 * ds)
     C = np.array(tangent_to_slant_paths(F.H_GRID_KM * 1e3, ALT))
-    bases = dict(f=C @ prof(bg.column(0)), c=C @ prof(bg.column(1)),
-                 jrf=C @ jrf, jsf=C @ jsf, jrc=C @ jrc, jsc=C @ jsc)
+    bases = dict(f=C @ prof(bg.column(0)), jrf=C @ jrf, jsf=C @ jsf)
     np.savez(path, nu=nu_grid, h_km=F.H_GRID_KM, member=member,
              comps=np.array(comps, float), **bases)
     return case
@@ -123,7 +116,7 @@ def build_basis_case(args):
 
 def load_case_basis(path, sil):
     d = np.load(path)
-    b = {k: d[k] for k in ("f", "c", "jrf", "jsf", "jrc", "jsc")}
+    b = {k: d[k] for k in ("f", "jrf", "jsf")}
     b["sil"] = sil
     return b
 
@@ -270,8 +263,7 @@ def main():
         svd_full.append(sv)
         # implied PSD shifts (for the iterated step of part 4)
         with np.errstate(divide="ignore", invalid="ignore"):
-            rec["dr_f_nm"] = float(th[2] / th[0]); rec["ds_f"] = float(th[3] / th[0])
-            rec["dr_c_nm"] = float(th[4] / th[1]); rec["ds_c"] = float(th[5] / th[1])
+            rec["dr_f_nm"] = float(th[1] / th[0]); rec["ds_f"] = float(th[2] / th[0])
         rec["theta_full"] = th.tolist()
         # win2 mask bookkeeping
         okw = np.isfinite(tau) & in_win
@@ -301,9 +293,8 @@ def main():
         M, sM, chi2 = col(f"M_{tag}"), col(f"sM_{tag}"), col(f"chi2_{tag}")
         med = float(np.median(M))
         rows[tag] = dict(
-            mask=mask_txt, n_params=(6 if tag == "std" else 8),
-            params=("A_f, A_c, dr_f, ds_f, M_sil, const" if tag == "std" else
-                    "A_f, A_c, dr_f, ds_f, dr_c, ds_c, M_sil, const"),
+            mask=mask_txt, n_params=5,
+            params="A_f, dr_f, ds_f, M_sil, const",
             weighting=("design per-element floors (window_floors_m1 x OD_PER_M1)"
                        if tag == "win01" else "constant 8e-3 OD per 2-cm^-1 bin"),
             clipping=("none" if tag == "win01" else
@@ -426,10 +417,10 @@ def main():
     # ---- part 4: nonlinear backgrounds ------------------------------------
     # iterated step: median implied PSD shift over the 101, clipped
     it = {}
-    for mode, i in (("fine", 0), ("coarse", 1)):
+    for mode, i in (("fine", 0),):
         r0, s0, frac = CAL_QUIET[i]
-        dr = col("dr_f_nm" if mode == "fine" else "dr_c_nm")
-        ds = col("ds_f" if mode == "fine" else "ds_c")
+        dr = col("dr_f_nm")
+        ds = col("ds_f")
         (rlo, rhi), (slo, shi) = ADMISSIBLE[mode]
         r_imp, s_imp = float(np.median(r0 + dr)), float(np.median(s0 + ds))
         it[mode] = dict(r0_nm=r0, s0=s0, median_implied_r_nm=r_imp,
@@ -439,11 +430,10 @@ def main():
                         r_used_nm=float(np.clip(r_imp, rlo, rhi)),
                         sigma_used=float(np.clip(s_imp, slo, shi)),
                         admissible_r_nm=[rlo, rhi], admissible_sigma=[slo, shi])
-    comps_it = [(it["fine"]["r_used_nm"], it["fine"]["sigma_used"], CAL_QUIET[0][2]),
-                (it["coarse"]["r_used_nm"], it["coarse"]["sigma_used"], CAL_QUIET[1][2])]
+    comps_it = [(it["fine"]["r_used_nm"], it["fine"]["sigma_used"], CAL_QUIET[0][2]), CAL_QUIET[1]]
     cases = dict(CASES)
     cases["iterated_median_psd"] = ("LM65T223", comps_it)
-    jobs = [(c, m, [tuple(map(float, x)) for x in comps], nu,
+    jobs = [(c, m, comps, nu,
              str(OUTDIR / f"basis_diag_{c}.npz")) for c, (m, comps) in cases.items()]
     todo = [j for j in jobs if not Path(j[4]).exists()]
     if todo:

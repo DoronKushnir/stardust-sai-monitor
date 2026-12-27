@@ -1,38 +1,38 @@
 \begin{table*}[t]
 \centering
-\caption{Forward-model inputs at $z=20$~km for the calibrated two-component background (Sect.~\ref{sec:calibrated_background}), giving fine-mode, coarse-mode, and total sulfate extinction, per-Tg silica extinction, and the adopted errors. Here $s_k=s_k^\mathrm{f}+s_k^\mathrm{c}$ is the total sulfate extinction and $\sigma_k$ its adopted measurement error; $t_k$ is silica extinction per Tg at wavelength $\lambda_k$. The visible/NIR errors are the measured fractional uncertainties applied to the total, bounded below by the $\mathrm{SNR}=2000$ floor; the $8800$-nm row gives the extinctions of the single $0.1$-$\mu$m element at the reststrahlen peak for reference; the threshold analysis of Sect.~\ref{sec:solution_threshold} uses the resolved-band elements and their errors (Table~\ref{tab:error_budget}, Appendix~\ref{app:tracegas_measured}). The last column is the silica-to-total-sulfate extinction ratio; its non-monotonic arc across the visible/NIR ($\approx1.4\to2.6\to1.2$) arises because the coarse mode grays the background toward the red, and is the spectral contrast of Sect.~\ref{sec:problem_degeneracy}, largely reabsorbed once the component amplitudes and PSD are left free. All entries except $\lambda_k$ are rounded model results.}
+\caption{Forward-model inputs at $z=20$~km for the calibrated background (Sect.~\ref{sec:calibrated_background}), giving the sulfate-mode, gray, and total background extinction, per-Tg silica extinction, and the adopted errors. Here $s_k=s_k^\mathrm{f}+g$ is the total background extinction and $\sigma_k$ its adopted measurement error; $t_k$ is silica extinction per Tg at wavelength $\lambda_k$. The visible/NIR errors are the measured fractional uncertainties applied to the total, bounded below by the $\mathrm{SNR}=2000$ floor; the $8800$-nm row gives the extinctions of the single $0.1$-$\mu$m element at the reststrahlen peak for reference; the threshold analysis of Sect.~\ref{sec:solution_threshold} uses the resolved-band elements and their errors (Table~\ref{tab:error_budget}, Appendix~\ref{app:tracegas_measured}). The last column is the silica-to-background extinction ratio. Its arc across the visible/NIR ($\approx1.5\to2.7\to2.3$) is the spectral contrast of Sect.~\ref{sec:problem_degeneracy}, largely reabsorbed once the component amplitudes and PSD are left free. All entries except $\lambda_k$ are rounded model results.}
 \label{tab:input}
 \begin{tabular}{rcccccc}
 \toprule
 $\lambda_k$ (nm) &
 $s_k^\text{f}$ [m$^{-1}$] &
-$s_k^\text{c}$ [m$^{-1}$] &
+$g$ [m$^{-1}$] &
 $s_k$ [m$^{-1}$] &
 $t_k$ [m$^{-1}$/Tg] &
 $\sigma_k$ [m$^{-1}$] &
 $\chi_k \equiv t_k / s_k$[Tg$^{-1}$] \\
 \midrule
-448  & $5.374\!\times\!10^{-7}$ & $8.061\!\times\!10^{-8}$
-     & $6.180\!\times\!10^{-7}$ & $8.797\!\times\!10^{-7}$
-     & $2.472\!\times\!10^{-8}$ & $1.423$ \\
-756  & $1.408\!\times\!10^{-7}$ & $8.376\!\times\!10^{-8}$
-     & $2.245\!\times\!10^{-7}$ & $5.799\!\times\!10^{-7}$
-     & $7.185\!\times\!10^{-9}$ & $2.583$ \\
-869  & $9.259\!\times\!10^{-8}$ & $8.489\!\times\!10^{-8}$
-     & $1.775\!\times\!10^{-7}$ & $4.692\!\times\!10^{-7}$
-     & $7.099\!\times\!10^{-9}$ & $2.644$ \\
-1021 & $5.505\!\times\!10^{-8}$ & $8.642\!\times\!10^{-8}$
-     & $1.415\!\times\!10^{-7}$ & $3.535\!\times\!10^{-7}$
-     & $6.366\!\times\!10^{-9}$ & $2.499$ \\
-1250 & $2.719\!\times\!10^{-8}$ & $8.911\!\times\!10^{-8}$
-     & $1.163\!\times\!10^{-7}$ & $2.226\!\times\!10^{-7}$
-     & $7.327\!\times\!10^{-9}$ & $1.914$ \\
-1544 & $1.248\!\times\!10^{-8}$ & $9.277\!\times\!10^{-8}$
-     & $1.053\!\times\!10^{-7}$ & $1.252\!\times\!10^{-7}$
-     & $9.262\!\times\!10^{-9}$ & $1.190$ \\
-8800 & $7.440\!\times\!10^{-8}$ & $9.155\!\times\!10^{-8}$
-     & $1.660\!\times\!10^{-7}$ & $6.274\!\times\!10^{-7}$
-     & -- & $3.781$ \\
+448  & $5.835\!\times\!10^{-7}$ & $2.277\!\times\!10^{-8}$
+     & $6.063\!\times\!10^{-7}$ & $8.797\!\times\!10^{-7}$
+     & $2.425\!\times\!10^{-8}$ & $1.451$ \\
+756  & $2.242\!\times\!10^{-7}$ & $2.277\!\times\!10^{-8}$
+     & $2.470\!\times\!10^{-7}$ & $5.799\!\times\!10^{-7}$
+     & $7.903\!\times\!10^{-9}$ & $2.348$ \\
+869  & $1.631\!\times\!10^{-7}$ & $2.277\!\times\!10^{-8}$
+     & $1.859\!\times\!10^{-7}$ & $4.692\!\times\!10^{-7}$
+     & $7.434\!\times\!10^{-9}$ & $2.525$ \\
+1021 & $1.087\!\times\!10^{-7}$ & $2.277\!\times\!10^{-8}$
+     & $1.315\!\times\!10^{-7}$ & $3.535\!\times\!10^{-7}$
+     & $5.918\!\times\!10^{-9}$ & $2.688$ \\
+1250 & $6.171\!\times\!10^{-8}$ & $2.277\!\times\!10^{-8}$
+     & $8.448\!\times\!10^{-8}$ & $2.226\!\times\!10^{-7}$
+     & $5.322\!\times\!10^{-9}$ & $2.635$ \\
+1544 & $3.229\!\times\!10^{-8}$ & $2.277\!\times\!10^{-8}$
+     & $5.505\!\times\!10^{-8}$ & $1.252\!\times\!10^{-7}$
+     & $4.845\!\times\!10^{-9}$ & $2.275$ \\
+8800 & $6.466\!\times\!10^{-8}$ & $2.277\!\times\!10^{-8}$
+     & $8.743\!\times\!10^{-8}$ & $6.274\!\times\!10^{-7}$
+     & -- & $7.176$ \\
 \bottomrule
 \end{tabular}
 

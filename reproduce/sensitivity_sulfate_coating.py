@@ -9,7 +9,7 @@ Answer by computation: the injected silica particles are given a concentric
 sulfuric-acid shell (the calibrated background's own laboratory member,
 65 wt% / 223 K) and the marginalized 3-sigma threshold of the paper-1
 baseline (heritage triplet + the 7.8-13 um band at 0.1 um, or its 7.8-9.3 um
-window; full 7-parameter background fit; z = 20 km) is recomputed with the
+window; full background fit; z = 20 km) is recomputed with the
 coated-particle spectrum in place of the bare-silica spectrum.  The sulfate
 mass carried on the silica is scanned as a fraction MU of the silica mass
 (MU = 0 is the baseline).  The threshold is still quoted per Tg of SILICA.
@@ -178,9 +178,9 @@ def main():
                        thr["band01_floors_m1"])]
     cq = thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]
     ref = {"window 7.8-9.3 @0.1": cq["window 7.8-9.3 @0.1: measured floors"][
-               "full 7-param"]["triplet + window"]["mmin_tg"],
+               "full fit"]["triplet + window"]["mmin_tg"],
            "band 8-13 @0.1": cq["band 8-13 @0.1: measured floors"][
-               "full 7-param"]["triplet + band01"]["mmin_tg"]}
+               "full fit"]["triplet + band01"]["mmin_tg"]}
     ri65, wt65, T65 = member_ri("LM65T223")
     ri_kp = SilicaRefractiveIndex("data/optics/SiO2_KitamuraPopova.yml")
     base = create_silica_sai_layer(ALT, 1.0, refractive_index=ri_kp,

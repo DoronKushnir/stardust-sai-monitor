@@ -44,8 +44,8 @@ def main():
     sets = [ElementSet("window 7.8-9.3 @0.1", thr["window_elements_um"], 0.10, thr["window_floors_m1"]),
             ElementSet("band 8-13 @0.1", thr["band01_elements_um"], 0.10, thr["band01_floors_m1"])]
     cq = thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]
-    ref = {"window 7.8-9.3 @0.1": cq["window 7.8-9.3 @0.1: measured floors"]["full 7-param"]["triplet + window"]["mmin_tg"],
-           "band 8-13 @0.1": cq["band 8-13 @0.1: measured floors"]["full 7-param"]["triplet + band01"]["mmin_tg"]}
+    ref = {"window 7.8-9.3 @0.1": cq["window 7.8-9.3 @0.1: measured floors"]["full fit"]["triplet + window"]["mmin_tg"],
+           "band 8-13 @0.1": cq["band 8-13 @0.1: measured floors"]["full fit"]["triplet + band01"]["mmin_tg"]}
     ri65, wt65, T65 = member_ri("LM65T223")
     ri_sil = SilicaRefractiveIndex("data/optics/SiO2_KitamuraPopova.yml")
     tabs = RayTables(CalciteRefractiveIndex)

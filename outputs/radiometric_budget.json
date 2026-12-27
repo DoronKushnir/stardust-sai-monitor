@@ -82,19 +82,19 @@
   "8.80": {
    "tau_gas_element": 1.173,
    "tau_gas_mean": 1.196,
-   "tau_total_element": 1.258,
+   "tau_total_element": 1.218,
    "n_grid": 11
   },
   "11.40": {
    "tau_gas_element": 0.2579,
    "tau_gas_mean": 0.2585,
-   "tau_total_element": 0.3174,
+   "tau_total_element": 0.2815,
    "n_grid": 11
   },
   "20.40": {
    "tau_gas_element": 0.08608,
    "tau_gas_mean": 0.0899,
-   "tau_total_element": 0.1217,
+   "tau_total_element": 0.1042,
    "n_grid": 11
   },
   "window_elements_tau_gas": {
@@ -350,8 +350,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 8.8,
-      "tau_atm": 1.258,
-      "T": 0.2842,
+      "tau_atm": 1.218,
+      "T": 0.2958,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.4683,
@@ -364,14 +364,14 @@
      },
      "signal": {
       "P_element_TOA_W": 2.113e-06,
-      "P_element_atm_W": 6.007e-07,
+      "P_element_atm_W": 6.252e-07,
       "P_pixel_TOA_W": 9.468e-09,
-      "P_pixel_atm_W": 2.691e-09,
+      "P_pixel_atm_W": 2.801e-09,
       "P_bkg_pixel_W": 2.656e-11,
       "P_bkg_element_W": 5.929e-09,
-      "bkg_over_signal_pixel_atm": 0.00987,
+      "bkg_over_signal_pixel_atm": 0.009483,
       "photons_TOA_per_sample": 37450000000000.0,
-      "photons_atm_per_sample": 10640000000000.0,
+      "photons_atm_per_sample": 11080000000000.0,
       "photons_bkg_per_sample": 105100000000.0
      },
      "noise": {
@@ -380,28 +380,28 @@
       "sigma_det_per_sample_W": 2.54e-11,
       "snr_shot_TOA": 6111000.0,
       "snr_nep_TOA": 83210.0,
-      "snr_shot_atm": 3247000.0,
-      "snr_nep_atm": 23650.0
+      "snr_shot_atm": 3313000.0,
+      "snr_nep_atm": 24620.0
      },
      "result": {
       "SNR_single_TOA": 83200.0,
-      "SNR_single_atm": 23650.0,
+      "SNR_single_atm": 24610.0,
       "SNR_reference_100samples": 832000.0,
-      "sigmaT_over_T": 4.23e-05,
-      "SNR_T_ratio": 23640.0,
+      "sigmaT_over_T": 4.064e-05,
+      "SNR_T_ratio": 24600.0,
       "SNR_net_with_cap2000": 1993.0,
-      "sigma_alpha_random_m1": 2.908e-10,
-      "sigma_alpha_net_m1": 3.449e-09,
+      "sigma_alpha_random_m1": 2.794e-10,
+      "sigma_alpha_net_m1": 3.448e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.692e-08,
-      "floor_ratio_random": 0.01718
+      "floor_ratio_random": 0.01651
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 8.8,
-      "tau_atm": 1.258,
-      "T": 0.2842,
+      "tau_atm": 1.218,
+      "T": 0.2958,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.4683,
@@ -414,14 +414,14 @@
      },
      "signal": {
       "P_element_TOA_W": 2.113e-06,
-      "P_element_atm_W": 6.007e-07,
+      "P_element_atm_W": 6.252e-07,
       "P_pixel_TOA_W": 9.468e-09,
-      "P_pixel_atm_W": 2.691e-09,
+      "P_pixel_atm_W": 2.801e-09,
       "P_bkg_pixel_W": 2.656e-11,
       "P_bkg_element_W": 5.929e-09,
-      "bkg_over_signal_pixel_atm": 0.00987,
+      "bkg_over_signal_pixel_atm": 0.009483,
       "photons_TOA_per_sample": 12480000000000.0,
-      "photons_atm_per_sample": 3548000000000.0,
+      "photons_atm_per_sample": 3693000000000.0,
       "photons_bkg_per_sample": 35020000000.0
      },
      "noise": {
@@ -430,21 +430,21 @@
       "sigma_det_per_sample_W": 4.399e-11,
       "snr_shot_TOA": 3528000.0,
       "snr_nep_TOA": 48040.0,
-      "snr_shot_atm": 1874000.0,
-      "snr_nep_atm": 13650.0
+      "snr_shot_atm": 1913000.0,
+      "snr_nep_atm": 14210.0
      },
      "result": {
       "SNR_single_TOA": 48040.0,
-      "SNR_single_atm": 13650.0,
+      "SNR_single_atm": 14210.0,
       "SNR_reference_100samples": 480400.0,
-      "sigmaT_over_T": 7.327e-05,
-      "SNR_T_ratio": 13650.0,
-      "SNR_net_with_cap2000": 1979.0,
-      "sigma_alpha_random_m1": 5.036e-10,
-      "sigma_alpha_net_m1": 3.473e-09,
+      "sigmaT_over_T": 7.04e-05,
+      "SNR_T_ratio": 14210.0,
+      "SNR_net_with_cap2000": 1980.0,
+      "sigma_alpha_random_m1": 4.839e-10,
+      "sigma_alpha_net_m1": 3.471e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.692e-08,
-      "floor_ratio_random": 0.02976
+      "floor_ratio_random": 0.0286
      }
     }
    },
@@ -452,8 +452,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 8.8,
-      "tau_atm": 1.258,
-      "T": 0.2842,
+      "tau_atm": 1.218,
+      "T": 0.2958,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.4683,
@@ -466,14 +466,14 @@
      },
      "signal": {
       "P_element_TOA_W": 2.113e-06,
-      "P_element_atm_W": 6.007e-07,
+      "P_element_atm_W": 6.252e-07,
       "P_pixel_TOA_W": 9.468e-09,
-      "P_pixel_atm_W": 2.691e-09,
+      "P_pixel_atm_W": 2.801e-09,
       "P_bkg_pixel_W": 2.656e-11,
       "P_bkg_element_W": 5.929e-09,
-      "bkg_over_signal_pixel_atm": 0.00987,
+      "bkg_over_signal_pixel_atm": 0.009483,
       "photons_TOA_per_sample": 37450000000000.0,
-      "photons_atm_per_sample": 10640000000000.0,
+      "photons_atm_per_sample": 11080000000000.0,
       "photons_bkg_per_sample": 105100000000.0
      },
      "noise": {
@@ -482,28 +482,28 @@
       "sigma_det_per_sample_W": 1.494e-10,
       "snr_shot_TOA": 6111000.0,
       "snr_nep_TOA": 14150.0,
-      "snr_shot_atm": 3247000.0,
-      "snr_nep_atm": 4021.0
+      "snr_shot_atm": 3313000.0,
+      "snr_nep_atm": 4185.0
      },
      "result": {
       "SNR_single_TOA": 14150.0,
-      "SNR_single_atm": 4021.0,
+      "SNR_single_atm": 4185.0,
       "SNR_reference_100samples": 141500.0,
-      "sigmaT_over_T": 0.0002488,
-      "SNR_T_ratio": 4019.0,
-      "SNR_net_with_cap2000": 1791.0,
-      "sigma_alpha_random_m1": 1.71e-09,
-      "sigma_alpha_net_m1": 3.839e-09,
+      "sigmaT_over_T": 0.0002391,
+      "SNR_T_ratio": 4183.0,
+      "SNR_net_with_cap2000": 1804.0,
+      "sigma_alpha_random_m1": 1.643e-09,
+      "sigma_alpha_net_m1": 3.809e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.692e-08,
-      "floor_ratio_random": 0.1011
+      "floor_ratio_random": 0.09712
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 8.8,
-      "tau_atm": 1.258,
-      "T": 0.2842,
+      "tau_atm": 1.218,
+      "T": 0.2958,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.4683,
@@ -516,14 +516,14 @@
      },
      "signal": {
       "P_element_TOA_W": 2.113e-06,
-      "P_element_atm_W": 6.007e-07,
+      "P_element_atm_W": 6.252e-07,
       "P_pixel_TOA_W": 9.468e-09,
-      "P_pixel_atm_W": 2.691e-09,
+      "P_pixel_atm_W": 2.801e-09,
       "P_bkg_pixel_W": 2.656e-11,
       "P_bkg_element_W": 5.929e-09,
-      "bkg_over_signal_pixel_atm": 0.00987,
+      "bkg_over_signal_pixel_atm": 0.009483,
       "photons_TOA_per_sample": 12480000000000.0,
-      "photons_atm_per_sample": 3548000000000.0,
+      "photons_atm_per_sample": 3693000000000.0,
       "photons_bkg_per_sample": 35020000000.0
      },
      "noise": {
@@ -532,21 +532,21 @@
       "sigma_det_per_sample_W": 2.588e-10,
       "snr_shot_TOA": 3528000.0,
       "snr_nep_TOA": 8167.0,
-      "snr_shot_atm": 1874000.0,
-      "snr_nep_atm": 2321.0
+      "snr_shot_atm": 1913000.0,
+      "snr_nep_atm": 2416.0
      },
      "result": {
       "SNR_single_TOA": 8167.0,
-      "SNR_single_atm": 2321.0,
+      "SNR_single_atm": 2416.0,
       "SNR_reference_100samples": 81670.0,
-      "sigmaT_over_T": 0.000431,
-      "SNR_T_ratio": 2320.0,
-      "SNR_net_with_cap2000": 1515.0,
-      "sigma_alpha_random_m1": 2.962e-09,
-      "sigma_alpha_net_m1": 4.537e-09,
+      "sigmaT_over_T": 0.0004141,
+      "SNR_T_ratio": 2415.0,
+      "SNR_net_with_cap2000": 1540.0,
+      "sigma_alpha_random_m1": 2.846e-09,
+      "sigma_alpha_net_m1": 4.462e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.692e-08,
-      "floor_ratio_random": 0.1751
+      "floor_ratio_random": 0.1682
      }
     }
    },
@@ -554,8 +554,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 8.8,
-      "tau_atm": 1.258,
-      "T": 0.2842,
+      "tau_atm": 1.218,
+      "T": 0.2958,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.4683,
@@ -568,14 +568,14 @@
      },
      "signal": {
       "P_element_TOA_W": 2.113e-06,
-      "P_element_atm_W": 6.007e-07,
+      "P_element_atm_W": 6.252e-07,
       "P_pixel_TOA_W": 9.468e-09,
-      "P_pixel_atm_W": 2.691e-09,
+      "P_pixel_atm_W": 2.801e-09,
       "P_bkg_pixel_W": 2.656e-11,
       "P_bkg_element_W": 5.929e-09,
-      "bkg_over_signal_pixel_atm": 0.00987,
+      "bkg_over_signal_pixel_atm": 0.009483,
       "photons_TOA_per_sample": 37450000000000.0,
-      "photons_atm_per_sample": 10640000000000.0,
+      "photons_atm_per_sample": 11080000000000.0,
       "photons_bkg_per_sample": 105100000000.0
      },
      "noise": {
@@ -584,28 +584,28 @@
       "sigma_det_per_sample_W": 1.401e-12,
       "snr_shot_TOA": 6111000.0,
       "snr_nep_TOA": 1508000.0,
-      "snr_shot_atm": 3247000.0,
-      "snr_nep_atm": 428700.0
+      "snr_shot_atm": 3313000.0,
+      "snr_nep_atm": 446200.0
      },
      "result": {
       "SNR_single_TOA": 1464000.0,
-      "SNR_single_atm": 425000.0,
+      "SNR_single_atm": 442200.0,
       "SNR_reference_100samples": 14640000.0,
-      "sigmaT_over_T": 2.354e-06,
-      "SNR_T_ratio": 424800.0,
+      "sigmaT_over_T": 2.263e-06,
+      "SNR_T_ratio": 442000.0,
       "SNR_net_with_cap2000": 2000.0,
-      "sigma_alpha_random_m1": 1.618e-11,
+      "sigma_alpha_random_m1": 1.555e-11,
       "sigma_alpha_net_m1": 3.437e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.692e-08,
-      "floor_ratio_random": 0.0009563
+      "floor_ratio_random": 0.0009192
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 8.8,
-      "tau_atm": 1.258,
-      "T": 0.2842,
+      "tau_atm": 1.218,
+      "T": 0.2958,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.4683,
@@ -618,14 +618,14 @@
      },
      "signal": {
       "P_element_TOA_W": 2.113e-06,
-      "P_element_atm_W": 6.007e-07,
+      "P_element_atm_W": 6.252e-07,
       "P_pixel_TOA_W": 9.468e-09,
-      "P_pixel_atm_W": 2.691e-09,
+      "P_pixel_atm_W": 2.801e-09,
       "P_bkg_pixel_W": 2.656e-11,
       "P_bkg_element_W": 5.929e-09,
-      "bkg_over_signal_pixel_atm": 0.00987,
+      "bkg_over_signal_pixel_atm": 0.009483,
       "photons_TOA_per_sample": 12480000000000.0,
-      "photons_atm_per_sample": 3548000000000.0,
+      "photons_atm_per_sample": 3693000000000.0,
       "photons_bkg_per_sample": 35020000000.0
      },
      "noise": {
@@ -634,21 +634,21 @@
       "sigma_det_per_sample_W": 2.427e-12,
       "snr_shot_TOA": 3528000.0,
       "snr_nep_TOA": 870800.0,
-      "snr_shot_atm": 1874000.0,
-      "snr_nep_atm": 247500.0
+      "snr_shot_atm": 1913000.0,
+      "snr_nep_atm": 257600.0
      },
      "result": {
       "SNR_single_TOA": 845400.0,
-      "SNR_single_atm": 245400.0,
+      "SNR_single_atm": 255300.0,
       "SNR_reference_100samples": 8454000.0,
-      "sigmaT_over_T": 4.077e-06,
-      "SNR_T_ratio": 245300.0,
+      "sigmaT_over_T": 3.919e-06,
+      "SNR_T_ratio": 255200.0,
       "SNR_net_with_cap2000": 2000.0,
-      "sigma_alpha_random_m1": 2.803e-11,
+      "sigma_alpha_random_m1": 2.694e-11,
       "sigma_alpha_net_m1": 3.437e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.692e-08,
-      "floor_ratio_random": 0.001656
+      "floor_ratio_random": 0.001592
      }
     }
    },
@@ -656,8 +656,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 8.8,
-      "tau_atm": 1.258,
-      "T": 0.2842,
+      "tau_atm": 1.218,
+      "T": 0.2958,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.4683,
@@ -670,14 +670,14 @@
      },
      "signal": {
       "P_element_TOA_W": 2.113e-06,
-      "P_element_atm_W": 6.007e-07,
+      "P_element_atm_W": 6.252e-07,
       "P_pixel_TOA_W": 9.468e-09,
-      "P_pixel_atm_W": 2.691e-09,
+      "P_pixel_atm_W": 2.801e-09,
       "P_bkg_pixel_W": 2.656e-11,
       "P_bkg_element_W": 5.929e-09,
-      "bkg_over_signal_pixel_atm": 0.00987,
+      "bkg_over_signal_pixel_atm": 0.009483,
       "photons_TOA_per_sample": 37450000000000.0,
-      "photons_atm_per_sample": 10640000000000.0,
+      "photons_atm_per_sample": 11080000000000.0,
       "photons_bkg_per_sample": 105100000000.0
      },
      "noise": {
@@ -686,28 +686,28 @@
       "sigma_det_per_sample_W": 3.175e-11,
       "snr_shot_TOA": 6111000.0,
       "snr_nep_TOA": 66570.0,
-      "snr_shot_atm": 3247000.0,
-      "snr_nep_atm": 18920.0
+      "snr_shot_atm": 3313000.0,
+      "snr_nep_atm": 19690.0
      },
      "result": {
       "SNR_single_TOA": 66560.0,
-      "SNR_single_atm": 18920.0,
+      "SNR_single_atm": 19690.0,
       "SNR_reference_100samples": 665600.0,
-      "sigmaT_over_T": 5.288e-05,
-      "SNR_T_ratio": 18910.0,
-      "SNR_net_with_cap2000": 1989.0,
-      "sigma_alpha_random_m1": 3.634e-10,
-      "sigma_alpha_net_m1": 3.456e-09,
+      "sigmaT_over_T": 5.08e-05,
+      "SNR_T_ratio": 19680.0,
+      "SNR_net_with_cap2000": 1990.0,
+      "sigma_alpha_random_m1": 3.492e-10,
+      "sigma_alpha_net_m1": 3.454e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.692e-08,
-      "floor_ratio_random": 0.02148
+      "floor_ratio_random": 0.02064
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 8.8,
-      "tau_atm": 1.258,
-      "T": 0.2842,
+      "tau_atm": 1.218,
+      "T": 0.2958,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.4683,
@@ -720,14 +720,14 @@
      },
      "signal": {
       "P_element_TOA_W": 2.113e-06,
-      "P_element_atm_W": 6.007e-07,
+      "P_element_atm_W": 6.252e-07,
       "P_pixel_TOA_W": 9.468e-09,
-      "P_pixel_atm_W": 2.691e-09,
+      "P_pixel_atm_W": 2.801e-09,
       "P_bkg_pixel_W": 2.656e-11,
       "P_bkg_element_W": 5.929e-09,
-      "bkg_over_signal_pixel_atm": 0.00987,
+      "bkg_over_signal_pixel_atm": 0.009483,
       "photons_TOA_per_sample": 12480000000000.0,
-      "photons_atm_per_sample": 3548000000000.0,
+      "photons_atm_per_sample": 3693000000000.0,
       "photons_bkg_per_sample": 35020000000.0
      },
      "noise": {
@@ -736,21 +736,21 @@
       "sigma_det_per_sample_W": 5.499e-11,
       "snr_shot_TOA": 3528000.0,
       "snr_nep_TOA": 38430.0,
-      "snr_shot_atm": 1874000.0,
-      "snr_nep_atm": 10920.0
+      "snr_shot_atm": 1913000.0,
+      "snr_nep_atm": 11370.0
      },
      "result": {
       "SNR_single_TOA": 38430.0,
-      "SNR_single_atm": 10920.0,
+      "SNR_single_atm": 11370.0,
       "SNR_reference_100samples": 384300.0,
-      "sigmaT_over_T": 9.158e-05,
-      "SNR_T_ratio": 10920.0,
-      "SNR_net_with_cap2000": 1967.0,
-      "sigma_alpha_random_m1": 6.295e-10,
-      "sigma_alpha_net_m1": 3.494e-09,
+      "sigmaT_over_T": 8.8e-05,
+      "SNR_T_ratio": 11360.0,
+      "SNR_net_with_cap2000": 1970.0,
+      "sigma_alpha_random_m1": 6.048e-10,
+      "sigma_alpha_net_m1": 3.49e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.692e-08,
-      "floor_ratio_random": 0.0372
+      "floor_ratio_random": 0.03575
      }
     }
    },
@@ -758,8 +758,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 8.8,
-      "tau_atm": 1.258,
-      "T": 0.2842,
+      "tau_atm": 1.218,
+      "T": 0.2958,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.4683,
@@ -772,14 +772,14 @@
      },
      "signal": {
       "P_element_TOA_W": 2.113e-06,
-      "P_element_atm_W": 6.007e-07,
+      "P_element_atm_W": 6.252e-07,
       "P_pixel_TOA_W": 9.468e-09,
-      "P_pixel_atm_W": 2.691e-09,
+      "P_pixel_atm_W": 2.801e-09,
       "P_bkg_pixel_W": 2.656e-11,
       "P_bkg_element_W": 5.929e-09,
-      "bkg_over_signal_pixel_atm": 0.00987,
+      "bkg_over_signal_pixel_atm": 0.009483,
       "photons_TOA_per_sample": 37450000000000.0,
-      "photons_atm_per_sample": 10640000000000.0,
+      "photons_atm_per_sample": 11080000000000.0,
       "photons_bkg_per_sample": 105100000000.0
      },
      "noise": {
@@ -788,28 +788,28 @@
       "sigma_det_per_sample_W": 2.117e-11,
       "snr_shot_TOA": 6111000.0,
       "snr_nep_TOA": 99850.0,
-      "snr_shot_atm": 3247000.0,
-      "snr_nep_atm": 28380.0
+      "snr_shot_atm": 3313000.0,
+      "snr_nep_atm": 29540.0
      },
      "result": {
       "SNR_single_TOA": 99840.0,
-      "SNR_single_atm": 28380.0,
+      "SNR_single_atm": 29540.0,
       "SNR_reference_100samples": 998400.0,
-      "sigmaT_over_T": 3.525e-05,
-      "SNR_T_ratio": 28370.0,
+      "sigmaT_over_T": 3.387e-05,
+      "SNR_T_ratio": 29520.0,
       "SNR_net_with_cap2000": 1995.0,
-      "sigma_alpha_random_m1": 2.423e-10,
+      "sigma_alpha_random_m1": 2.328e-10,
       "sigma_alpha_net_m1": 3.445e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.692e-08,
-      "floor_ratio_random": 0.01432
+      "floor_ratio_random": 0.01376
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 8.8,
-      "tau_atm": 1.258,
-      "T": 0.2842,
+      "tau_atm": 1.218,
+      "T": 0.2958,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.4683,
@@ -822,14 +822,14 @@
      },
      "signal": {
       "P_element_TOA_W": 2.113e-06,
-      "P_element_atm_W": 6.007e-07,
+      "P_element_atm_W": 6.252e-07,
       "P_pixel_TOA_W": 9.468e-09,
-      "P_pixel_atm_W": 2.691e-09,
+      "P_pixel_atm_W": 2.801e-09,
       "P_bkg_pixel_W": 2.656e-11,
       "P_bkg_element_W": 5.929e-09,
-      "bkg_over_signal_pixel_atm": 0.00987,
+      "bkg_over_signal_pixel_atm": 0.009483,
       "photons_TOA_per_sample": 12480000000000.0,
-      "photons_atm_per_sample": 3548000000000.0,
+      "photons_atm_per_sample": 3693000000000.0,
       "photons_bkg_per_sample": 35020000000.0
      },
      "noise": {
@@ -838,21 +838,21 @@
       "sigma_det_per_sample_W": 3.666e-11,
       "snr_shot_TOA": 3528000.0,
       "snr_nep_TOA": 57650.0,
-      "snr_shot_atm": 1874000.0,
-      "snr_nep_atm": 16390.0
+      "snr_shot_atm": 1913000.0,
+      "snr_nep_atm": 17050.0
      },
      "result": {
       "SNR_single_TOA": 57640.0,
-      "SNR_single_atm": 16380.0,
+      "SNR_single_atm": 17050.0,
       "SNR_reference_100samples": 576400.0,
-      "sigmaT_over_T": 6.106e-05,
-      "SNR_T_ratio": 16380.0,
-      "SNR_net_with_cap2000": 1985.0,
-      "sigma_alpha_random_m1": 4.197e-10,
-      "sigma_alpha_net_m1": 3.462e-09,
+      "sigmaT_over_T": 5.867e-05,
+      "SNR_T_ratio": 17050.0,
+      "SNR_net_with_cap2000": 1986.0,
+      "sigma_alpha_random_m1": 4.032e-10,
+      "sigma_alpha_net_m1": 3.46e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.692e-08,
-      "floor_ratio_random": 0.0248
+      "floor_ratio_random": 0.02383
      }
     }
    },
@@ -860,8 +860,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 8.8,
-      "tau_atm": 1.258,
-      "T": 0.2842,
+      "tau_atm": 1.218,
+      "T": 0.2958,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.4683,
@@ -874,14 +874,14 @@
      },
      "signal": {
       "P_element_TOA_W": 2.113e-06,
-      "P_element_atm_W": 6.007e-07,
+      "P_element_atm_W": 6.252e-07,
       "P_pixel_TOA_W": 9.468e-09,
-      "P_pixel_atm_W": 2.691e-09,
+      "P_pixel_atm_W": 2.801e-09,
       "P_bkg_pixel_W": 2.656e-11,
       "P_bkg_element_W": 5.929e-09,
-      "bkg_over_signal_pixel_atm": 0.00987,
+      "bkg_over_signal_pixel_atm": 0.009483,
       "photons_TOA_per_sample": 37450000000000.0,
-      "photons_atm_per_sample": 10640000000000.0,
+      "photons_atm_per_sample": 11080000000000.0,
       "photons_bkg_per_sample": 105100000000.0
      },
      "noise": {
@@ -890,28 +890,28 @@
       "sigma_det_per_sample_W": 5.08e-13,
       "snr_shot_TOA": 6111000.0,
       "snr_nep_TOA": 4160000.0,
-      "snr_shot_atm": 3247000.0,
-      "snr_nep_atm": 1183000.0
+      "snr_shot_atm": 3313000.0,
+      "snr_nep_atm": 1231000.0
      },
      "result": {
       "SNR_single_TOA": 3439000.0,
-      "SNR_single_atm": 1111000.0,
+      "SNR_single_atm": 1154000.0,
       "SNR_reference_100samples": 34390000.0,
-      "sigmaT_over_T": 9.005e-07,
-      "SNR_T_ratio": 1111000.0,
+      "sigmaT_over_T": 8.673e-07,
+      "SNR_T_ratio": 1153000.0,
       "SNR_net_with_cap2000": 2000.0,
-      "sigma_alpha_random_m1": 6.189e-12,
+      "sigma_alpha_random_m1": 5.961e-12,
       "sigma_alpha_net_m1": 3.437e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.692e-08,
-      "floor_ratio_random": 0.0003658
+      "floor_ratio_random": 0.0003523
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 8.8,
-      "tau_atm": 1.258,
-      "T": 0.2842,
+      "tau_atm": 1.218,
+      "T": 0.2958,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.4683,
@@ -924,14 +924,14 @@
      },
      "signal": {
       "P_element_TOA_W": 2.113e-06,
-      "P_element_atm_W": 6.007e-07,
+      "P_element_atm_W": 6.252e-07,
       "P_pixel_TOA_W": 9.468e-09,
-      "P_pixel_atm_W": 2.691e-09,
+      "P_pixel_atm_W": 2.801e-09,
       "P_bkg_pixel_W": 2.656e-11,
       "P_bkg_element_W": 5.929e-09,
-      "bkg_over_signal_pixel_atm": 0.00987,
+      "bkg_over_signal_pixel_atm": 0.009483,
       "photons_TOA_per_sample": 12480000000000.0,
-      "photons_atm_per_sample": 3548000000000.0,
+      "photons_atm_per_sample": 3693000000000.0,
       "photons_bkg_per_sample": 35020000000.0
      },
      "noise": {
@@ -940,21 +940,21 @@
       "sigma_det_per_sample_W": 8.798e-13,
       "snr_shot_TOA": 3528000.0,
       "snr_nep_TOA": 2402000.0,
-      "snr_shot_atm": 1874000.0,
-      "snr_nep_atm": 682700.0
+      "snr_shot_atm": 1913000.0,
+      "snr_nep_atm": 710600.0
      },
      "result": {
       "SNR_single_TOA": 1986000.0,
-      "SNR_single_atm": 641500.0,
+      "SNR_single_atm": 666100.0,
       "SNR_reference_100samples": 19860000.0,
-      "sigmaT_over_T": 1.56e-06,
-      "SNR_T_ratio": 641200.0,
+      "sigmaT_over_T": 1.502e-06,
+      "SNR_T_ratio": 665700.0,
       "SNR_net_with_cap2000": 2000.0,
-      "sigma_alpha_random_m1": 1.072e-11,
+      "sigma_alpha_random_m1": 1.032e-11,
       "sigma_alpha_net_m1": 3.437e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.692e-08,
-      "floor_ratio_random": 0.0006336
+      "floor_ratio_random": 0.0006102
      }
     }
    }
@@ -964,8 +964,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 11.4,
-      "tau_atm": 0.3174,
-      "T": 0.728,
+      "tau_atm": 0.2815,
+      "T": 0.7547,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.172,
@@ -978,14 +978,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.761e-07,
-      "P_element_atm_W": 5.65e-07,
+      "P_element_atm_W": 5.857e-07,
       "P_pixel_TOA_W": 3.477e-09,
-      "P_pixel_atm_W": 2.531e-09,
+      "P_pixel_atm_W": 2.624e-09,
       "P_bkg_pixel_W": 2.55e-11,
       "P_bkg_element_W": 5.692e-09,
-      "bkg_over_signal_pixel_atm": 0.01007,
+      "bkg_over_signal_pixel_atm": 0.009719,
       "photons_TOA_per_sample": 17820000000000.0,
-      "photons_atm_per_sample": 12970000000000.0,
+      "photons_atm_per_sample": 13440000000000.0,
       "photons_bkg_per_sample": 130700000000.0
      },
      "noise": {
@@ -994,28 +994,28 @@
       "sigma_det_per_sample_W": 2.54e-11,
       "snr_shot_TOA": 4205000.0,
       "snr_nep_TOA": 30560.0,
-      "snr_shot_atm": 3583000.0,
-      "snr_nep_atm": 22250.0
+      "snr_shot_atm": 3649000.0,
+      "snr_nep_atm": 23060.0
      },
      "result": {
       "SNR_single_TOA": 30560.0,
-      "SNR_single_atm": 22250.0,
+      "SNR_single_atm": 23060.0,
       "SNR_reference_100samples": 305600.0,
-      "sigmaT_over_T": 4.507e-05,
-      "SNR_T_ratio": 22190.0,
+      "sigmaT_over_T": 4.349e-05,
+      "SNR_T_ratio": 22990.0,
       "SNR_net_with_cap2000": 1992.0,
-      "sigma_alpha_random_m1": 3.098e-10,
-      "sigma_alpha_net_m1": 3.451e-09,
+      "sigma_alpha_random_m1": 2.989e-10,
+      "sigma_alpha_net_m1": 3.45e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.2e-08,
-      "floor_ratio_random": 0.02582
+      "floor_ratio_random": 0.02491
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 11.4,
-      "tau_atm": 0.3174,
-      "T": 0.728,
+      "tau_atm": 0.2815,
+      "T": 0.7547,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.172,
@@ -1028,14 +1028,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.761e-07,
-      "P_element_atm_W": 5.65e-07,
+      "P_element_atm_W": 5.857e-07,
       "P_pixel_TOA_W": 3.477e-09,
-      "P_pixel_atm_W": 2.531e-09,
+      "P_pixel_atm_W": 2.624e-09,
       "P_bkg_pixel_W": 2.55e-11,
       "P_bkg_element_W": 5.692e-09,
-      "bkg_over_signal_pixel_atm": 0.01007,
+      "bkg_over_signal_pixel_atm": 0.009719,
       "photons_TOA_per_sample": 5939000000000.0,
-      "photons_atm_per_sample": 4324000000000.0,
+      "photons_atm_per_sample": 4482000000000.0,
       "photons_bkg_per_sample": 43560000000.0
      },
      "noise": {
@@ -1044,21 +1044,21 @@
       "sigma_det_per_sample_W": 4.399e-11,
       "snr_shot_TOA": 2428000.0,
       "snr_nep_TOA": 17640.0,
-      "snr_shot_atm": 2069000.0,
-      "snr_nep_atm": 12840.0
+      "snr_shot_atm": 2107000.0,
+      "snr_nep_atm": 13310.0
      },
      "result": {
       "SNR_single_TOA": 17640.0,
-      "SNR_single_atm": 12840.0,
+      "SNR_single_atm": 13310.0,
       "SNR_reference_100samples": 176400.0,
-      "sigmaT_over_T": 7.807e-05,
-      "SNR_T_ratio": 12810.0,
-      "SNR_net_with_cap2000": 1976.0,
-      "sigma_alpha_random_m1": 5.366e-10,
-      "sigma_alpha_net_m1": 3.478e-09,
+      "sigmaT_over_T": 7.533e-05,
+      "SNR_T_ratio": 13280.0,
+      "SNR_net_with_cap2000": 1978.0,
+      "sigma_alpha_random_m1": 5.178e-10,
+      "sigma_alpha_net_m1": 3.476e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.2e-08,
-      "floor_ratio_random": 0.04472
+      "floor_ratio_random": 0.04315
      }
     }
    },
@@ -1066,8 +1066,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 11.4,
-      "tau_atm": 0.3174,
-      "T": 0.728,
+      "tau_atm": 0.2815,
+      "T": 0.7547,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.172,
@@ -1080,14 +1080,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.761e-07,
-      "P_element_atm_W": 5.65e-07,
+      "P_element_atm_W": 5.857e-07,
       "P_pixel_TOA_W": 3.477e-09,
-      "P_pixel_atm_W": 2.531e-09,
+      "P_pixel_atm_W": 2.624e-09,
       "P_bkg_pixel_W": 2.55e-11,
       "P_bkg_element_W": 5.692e-09,
-      "bkg_over_signal_pixel_atm": 0.01007,
+      "bkg_over_signal_pixel_atm": 0.009719,
       "photons_TOA_per_sample": 17820000000000.0,
-      "photons_atm_per_sample": 12970000000000.0,
+      "photons_atm_per_sample": 13440000000000.0,
       "photons_bkg_per_sample": 130700000000.0
      },
      "noise": {
@@ -1096,28 +1096,28 @@
       "sigma_det_per_sample_W": 1.494e-10,
       "snr_shot_TOA": 4205000.0,
       "snr_nep_TOA": 5195.0,
-      "snr_shot_atm": 3583000.0,
-      "snr_nep_atm": 3782.0
+      "snr_shot_atm": 3649000.0,
+      "snr_nep_atm": 3920.0
      },
      "result": {
       "SNR_single_TOA": 5195.0,
-      "SNR_single_atm": 3782.0,
+      "SNR_single_atm": 3920.0,
       "SNR_reference_100samples": 51950.0,
-      "sigmaT_over_T": 0.0002651,
-      "SNR_T_ratio": 3772.0,
-      "SNR_net_with_cap2000": 1767.0,
-      "sigma_alpha_random_m1": 1.822e-09,
-      "sigma_alpha_net_m1": 3.89e-09,
+      "sigmaT_over_T": 0.0002558,
+      "SNR_T_ratio": 3909.0,
+      "SNR_net_with_cap2000": 1780.0,
+      "sigma_alpha_random_m1": 1.758e-09,
+      "sigma_alpha_net_m1": 3.86e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.2e-08,
-      "floor_ratio_random": 0.1519
+      "floor_ratio_random": 0.1465
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 11.4,
-      "tau_atm": 0.3174,
-      "T": 0.728,
+      "tau_atm": 0.2815,
+      "T": 0.7547,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.172,
@@ -1130,14 +1130,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.761e-07,
-      "P_element_atm_W": 5.65e-07,
+      "P_element_atm_W": 5.857e-07,
       "P_pixel_TOA_W": 3.477e-09,
-      "P_pixel_atm_W": 2.531e-09,
+      "P_pixel_atm_W": 2.624e-09,
       "P_bkg_pixel_W": 2.55e-11,
       "P_bkg_element_W": 5.692e-09,
-      "bkg_over_signal_pixel_atm": 0.01007,
+      "bkg_over_signal_pixel_atm": 0.009719,
       "photons_TOA_per_sample": 5939000000000.0,
-      "photons_atm_per_sample": 4324000000000.0,
+      "photons_atm_per_sample": 4482000000000.0,
       "photons_bkg_per_sample": 43560000000.0
      },
      "noise": {
@@ -1146,21 +1146,21 @@
       "sigma_det_per_sample_W": 2.588e-10,
       "snr_shot_TOA": 2428000.0,
       "snr_nep_TOA": 2999.0,
-      "snr_shot_atm": 2069000.0,
-      "snr_nep_atm": 2183.0
+      "snr_shot_atm": 2107000.0,
+      "snr_nep_atm": 2263.0
      },
      "result": {
       "SNR_single_TOA": 2999.0,
-      "SNR_single_atm": 2183.0,
+      "SNR_single_atm": 2263.0,
       "SNR_reference_100samples": 29990.0,
-      "sigmaT_over_T": 0.0004592,
-      "SNR_T_ratio": 2178.0,
-      "SNR_net_with_cap2000": 1473.0,
-      "sigma_alpha_random_m1": 3.156e-09,
-      "sigma_alpha_net_m1": 4.666e-09,
+      "sigmaT_over_T": 0.0004431,
+      "SNR_T_ratio": 2257.0,
+      "SNR_net_with_cap2000": 1497.0,
+      "sigma_alpha_random_m1": 3.046e-09,
+      "sigma_alpha_net_m1": 4.592e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.2e-08,
-      "floor_ratio_random": 0.263
+      "floor_ratio_random": 0.2538
      }
     }
    },
@@ -1168,8 +1168,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 11.4,
-      "tau_atm": 0.3174,
-      "T": 0.728,
+      "tau_atm": 0.2815,
+      "T": 0.7547,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.172,
@@ -1182,14 +1182,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.761e-07,
-      "P_element_atm_W": 5.65e-07,
+      "P_element_atm_W": 5.857e-07,
       "P_pixel_TOA_W": 3.477e-09,
-      "P_pixel_atm_W": 2.531e-09,
+      "P_pixel_atm_W": 2.624e-09,
       "P_bkg_pixel_W": 2.55e-11,
       "P_bkg_element_W": 5.692e-09,
-      "bkg_over_signal_pixel_atm": 0.01007,
+      "bkg_over_signal_pixel_atm": 0.009719,
       "photons_TOA_per_sample": 17820000000000.0,
-      "photons_atm_per_sample": 12970000000000.0,
+      "photons_atm_per_sample": 13440000000000.0,
       "photons_bkg_per_sample": 130700000000.0
      },
      "noise": {
@@ -1198,28 +1198,28 @@
       "sigma_det_per_sample_W": 3.175e-11,
       "snr_shot_TOA": 4205000.0,
       "snr_nep_TOA": 24450.0,
-      "snr_shot_atm": 3583000.0,
-      "snr_nep_atm": 17800.0
+      "snr_shot_atm": 3649000.0,
+      "snr_nep_atm": 18450.0
      },
      "result": {
       "SNR_single_TOA": 24440.0,
-      "SNR_single_atm": 17800.0,
+      "SNR_single_atm": 18450.0,
       "SNR_reference_100samples": 244400.0,
-      "sigmaT_over_T": 5.634e-05,
-      "SNR_T_ratio": 17750.0,
-      "SNR_net_with_cap2000": 1987.0,
-      "sigma_alpha_random_m1": 3.872e-10,
-      "sigma_alpha_net_m1": 3.459e-09,
+      "sigmaT_over_T": 5.436e-05,
+      "SNR_T_ratio": 18390.0,
+      "SNR_net_with_cap2000": 1988.0,
+      "sigma_alpha_random_m1": 3.737e-10,
+      "sigma_alpha_net_m1": 3.457e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.2e-08,
-      "floor_ratio_random": 0.03227
+      "floor_ratio_random": 0.03114
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 11.4,
-      "tau_atm": 0.3174,
-      "T": 0.728,
+      "tau_atm": 0.2815,
+      "T": 0.7547,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.172,
@@ -1232,14 +1232,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.761e-07,
-      "P_element_atm_W": 5.65e-07,
+      "P_element_atm_W": 5.857e-07,
       "P_pixel_TOA_W": 3.477e-09,
-      "P_pixel_atm_W": 2.531e-09,
+      "P_pixel_atm_W": 2.624e-09,
       "P_bkg_pixel_W": 2.55e-11,
       "P_bkg_element_W": 5.692e-09,
-      "bkg_over_signal_pixel_atm": 0.01007,
+      "bkg_over_signal_pixel_atm": 0.009719,
       "photons_TOA_per_sample": 5939000000000.0,
-      "photons_atm_per_sample": 4324000000000.0,
+      "photons_atm_per_sample": 4482000000000.0,
       "photons_bkg_per_sample": 43560000000.0
      },
      "noise": {
@@ -1248,21 +1248,21 @@
       "sigma_det_per_sample_W": 5.499e-11,
       "snr_shot_TOA": 2428000.0,
       "snr_nep_TOA": 14110.0,
-      "snr_shot_atm": 2069000.0,
-      "snr_nep_atm": 10280.0
+      "snr_shot_atm": 2107000.0,
+      "snr_nep_atm": 10650.0
      },
      "result": {
       "SNR_single_TOA": 14110.0,
-      "SNR_single_atm": 10270.0,
+      "SNR_single_atm": 10650.0,
       "SNR_reference_100samples": 141100.0,
-      "sigmaT_over_T": 9.758e-05,
-      "SNR_T_ratio": 10250.0,
-      "SNR_net_with_cap2000": 1963.0,
-      "sigma_alpha_random_m1": 6.707e-10,
-      "sigma_alpha_net_m1": 3.502e-09,
+      "sigmaT_over_T": 9.416e-05,
+      "SNR_T_ratio": 10620.0,
+      "SNR_net_with_cap2000": 1965.0,
+      "sigma_alpha_random_m1": 6.472e-10,
+      "sigma_alpha_net_m1": 3.497e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.2e-08,
-      "floor_ratio_random": 0.05589
+      "floor_ratio_random": 0.05393
      }
     }
    },
@@ -1270,8 +1270,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 11.4,
-      "tau_atm": 0.3174,
-      "T": 0.728,
+      "tau_atm": 0.2815,
+      "T": 0.7547,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.172,
@@ -1284,14 +1284,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.761e-07,
-      "P_element_atm_W": 5.65e-07,
+      "P_element_atm_W": 5.857e-07,
       "P_pixel_TOA_W": 3.477e-09,
-      "P_pixel_atm_W": 2.531e-09,
+      "P_pixel_atm_W": 2.624e-09,
       "P_bkg_pixel_W": 2.55e-11,
       "P_bkg_element_W": 5.692e-09,
-      "bkg_over_signal_pixel_atm": 0.01007,
+      "bkg_over_signal_pixel_atm": 0.009719,
       "photons_TOA_per_sample": 17820000000000.0,
-      "photons_atm_per_sample": 12970000000000.0,
+      "photons_atm_per_sample": 13440000000000.0,
       "photons_bkg_per_sample": 130700000000.0
      },
      "noise": {
@@ -1300,28 +1300,28 @@
       "sigma_det_per_sample_W": 2.117e-11,
       "snr_shot_TOA": 4205000.0,
       "snr_nep_TOA": 36670.0,
-      "snr_shot_atm": 3583000.0,
-      "snr_nep_atm": 26700.0
+      "snr_shot_atm": 3649000.0,
+      "snr_nep_atm": 27670.0
      },
      "result": {
       "SNR_single_TOA": 36670.0,
-      "SNR_single_atm": 26690.0,
+      "SNR_single_atm": 27670.0,
       "SNR_reference_100samples": 366700.0,
-      "sigmaT_over_T": 3.756e-05,
-      "SNR_T_ratio": 26620.0,
-      "SNR_net_with_cap2000": 1994.0,
-      "sigma_alpha_random_m1": 2.582e-10,
+      "sigmaT_over_T": 3.624e-05,
+      "SNR_T_ratio": 27590.0,
+      "SNR_net_with_cap2000": 1995.0,
+      "sigma_alpha_random_m1": 2.491e-10,
       "sigma_alpha_net_m1": 3.446e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.2e-08,
-      "floor_ratio_random": 0.02151
+      "floor_ratio_random": 0.02076
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 11.4,
-      "tau_atm": 0.3174,
-      "T": 0.728,
+      "tau_atm": 0.2815,
+      "T": 0.7547,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.172,
@@ -1334,14 +1334,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.761e-07,
-      "P_element_atm_W": 5.65e-07,
+      "P_element_atm_W": 5.857e-07,
       "P_pixel_TOA_W": 3.477e-09,
-      "P_pixel_atm_W": 2.531e-09,
+      "P_pixel_atm_W": 2.624e-09,
       "P_bkg_pixel_W": 2.55e-11,
       "P_bkg_element_W": 5.692e-09,
-      "bkg_over_signal_pixel_atm": 0.01007,
+      "bkg_over_signal_pixel_atm": 0.009719,
       "photons_TOA_per_sample": 5939000000000.0,
-      "photons_atm_per_sample": 4324000000000.0,
+      "photons_atm_per_sample": 4482000000000.0,
       "photons_bkg_per_sample": 43560000000.0
      },
      "noise": {
@@ -1350,21 +1350,21 @@
       "sigma_det_per_sample_W": 3.666e-11,
       "snr_shot_TOA": 2428000.0,
       "snr_nep_TOA": 21170.0,
-      "snr_shot_atm": 2069000.0,
-      "snr_nep_atm": 15410.0
+      "snr_shot_atm": 2107000.0,
+      "snr_nep_atm": 15980.0
      },
      "result": {
       "SNR_single_TOA": 21170.0,
-      "SNR_single_atm": 15410.0,
+      "SNR_single_atm": 15980.0,
       "SNR_reference_100samples": 211700.0,
-      "sigmaT_over_T": 6.506e-05,
-      "SNR_T_ratio": 15370.0,
-      "SNR_net_with_cap2000": 1983.0,
-      "sigma_alpha_random_m1": 4.472e-10,
-      "sigma_alpha_net_m1": 3.466e-09,
+      "sigmaT_over_T": 6.277e-05,
+      "SNR_T_ratio": 15930.0,
+      "SNR_net_with_cap2000": 1984.0,
+      "sigma_alpha_random_m1": 4.315e-10,
+      "sigma_alpha_net_m1": 3.464e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.2e-08,
-      "floor_ratio_random": 0.03726
+      "floor_ratio_random": 0.03596
      }
     }
    },
@@ -1372,8 +1372,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 11.4,
-      "tau_atm": 0.3174,
-      "T": 0.728,
+      "tau_atm": 0.2815,
+      "T": 0.7547,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.172,
@@ -1386,14 +1386,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.761e-07,
-      "P_element_atm_W": 5.65e-07,
+      "P_element_atm_W": 5.857e-07,
       "P_pixel_TOA_W": 3.477e-09,
-      "P_pixel_atm_W": 2.531e-09,
+      "P_pixel_atm_W": 2.624e-09,
       "P_bkg_pixel_W": 2.55e-11,
       "P_bkg_element_W": 5.692e-09,
-      "bkg_over_signal_pixel_atm": 0.01007,
+      "bkg_over_signal_pixel_atm": 0.009719,
       "photons_TOA_per_sample": 17820000000000.0,
-      "photons_atm_per_sample": 12970000000000.0,
+      "photons_atm_per_sample": 13440000000000.0,
       "photons_bkg_per_sample": 130700000000.0
      },
      "noise": {
@@ -1402,28 +1402,28 @@
       "sigma_det_per_sample_W": 5.08e-13,
       "snr_shot_TOA": 4205000.0,
       "snr_nep_TOA": 1528000.0,
-      "snr_shot_atm": 3583000.0,
-      "snr_nep_atm": 1112000.0
+      "snr_shot_atm": 3649000.0,
+      "snr_nep_atm": 1153000.0
      },
      "result": {
       "SNR_single_TOA": 1436000.0,
-      "SNR_single_atm": 1062000.0,
+      "SNR_single_atm": 1099000.0,
       "SNR_reference_100samples": 14360000.0,
-      "sigmaT_over_T": 9.439e-07,
-      "SNR_T_ratio": 1059000.0,
+      "sigmaT_over_T": 9.123e-07,
+      "SNR_T_ratio": 1096000.0,
       "SNR_net_with_cap2000": 2000.0,
-      "sigma_alpha_random_m1": 6.488e-12,
+      "sigma_alpha_random_m1": 6.27e-12,
       "sigma_alpha_net_m1": 3.437e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.2e-08,
-      "floor_ratio_random": 0.0005407
+      "floor_ratio_random": 0.0005225
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 11.4,
-      "tau_atm": 0.3174,
-      "T": 0.728,
+      "tau_atm": 0.2815,
+      "T": 0.7547,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.172,
@@ -1436,14 +1436,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.761e-07,
-      "P_element_atm_W": 5.65e-07,
+      "P_element_atm_W": 5.857e-07,
       "P_pixel_TOA_W": 3.477e-09,
-      "P_pixel_atm_W": 2.531e-09,
+      "P_pixel_atm_W": 2.624e-09,
       "P_bkg_pixel_W": 2.55e-11,
       "P_bkg_element_W": 5.692e-09,
-      "bkg_over_signal_pixel_atm": 0.01007,
+      "bkg_over_signal_pixel_atm": 0.009719,
       "photons_TOA_per_sample": 5939000000000.0,
-      "photons_atm_per_sample": 4324000000000.0,
+      "photons_atm_per_sample": 4482000000000.0,
       "photons_bkg_per_sample": 43560000000.0
      },
      "noise": {
@@ -1452,21 +1452,21 @@
       "sigma_det_per_sample_W": 8.798e-13,
       "snr_shot_TOA": 2428000.0,
       "snr_nep_TOA": 882100.0,
-      "snr_shot_atm": 2069000.0,
-      "snr_nep_atm": 642200.0
+      "snr_shot_atm": 2107000.0,
+      "snr_nep_atm": 665700.0
      },
      "result": {
       "SNR_single_TOA": 829100.0,
-      "SNR_single_atm": 613300.0,
+      "SNR_single_atm": 634700.0,
       "SNR_reference_100samples": 8291000.0,
-      "sigmaT_over_T": 1.635e-06,
-      "SNR_T_ratio": 611700.0,
+      "sigmaT_over_T": 1.58e-06,
+      "SNR_T_ratio": 632900.0,
       "SNR_net_with_cap2000": 2000.0,
-      "sigma_alpha_random_m1": 1.124e-11,
+      "sigma_alpha_random_m1": 1.086e-11,
       "sigma_alpha_net_m1": 3.437e-09,
       "limited_by": "systematics cap",
       "floor_m1": 1.2e-08,
-      "floor_ratio_random": 0.0009365
+      "floor_ratio_random": 0.0009051
      }
     }
    }
@@ -1476,8 +1476,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 20.4,
-      "tau_atm": 0.1217,
-      "T": 0.8854,
+      "tau_atm": 0.1042,
+      "T": 0.901,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.01762,
@@ -1490,14 +1490,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.954e-08,
-      "P_element_atm_W": 7.042e-08,
+      "P_element_atm_W": 7.166e-08,
       "P_pixel_TOA_W": 3.563e-10,
-      "P_pixel_atm_W": 3.155e-10,
+      "P_pixel_atm_W": 3.21e-10,
       "P_bkg_pixel_W": 9.682e-12,
       "P_bkg_element_W": 2.161e-09,
-      "bkg_over_signal_pixel_atm": 0.03069,
+      "bkg_over_signal_pixel_atm": 0.03016,
       "photons_TOA_per_sample": 3267000000000.0,
-      "photons_atm_per_sample": 2893000000000.0,
+      "photons_atm_per_sample": 2944000000000.0,
       "photons_bkg_per_sample": 88780000000.0
      },
      "noise": {
@@ -1506,28 +1506,28 @@
       "sigma_det_per_sample_W": 2.54e-11,
       "snr_shot_TOA": 1783000.0,
       "snr_nep_TOA": 3131.0,
-      "snr_shot_atm": 1675000.0,
-      "snr_nep_atm": 2773.0
+      "snr_shot_atm": 1690000.0,
+      "snr_nep_atm": 2822.0
      },
      "result": {
       "SNR_single_TOA": 3131.0,
-      "SNR_single_atm": 2773.0,
+      "SNR_single_atm": 2822.0,
       "SNR_reference_100samples": 31310.0,
-      "sigmaT_over_T": 0.0003621,
-      "SNR_T_ratio": 2762.0,
-      "SNR_net_with_cap2000": 1620.0,
-      "sigma_alpha_random_m1": 2.489e-09,
-      "sigma_alpha_net_m1": 4.243e-09,
+      "sigmaT_over_T": 0.0003559,
+      "SNR_T_ratio": 2810.0,
+      "SNR_net_with_cap2000": 1629.0,
+      "sigma_alpha_random_m1": 2.446e-09,
+      "sigma_alpha_net_m1": 4.218e-09,
       "limited_by": "systematics cap",
       "floor_m1": 3.4e-09,
-      "floor_ratio_random": 0.732
+      "floor_ratio_random": 0.7194
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 20.4,
-      "tau_atm": 0.1217,
-      "T": 0.8854,
+      "tau_atm": 0.1042,
+      "T": 0.901,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.01762,
@@ -1540,14 +1540,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.954e-08,
-      "P_element_atm_W": 7.042e-08,
+      "P_element_atm_W": 7.166e-08,
       "P_pixel_TOA_W": 3.563e-10,
-      "P_pixel_atm_W": 3.155e-10,
+      "P_pixel_atm_W": 3.21e-10,
       "P_bkg_pixel_W": 9.682e-12,
       "P_bkg_element_W": 2.161e-09,
-      "bkg_over_signal_pixel_atm": 0.03069,
+      "bkg_over_signal_pixel_atm": 0.03016,
       "photons_TOA_per_sample": 1089000000000.0,
-      "photons_atm_per_sample": 964300000000.0,
+      "photons_atm_per_sample": 981300000000.0,
       "photons_bkg_per_sample": 29590000000.0
      },
      "noise": {
@@ -1556,21 +1556,21 @@
       "sigma_det_per_sample_W": 4.399e-11,
       "snr_shot_TOA": 1030000.0,
       "snr_nep_TOA": 1808.0,
-      "snr_shot_atm": 967200.0,
-      "snr_nep_atm": 1601.0
+      "snr_shot_atm": 976000.0,
+      "snr_nep_atm": 1629.0
      },
      "result": {
       "SNR_single_TOA": 1808.0,
-      "SNR_single_atm": 1601.0,
+      "SNR_single_atm": 1629.0,
       "SNR_reference_100samples": 18080.0,
-      "sigmaT_over_T": 0.0006271,
-      "SNR_T_ratio": 1595.0,
-      "SNR_net_with_cap2000": 1247.0,
-      "sigma_alpha_random_m1": 4.311e-09,
-      "sigma_alpha_net_m1": 5.513e-09,
+      "sigmaT_over_T": 0.0006164,
+      "SNR_T_ratio": 1622.0,
+      "SNR_net_with_cap2000": 1260.0,
+      "sigma_alpha_random_m1": 4.237e-09,
+      "sigma_alpha_net_m1": 5.455e-09,
       "limited_by": "detector NEP",
       "floor_m1": 3.4e-09,
-      "floor_ratio_random": 1.268
+      "floor_ratio_random": 1.246
      }
     }
    },
@@ -1578,8 +1578,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 20.4,
-      "tau_atm": 0.1217,
-      "T": 0.8854,
+      "tau_atm": 0.1042,
+      "T": 0.901,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.01762,
@@ -1592,14 +1592,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.954e-08,
-      "P_element_atm_W": 7.042e-08,
+      "P_element_atm_W": 7.166e-08,
       "P_pixel_TOA_W": 3.563e-10,
-      "P_pixel_atm_W": 3.155e-10,
+      "P_pixel_atm_W": 3.21e-10,
       "P_bkg_pixel_W": 9.682e-12,
       "P_bkg_element_W": 2.161e-09,
-      "bkg_over_signal_pixel_atm": 0.03069,
+      "bkg_over_signal_pixel_atm": 0.03016,
       "photons_TOA_per_sample": 3267000000000.0,
-      "photons_atm_per_sample": 2893000000000.0,
+      "photons_atm_per_sample": 2944000000000.0,
       "photons_bkg_per_sample": 88780000000.0
      },
      "noise": {
@@ -1608,28 +1608,28 @@
       "sigma_det_per_sample_W": 1.494e-10,
       "snr_shot_TOA": 1783000.0,
       "snr_nep_TOA": 532.3,
-      "snr_shot_atm": 1675000.0,
-      "snr_nep_atm": 471.3
+      "snr_shot_atm": 1690000.0,
+      "snr_nep_atm": 479.7
      },
      "result": {
       "SNR_single_TOA": 532.3,
-      "SNR_single_atm": 471.3,
+      "SNR_single_atm": 479.7,
       "SNR_reference_100samples": 5323.0,
-      "sigmaT_over_T": 0.00213,
-      "SNR_T_ratio": 469.5,
-      "SNR_net_with_cap2000": 457.1,
-      "sigma_alpha_random_m1": 1.464e-08,
-      "sigma_alpha_net_m1": 1.504e-08,
+      "sigmaT_over_T": 0.002093,
+      "SNR_T_ratio": 477.7,
+      "SNR_net_with_cap2000": 464.7,
+      "sigma_alpha_random_m1": 1.439e-08,
+      "sigma_alpha_net_m1": 1.479e-08,
       "limited_by": "detector NEP",
       "floor_m1": 3.4e-09,
-      "floor_ratio_random": 4.306
+      "floor_ratio_random": 4.232
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 20.4,
-      "tau_atm": 0.1217,
-      "T": 0.8854,
+      "tau_atm": 0.1042,
+      "T": 0.901,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.01762,
@@ -1642,14 +1642,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.954e-08,
-      "P_element_atm_W": 7.042e-08,
+      "P_element_atm_W": 7.166e-08,
       "P_pixel_TOA_W": 3.563e-10,
-      "P_pixel_atm_W": 3.155e-10,
+      "P_pixel_atm_W": 3.21e-10,
       "P_bkg_pixel_W": 9.682e-12,
       "P_bkg_element_W": 2.161e-09,
-      "bkg_over_signal_pixel_atm": 0.03069,
+      "bkg_over_signal_pixel_atm": 0.03016,
       "photons_TOA_per_sample": 1089000000000.0,
-      "photons_atm_per_sample": 964300000000.0,
+      "photons_atm_per_sample": 981300000000.0,
       "photons_bkg_per_sample": 29590000000.0
      },
      "noise": {
@@ -1658,21 +1658,21 @@
       "sigma_det_per_sample_W": 2.588e-10,
       "snr_shot_TOA": 1030000.0,
       "snr_nep_TOA": 307.3,
-      "snr_shot_atm": 967200.0,
-      "snr_nep_atm": 272.1
+      "snr_shot_atm": 976000.0,
+      "snr_nep_atm": 276.9
      },
      "result": {
       "SNR_single_TOA": 307.3,
-      "SNR_single_atm": 272.1,
+      "SNR_single_atm": 276.9,
       "SNR_reference_100samples": 3073.0,
-      "sigmaT_over_T": 0.003689,
-      "SNR_T_ratio": 271.1,
-      "SNR_net_with_cap2000": 268.6,
-      "sigma_alpha_random_m1": 2.536e-08,
-      "sigma_alpha_net_m1": 2.559e-08,
+      "sigmaT_over_T": 0.003626,
+      "SNR_T_ratio": 275.8,
+      "SNR_net_with_cap2000": 273.2,
+      "sigma_alpha_random_m1": 2.492e-08,
+      "sigma_alpha_net_m1": 2.516e-08,
       "limited_by": "detector NEP",
       "floor_m1": 3.4e-09,
-      "floor_ratio_random": 7.458
+      "floor_ratio_random": 7.33
      }
     }
    },
@@ -1680,8 +1680,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 20.4,
-      "tau_atm": 0.1217,
-      "T": 0.8854,
+      "tau_atm": 0.1042,
+      "T": 0.901,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.01762,
@@ -1694,14 +1694,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.954e-08,
-      "P_element_atm_W": 7.042e-08,
+      "P_element_atm_W": 7.166e-08,
       "P_pixel_TOA_W": 3.563e-10,
-      "P_pixel_atm_W": 3.155e-10,
+      "P_pixel_atm_W": 3.21e-10,
       "P_bkg_pixel_W": 9.682e-12,
       "P_bkg_element_W": 2.161e-09,
-      "bkg_over_signal_pixel_atm": 0.03069,
+      "bkg_over_signal_pixel_atm": 0.03016,
       "photons_TOA_per_sample": 3267000000000.0,
-      "photons_atm_per_sample": 2893000000000.0,
+      "photons_atm_per_sample": 2944000000000.0,
       "photons_bkg_per_sample": 88780000000.0
      },
      "noise": {
@@ -1710,28 +1710,28 @@
       "sigma_det_per_sample_W": 3.175e-11,
       "snr_shot_TOA": 1783000.0,
       "snr_nep_TOA": 2505.0,
-      "snr_shot_atm": 1675000.0,
-      "snr_nep_atm": 2218.0
+      "snr_shot_atm": 1690000.0,
+      "snr_nep_atm": 2257.0
      },
      "result": {
       "SNR_single_TOA": 2505.0,
-      "SNR_single_atm": 2218.0,
+      "SNR_single_atm": 2257.0,
       "SNR_reference_100samples": 25050.0,
-      "sigmaT_over_T": 0.0004526,
-      "SNR_T_ratio": 2209.0,
-      "SNR_net_with_cap2000": 1483.0,
-      "sigma_alpha_random_m1": 3.111e-09,
-      "sigma_alpha_net_m1": 4.636e-09,
+      "sigmaT_over_T": 0.0004448,
+      "SNR_T_ratio": 2248.0,
+      "SNR_net_with_cap2000": 1494.0,
+      "sigma_alpha_random_m1": 3.057e-09,
+      "sigma_alpha_net_m1": 4.6e-09,
       "limited_by": "systematics cap",
       "floor_m1": 3.4e-09,
-      "floor_ratio_random": 0.915
+      "floor_ratio_random": 0.8992
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 20.4,
-      "tau_atm": 0.1217,
-      "T": 0.8854,
+      "tau_atm": 0.1042,
+      "T": 0.901,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.01762,
@@ -1744,14 +1744,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.954e-08,
-      "P_element_atm_W": 7.042e-08,
+      "P_element_atm_W": 7.166e-08,
       "P_pixel_TOA_W": 3.563e-10,
-      "P_pixel_atm_W": 3.155e-10,
+      "P_pixel_atm_W": 3.21e-10,
       "P_bkg_pixel_W": 9.682e-12,
       "P_bkg_element_W": 2.161e-09,
-      "bkg_over_signal_pixel_atm": 0.03069,
+      "bkg_over_signal_pixel_atm": 0.03016,
       "photons_TOA_per_sample": 1089000000000.0,
-      "photons_atm_per_sample": 964300000000.0,
+      "photons_atm_per_sample": 981300000000.0,
       "photons_bkg_per_sample": 29590000000.0
      },
      "noise": {
@@ -1760,21 +1760,21 @@
       "sigma_det_per_sample_W": 5.499e-11,
       "snr_shot_TOA": 1030000.0,
       "snr_nep_TOA": 1446.0,
-      "snr_shot_atm": 967200.0,
-      "snr_nep_atm": 1281.0
+      "snr_shot_atm": 976000.0,
+      "snr_nep_atm": 1303.0
      },
      "result": {
       "SNR_single_TOA": 1446.0,
-      "SNR_single_atm": 1281.0,
+      "SNR_single_atm": 1303.0,
       "SNR_reference_100samples": 14460.0,
-      "sigmaT_over_T": 0.0007839,
-      "SNR_T_ratio": 1276.0,
-      "SNR_net_with_cap2000": 1075.0,
-      "sigma_alpha_random_m1": 5.388e-09,
-      "sigma_alpha_net_m1": 6.391e-09,
+      "sigmaT_over_T": 0.0007704,
+      "SNR_T_ratio": 1298.0,
+      "SNR_net_with_cap2000": 1089.0,
+      "sigma_alpha_random_m1": 5.296e-09,
+      "sigma_alpha_net_m1": 6.313e-09,
       "limited_by": "detector NEP",
       "floor_m1": 3.4e-09,
-      "floor_ratio_random": 1.585
+      "floor_ratio_random": 1.558
      }
     }
    },
@@ -1782,8 +1782,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 20.4,
-      "tau_atm": 0.1217,
-      "T": 0.8854,
+      "tau_atm": 0.1042,
+      "T": 0.901,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.01762,
@@ -1796,14 +1796,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.954e-08,
-      "P_element_atm_W": 7.042e-08,
+      "P_element_atm_W": 7.166e-08,
       "P_pixel_TOA_W": 3.563e-10,
-      "P_pixel_atm_W": 3.155e-10,
+      "P_pixel_atm_W": 3.21e-10,
       "P_bkg_pixel_W": 9.682e-12,
       "P_bkg_element_W": 2.161e-09,
-      "bkg_over_signal_pixel_atm": 0.03069,
+      "bkg_over_signal_pixel_atm": 0.03016,
       "photons_TOA_per_sample": 3267000000000.0,
-      "photons_atm_per_sample": 2893000000000.0,
+      "photons_atm_per_sample": 2944000000000.0,
       "photons_bkg_per_sample": 88780000000.0
      },
      "noise": {
@@ -1812,28 +1812,28 @@
       "sigma_det_per_sample_W": 2.117e-11,
       "snr_shot_TOA": 1783000.0,
       "snr_nep_TOA": 3758.0,
-      "snr_shot_atm": 1675000.0,
-      "snr_nep_atm": 3327.0
+      "snr_shot_atm": 1690000.0,
+      "snr_nep_atm": 3386.0
      },
      "result": {
       "SNR_single_TOA": 3758.0,
-      "SNR_single_atm": 3327.0,
+      "SNR_single_atm": 3386.0,
       "SNR_reference_100samples": 37580.0,
-      "sigmaT_over_T": 0.0003017,
-      "SNR_T_ratio": 3314.0,
-      "SNR_net_with_cap2000": 1712.0,
-      "sigma_alpha_random_m1": 2.074e-09,
-      "sigma_alpha_net_m1": 4.014e-09,
+      "sigmaT_over_T": 0.0002965,
+      "SNR_T_ratio": 3372.0,
+      "SNR_net_with_cap2000": 1720.0,
+      "sigma_alpha_random_m1": 2.038e-09,
+      "sigma_alpha_net_m1": 3.996e-09,
       "limited_by": "systematics cap",
       "floor_m1": 3.4e-09,
-      "floor_ratio_random": 0.61
+      "floor_ratio_random": 0.5995
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 20.4,
-      "tau_atm": 0.1217,
-      "T": 0.8854,
+      "tau_atm": 0.1042,
+      "T": 0.901,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.01762,
@@ -1846,14 +1846,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.954e-08,
-      "P_element_atm_W": 7.042e-08,
+      "P_element_atm_W": 7.166e-08,
       "P_pixel_TOA_W": 3.563e-10,
-      "P_pixel_atm_W": 3.155e-10,
+      "P_pixel_atm_W": 3.21e-10,
       "P_bkg_pixel_W": 9.682e-12,
       "P_bkg_element_W": 2.161e-09,
-      "bkg_over_signal_pixel_atm": 0.03069,
+      "bkg_over_signal_pixel_atm": 0.03016,
       "photons_TOA_per_sample": 1089000000000.0,
-      "photons_atm_per_sample": 964300000000.0,
+      "photons_atm_per_sample": 981300000000.0,
       "photons_bkg_per_sample": 29590000000.0
      },
      "noise": {
@@ -1862,21 +1862,21 @@
       "sigma_det_per_sample_W": 3.666e-11,
       "snr_shot_TOA": 1030000.0,
       "snr_nep_TOA": 2170.0,
-      "snr_shot_atm": 967200.0,
-      "snr_nep_atm": 1921.0
+      "snr_shot_atm": 976000.0,
+      "snr_nep_atm": 1955.0
      },
      "result": {
       "SNR_single_TOA": 2170.0,
-      "SNR_single_atm": 1921.0,
+      "SNR_single_atm": 1955.0,
       "SNR_reference_100samples": 21700.0,
-      "sigmaT_over_T": 0.0005226,
-      "SNR_T_ratio": 1913.0,
-      "SNR_net_with_cap2000": 1383.0,
-      "sigma_alpha_random_m1": 3.592e-09,
-      "sigma_alpha_net_m1": 4.971e-09,
+      "sigmaT_over_T": 0.0005136,
+      "SNR_T_ratio": 1947.0,
+      "SNR_net_with_cap2000": 1395.0,
+      "sigma_alpha_random_m1": 3.53e-09,
+      "sigma_alpha_net_m1": 4.927e-09,
       "limited_by": "detector NEP",
       "floor_m1": 3.4e-09,
-      "floor_ratio_random": 1.057
+      "floor_ratio_random": 1.038
      }
     }
    },
@@ -1884,8 +1884,8 @@
     "dwell_0.5": {
      "inputs": {
       "lambda_um": 20.4,
-      "tau_atm": 0.1217,
-      "T": 0.8854,
+      "tau_atm": 0.1042,
+      "T": 0.901,
       "dwell_s": 0.5,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.01762,
@@ -1898,14 +1898,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.954e-08,
-      "P_element_atm_W": 7.042e-08,
+      "P_element_atm_W": 7.166e-08,
       "P_pixel_TOA_W": 3.563e-10,
-      "P_pixel_atm_W": 3.155e-10,
+      "P_pixel_atm_W": 3.21e-10,
       "P_bkg_pixel_W": 9.682e-12,
       "P_bkg_element_W": 2.161e-09,
-      "bkg_over_signal_pixel_atm": 0.03069,
+      "bkg_over_signal_pixel_atm": 0.03016,
       "photons_TOA_per_sample": 3267000000000.0,
-      "photons_atm_per_sample": 2893000000000.0,
+      "photons_atm_per_sample": 2944000000000.0,
       "photons_bkg_per_sample": 88780000000.0
      },
      "noise": {
@@ -1914,28 +1914,28 @@
       "sigma_det_per_sample_W": 2.54e-13,
       "snr_shot_TOA": 1783000.0,
       "snr_nep_TOA": 313100.0,
-      "snr_shot_atm": 1675000.0,
-      "snr_nep_atm": 277300.0
+      "snr_shot_atm": 1690000.0,
+      "snr_nep_atm": 282200.0
      },
      "result": {
       "SNR_single_TOA": 308400.0,
-      "SNR_single_atm": 273500.0,
+      "SNR_single_atm": 278300.0,
       "SNR_reference_100samples": 3084000.0,
-      "sigmaT_over_T": 3.67e-06,
-      "SNR_T_ratio": 272500.0,
+      "sigmaT_over_T": 3.608e-06,
+      "SNR_T_ratio": 277200.0,
       "SNR_net_with_cap2000": 2000.0,
-      "sigma_alpha_random_m1": 2.523e-11,
+      "sigma_alpha_random_m1": 2.48e-11,
       "sigma_alpha_net_m1": 3.437e-09,
       "limited_by": "systematics cap",
       "floor_m1": 3.4e-09,
-      "floor_ratio_random": 0.00742
+      "floor_ratio_random": 0.007294
      }
     },
     "dwell_0.17": {
      "inputs": {
       "lambda_um": 20.4,
-      "tau_atm": 0.1217,
-      "T": 0.8854,
+      "tau_atm": 0.1042,
+      "T": 0.901,
       "dwell_s": 0.1667,
       "n_ref_samples": 100,
       "E_disk_5772K_W_m2_um": 0.01762,
@@ -1948,14 +1948,14 @@
      },
      "signal": {
       "P_element_TOA_W": 7.954e-08,
-      "P_element_atm_W": 7.042e-08,
+      "P_element_atm_W": 7.166e-08,
       "P_pixel_TOA_W": 3.563e-10,
-      "P_pixel_atm_W": 3.155e-10,
+      "P_pixel_atm_W": 3.21e-10,
       "P_bkg_pixel_W": 9.682e-12,
       "P_bkg_element_W": 2.161e-09,
-      "bkg_over_signal_pixel_atm": 0.03069,
+      "bkg_over_signal_pixel_atm": 0.03016,
       "photons_TOA_per_sample": 1089000000000.0,
-      "photons_atm_per_sample": 964300000000.0,
+      "photons_atm_per_sample": 981300000000.0,
       "photons_bkg_per_sample": 29590000000.0
      },
      "noise": {
@@ -1964,21 +1964,21 @@
       "sigma_det_per_sample_W": 4.399e-13,
       "snr_shot_TOA": 1030000.0,
       "snr_nep_TOA": 180800.0,
-      "snr_shot_atm": 967200.0,
-      "snr_nep_atm": 160100.0
+      "snr_shot_atm": 976000.0,
+      "snr_nep_atm": 162900.0
      },
      "result": {
       "SNR_single_TOA": 178100.0,
-      "SNR_single_atm": 157900.0,
+      "SNR_single_atm": 160700.0,
       "SNR_reference_100samples": 1781000.0,
-      "sigmaT_over_T": 6.357e-06,
-      "SNR_T_ratio": 157300.0,
+      "sigmaT_over_T": 6.249e-06,
+      "SNR_T_ratio": 160000.0,
       "SNR_net_with_cap2000": 2000.0,
-      "sigma_alpha_random_m1": 4.369e-11,
+      "sigma_alpha_random_m1": 4.295e-11,
       "sigma_alpha_net_m1": 3.437e-09,
       "limited_by": "systematics cap",
       "floor_m1": 3.4e-09,
-      "floor_ratio_random": 0.01285
+      "floor_ratio_random": 0.01263
      }
     }
    }
@@ -2505,12 +2505,12 @@
   },
   "'photon shot-noise SNR ceiling of order 1e6'": {
    "shot_SNR_single_atm_sample_8p80": [
-    1874000.0,
-    3247000.0
+    1913000.0,
+    3313000.0
    ],
    "shot_SNR_single_atm_sample_20p4": [
-    967200.0,
-    1675000.0
+    976000.0,
+    1690000.0
    ],
    "note": "true as an order of magnitude for a single sample; it is not the transmission precision"
   },
@@ -2522,34 +2522,34 @@
   },
   "'NEP-limited SNR exceeds 1e5' (8.80 um)": {
    "NEP_SNR_single_atm_sample": [
-    13650.0,
-    23650.0
+    14210.0,
+    24620.0
    ],
    "transmission_SNR_after_ratio": [
-    13650.0,
-    23640.0
+    14210.0,
+    24600.0
    ],
    "note": "with the sourced D* and the signal spread over 2 x 112 pixels: 1.4e4-2.4e4, not >1e5; still 7-12x above the systematics cap"
   },
   "'thermopile falls to SNR ~100 at 20.4 um'": {
    "thermopile_SNR_T_20p4": [
-    1276.0,
-    2209.0
+    1298.0,
+    2248.0
    ],
    "microbolometer_SNR_T_20p4": [
-    1595.0,
-    2762.0
+    1622.0,
+    2810.0
    ],
    "note": "with sourced D* both are ~1.3e3-3e3 at 20.4 um; the microbolometer's margin over the cap at 20.4 um is <1.4x and its D* at 20 um is not separately sourced"
   },
   "systematics cap 2000 and crossover S~400": {
    "net_SNR_8p80": [
-    1979.0,
+    1980.0,
     1993.0
    ],
    "random_sigma_alpha_8p80": [
-    5.036e-10,
-    2.908e-10
+    4.839e-10,
+    2.794e-10
    ]
   },
   "'uncooled microbolometer ... thermoelectric stabilization only'": {

@@ -16,27 +16,28 @@ Method (all slant-space, as before):
     nearest 20.5 km (within 1.5 km), self-calibrated BIN-WISE by the median
     >=30 km residual spectrum of the same occultation;
   * model: slant basis spectra on the same wavenumber grid for the
-    CALIBRATED two-component sulfate background of Paper 1 Sect. 2.2
-    (round 27, Doron; imported bit-identically from
+    CALIBRATED background of Paper 1 Sect. 2.2 (imported bit-identically from
     reproduce/calibrated_background_thresholds.py: GloSSAC 20-25N quiet
-    profile, Lund-Myhre 65 wt%/223 K member optics, 60 nm s1.6 fine +
-    1.5 um s1.8 coarse modes) -- the fine and coarse component spectra,
-    their (r_med, sigma) Jacobians at fixed 525-nm share, and the per-Tg
+    profile, Lund-Myhre 65 wt%/223 K member optics; round 127: one fine
+    sulfate mode, 60 nm s1.8, and a gray term) -- the fine-mode spectrum,
+    its (r_med, sigma) Jacobians at fixed 525-nm extinction, and the per-Tg
     silica layer -- evaluated at the occultation's tangent height and
-    offset-corrected with the same operator (basis(h) - basis(h_ref));
+    offset-corrected with the same operator (basis(h) - basis(h_ref)).
+    The gray term is the constant of the fit on these self-calibrated
+    spectra;
   * fit: robust weighted LSQ (columns unit-normalized for conditioning),
     sigma_bin = 8e-3 (per-2 cm^-1 single-spectrum noise implied by the
     measured 2e-3 per 0.25-um element), 2 passes of 4-sigma bin clipping.
-    Two variants, silica column always LAST:
-      full : [A_f, A_c, dr_f, ds_f, dr_c, ds_c, M_sil, const]  (8 params:
-             the design's full 7-parameter background+silica fit + the
-             self-calibration constant)
-      std  : [A_f, A_c, dr_f, ds_f, M_sil, const]              (coarse shape
-             held; check variant)
+    Silica column always LAST before the constant:
+      full : [A_f, dr_f, ds_f, M_sil, const]  (5 parameters: the fine
+             sulfate mode, the silica amplitude and the constant, which is
+             both the self-calibration constant and the gray term)
+      std  : alias of full since round 127 (the coarse-mode shape
+             parameters it used to hold fixed no longer exist)
   * bins 760-1250 cm^-1; saturated (-1) and invalid bins dropped.
   * Round 28 (Doron): two WINDOW variants restricted to the design's
     7.8-9.3 um retrieval window (1075-1282 cm^-1), MIR alone (no visible
-    anchor), full 8-parameter model:
+    anchor), full model:
       win2  : native 2-cm^-1 bins, sigma_bin = 8e-3 (resolution kept);
       win01 : the design's 0.1-um window elements (grid read from the
               threshold archive; round 53: centred on the 8.80-um
@@ -78,7 +79,7 @@ if str(_HERE) not in sys.path:
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from calibrated_background_thresholds import (  # noqa: E402
-    ALT, CAL_QUIET, member_ri, glossac_2025N_quiet_profile,
+    ALT, CAL_QUIET, member_ri, glossac_2025N_quiet_profile, shape_steps,
     TwoComponentBackground)
 from saimon.geometry import tangent_to_slant_paths  # noqa: E402
 from saimon.materials import SilicaRefractiveIndex  # noqa: E402
@@ -108,12 +109,16 @@ FD = 0.05
 RMED_NM, SIGMA_PSD = 268.0, 1.31
 H_GRID_KM = np.arange(16.0, 35.0, 0.5)
 SIG_BIN = 8.0e-3
-DESIGN_MMIN = 0.12       # Paper 1 Sect. 3.2: window mode, full 7-param fit
-BASIS_NAMES = ("f", "c", "jrf", "jsf", "jrc", "jsc", "sil")
+DESIGN_MMIN = 0.12       # Paper 1 Sect. 3.2: window mode, full fit
+# Round 127: the calibrated background is one fine sulfate mode and a gray term.  On these self-calibrated
+# mid-infrared spectra the gray term is the constant of the fit, so the background basis is the fine mode alone:
+# its amplitude and its (r_med, sigma) derivatives.  'std' is kept as an alias of 'full' (the archive layout).
+BASIS_NAMES = ("f", "jrf", "jsf", "sil")
 VARIANTS = {
-    "full": ("f", "c", "jrf", "jsf", "jrc", "jsc", "sil"),
-    "std":  ("f", "c", "jrf", "jsf", "sil"),
+    "full": ("f", "jrf", "jsf", "sil"),
+    "std":  ("f", "jrf", "jsf", "sil"),
 }
+BASIS_KEY = json.dumps([list(map(float, c)) for c in CAL_QUIET] + list(BASIS_NAMES))
 SIL_SCALE_TG = 0.2       # silica shape drawn at this mass for scale
 ALL_TAGS = ("full", "std", "win2", "win01")
 
@@ -130,12 +135,11 @@ def reference_grid():
 def build_bases(nu_grid):
     if BASIS_CACHE.exists():
         dat = np.load(BASIS_CACHE)
-        if np.array_equal(dat["nu"], nu_grid) and all(
-                k in dat for k in BASIS_NAMES):
+        if (np.array_equal(dat["nu"], nu_grid) and all(k in dat for k in BASIS_NAMES)
+                and str(dat["key"] if "key" in dat else "") == BASIS_KEY):
             return {k: dat[k] for k in BASIS_NAMES}
     print("building slant basis spectra (Mie on "
-          f"{len(nu_grid)} wavelengths, calibrated two-component "
-          "background)...")
+          f"{len(nu_grid)} wavelengths, calibrated background)...")
     ri, wt, T = member_ri("LM65T223")
     bg = TwoComponentBackground(glossac_2025N_quiet_profile(), CAL_QUIET,
                                 ri, wt, T)
@@ -147,21 +151,12 @@ def build_bases(nu_grid):
     def prof(layer):
         return layer.extinction_profile_m1(wl_m)          # (nz, n_nu)
 
-    def jac(i):
-        r0, s0, _ = CAL_QUIET[i]
-        dr, ds = FD * r0, FD * s0
-        jr = (prof(bg.column(i, dr=+dr)) - prof(bg.column(i, dr=-dr))) / (2 * dr)
-        js = (prof(bg.column(i, ds=+ds)) - prof(bg.column(i, ds=-ds))) / (2 * ds)
-        return jr, js
-
-    jrf, jsf = jac(0)
-    jrc, jsc = jac(1)
+    jrf, jsf = (prof(bg.column(0, **{kw: +h})) - prof(bg.column(0, **{kw: -h})) for _, kw, h in shape_steps(CAL_QUIET[0]))
+    jrf, jsf = (j / (2 * h) for j, (_, _, h) in zip((jrf, jsf), shape_steps(CAL_QUIET[0])))
     C = np.array(tangent_to_slant_paths(H_GRID_KM * 1e3, ALT))  # (n_h, nz)
-    bases = dict(f=C @ prof(bg.column(0)), c=C @ prof(bg.column(1)),
-                 jrf=C @ jrf, jsf=C @ jsf, jrc=C @ jrc, jsc=C @ jsc,
-                 sil=C @ prof(sil))
+    bases = dict(f=C @ prof(bg.column(0)), jrf=C @ jrf, jsf=C @ jsf, sil=C @ prof(sil))
     OUT.mkdir(parents=True, exist_ok=True)
-    np.savez(BASIS_CACHE, nu=nu_grid, h_km=H_GRID_KM, **bases)
+    np.savez(BASIS_CACHE, nu=nu_grid, h_km=H_GRID_KM, key=BASIS_KEY, **bases)
     return bases
 
 
@@ -260,7 +255,7 @@ def fit_occ(h, tau, h_ref, bases, nu_grid, win_sig_od):
         out[tag] = dict(theta=theta, M=float(theta[isil]),
                         sM=float(np.sqrt(cov[isil, isil])), chi2=chi2,
                         nbin=int(use.sum()), cond=float(np.linalg.cond(F)),
-                        Af=float(theta[0]), Ac=float(theta[1]),
+                        Af=float(theta[0]), const=float(theta[-1]),
                         names=names)
 
     # ---- round 28: window variants (7.8-9.3 um, MIR alone, full model) ----
@@ -278,7 +273,7 @@ def fit_occ(h, tau, h_ref, bases, nu_grid, win_sig_od):
                            chi2=float(np.sum((tau[use] - J_full[use] @ theta)**2)
                                       / SIG_BIN**2 / dof),
                            nbin=int(use.sum()), cond=float(np.linalg.cond(F)),
-                           Af=float(theta[0]), Ac=float(theta[1]), names=names)
+                           Af=float(theta[0]), const=float(theta[-1]), names=names)
     # 0.1-um elements: -ln<T> over the bins of each element; basis columns
     # averaged linearly (small-OD linearization)
     y_el, J_el, ok_el = [], [], []
@@ -300,7 +295,7 @@ def fit_occ(h, tau, h_ref, bases, nu_grid, win_sig_od):
                             chi2=float(np.sum(((y_el[use] - J_el[use] @ theta)
                                                / win_sig_od[use])**2) / dof),
                             nbin=int(use.sum()), cond=float(np.linalg.cond(F)),
-                            Af=float(theta[0]), Ac=float(theta[1]), names=names)
+                            Af=float(theta[0]), const=float(theta[-1]), names=names)
     return out
 
 
@@ -352,7 +347,7 @@ def main():
             continue
         row = dict(occ=occ, year=geo.get(occ, np.nan), h=h)
         for tag in ALL_TAGS:
-            for k in ("M", "sM", "chi2", "nbin", "cond", "Af", "Ac"):
+            for k in ("M", "sM", "chi2", "nbin", "cond", "Af", "const"):
                 row[f"{k}_{tag}"] = r[tag][k] if tag in r else np.nan
         rows.append(row)
         if example is None and occ == "sr101445":
@@ -387,8 +382,8 @@ def main():
                               [r[f"cond_{tag}"] for r in rows])),
                           median_Af=float(np.nanmedian(
                               [r[f"Af_{tag}"] for r in rows])),
-                          median_Ac=float(np.nanmedian(
-                              [r[f"Ac_{tag}"] for r in rows])))
+                          median_const=float(np.nanmedian(
+                              [r[f"const_{tag}"] for r in rows])))
         s = stats[tag]
         print(f"\n[{tag}] fitted {int(fin.sum())} occultations, median bins used "
               f"= {s['median_nbin']:.0f}, median chi2/dof = "
@@ -401,7 +396,7 @@ def main():
         print(f"[{tag}] empirical M_min(3sigma) = {3*sig_emp:.3f} Tg "
               f"(4-channel null test: {3*sig4ch:.3f} Tg; designed window "
               f"mode, full fit: {DESIGN_MMIN:.2f} Tg); median A_f = "
-              f"{s['median_Af']:.2f}, A_c = {s['median_Ac']:.2f}")
+              f"{s['median_Af']:.2f}, constant = {s['median_const']:.4f}")
         print(f"[{tag}] variance collapse vs 4-channel: sigma ratio = "
               f"{sig_emp/sig4ch:.2f}")
     with open(OUT / "fullspectrum_stats.json", "w") as f:

@@ -8,7 +8,16 @@ provenance), the files it writes, whether `make_all.py --fast` regenerates it
 or only `--full` does, and which of its inputs are themselves derived products
 shipped with the repository.
 
-**Current release.** `rc16-round126` (Zenodo doi:10.5281/zenodo.25682252) is the manuscript as submitted to AMT; it is `rc15-round125` with the archive DOI recorded. It adds Table 1
+**Current release.** `rc17-round127` changes the calibrated background to one sulfate mode at the GloSSAC 525-nm
+extinction and a gray term (step `calbg`, `reproduce/calibrate_background_fine_gray.py`,
+`outputs/ace_v52/background_fine_gray.json`, `figures/ace_gray_term.png`), in answer to the comment that the coarse
+sulfate mode of the earlier model (1.5 um, 18 % of the 525-nm extinction) is not physical. The state vector has 45
+parameters, six of them aerosol. The whole pipeline was rerun twice (the second pass because `lat70` reads archives
+that later steps write). Band with the triplet 0.105 Tg per 0.5-km shell at 20 km (0.116 before; 0.116 with the
+earlier 0.14-um correlation length of the discrepancy term, row `J_disc_gauss_rc16`), the fifteen 7.8-9.3 um
+elements with the triplet 0.108 Tg, band alone 0.130 Tg. Its Zenodo version DOI is recorded after deposit
+(doi:10.5281/zenodo.24723225 resolves to the latest version). It builds on `rc16-round126`
+(Zenodo doi:10.5281/zenodo.25682252), the manuscript as first submitted to AMT; it is `rc15-round125` with the archive DOI recorded. It adds Table 1
 (`mass_density_conversion.tex`, step `mdc`), the conversion between an assumed aerosol mass and the local particle number density at 20 km,
 and no sensitivity changed. It builds on `rc14-round118` (Zenodo doi:10.5281/zenodo.24723226, the release cited by the arXiv version), which answers internal referee report 15.
 The sharp edges of the reference silica layer are represented on the altitude grid by the filled fraction of the cells
@@ -34,7 +43,9 @@ December 2026 that removed the ACE-FTS release extracts.
 Section 0 maps every figure and table of that manuscript to its producer. The
 numbered sections after it keep the provenance record of earlier candidates
 under the manuscript numbering of their time. The archive is deposited at Zenodo
-(doi:10.5281/zenodo.25682252 for this release; doi:10.5281/zenodo.24723225 resolves to the latest version).
+(doi:10.5281/zenodo.25682252 for `rc16-round126`; doi:10.5281/zenodo.24723225 resolves to the latest version).
+Numbers quoted in the numbered sections after Section 0 and the entry-point paragraph are those of the round that
+wrote them; where they differ from the archives, the archives and `tests/test_package.py` hold the values of this release.
 
 ## 0. Manuscript map (RC11)
 
@@ -50,7 +61,7 @@ configuration, including the retired window and diagonal-floor columns).
 |---|---|---|---|
 | `spectral_shapes_problem.png` | Sect. 2 | `plot_spectral_shapes_paper.py` (`fig3`) | Mie, D-OPT, D-GLO |
 | `slant_od_landscape.png` | Sect. 3 | `plot_slant_od_landscape_paper.py` (`fig1`) | A-LAND |
-| `mass_density_conversion.tex` (Table 1: 0.1 Tg is 0.093 cm^-3 in the reference layer, 0.27 cm^-3 within 20S-20N, 1.58 cm^-3 in a global 0.5-km shell, 2.31 cm^-3 in a 1-km layer within 20S-20N; the sensitivity density 0.108 cm^-3 is 0.116, 0.040, 0.0069 and 0.0047 Tg) | Sect. 2 (quoted in the abstract and Sect. 1) | `mass_density_conversion.py` (`mdc`) | `mass_density_conversion.json`, `adopted_robustness.json` (`rows/baseline/band`) |
+| `mass_density_conversion.tex` (Table 1: 0.1 Tg is 0.093 cm^-3 in the reference layer, 0.27 cm^-3 within 20S-20N, 1.58 cm^-3 in a global 0.5-km shell, 2.31 cm^-3 in a 1-km layer within 20S-20N; the sensitivity density 0.098 cm^-3 is 0.105, 0.036, 0.0062 and 0.0042 Tg) | Sect. 2 (quoted in the abstract and Sect. 1) | `mass_density_conversion.py` (`mdc`) | `mass_density_conversion.json`, `adopted_robustness.json` (`rows/baseline/band`) |
 | `error_budget.tex` | Sect. 3 | TYPED | `uncertainty_model.json` (`models/B_primary`, `noise_constants`), `gas_budget_conditioning.json` |
 | `ace_mir_aerosol.png` | Sect. 4 | `ace_mir_aerosol.py` (`fig5`) | D-ACE143, D-ACEREV, D-FLOOR |
 | `design_baseline.tex` | Sect. 5 | TYPED | `uncertainty_model.json`, `latitude_declared_level.json` (orbits), `radiometric_budget_observable.json` |
@@ -83,7 +94,7 @@ configuration, including the retired window and diagonal-floor columns).
 | fixed-level and best-height latitude numbers (in the text since round 101) | Sect. 6, App. M | `adopted_latitude.py --table` (`lattab`) | `adopted_latitude.json` |
 | full-spectrum null test by latitude (eight-parameter fit of Sect. 4.3, slant-fit convention, 20-21 km: 0.026 Tg at 20-25N, 0.018 Tg at 35-55N, 0.018 Tg inside the Antarctic vortex; round 118) | App. M | `ace_nulltest_latitude.py` (`nulllat`; ACE) | `ace_v52/nulltest_latitude.json` (`quoted`) |
 | 103-hPa injection | App. M | `inj103_adopted.py` (`inj103`) | `inj103_adopted.json` |
-| particle densities at the sensitivity (0.108 cm^-3, 26.7 ng m^-3 at 0.116 Tg; 0.093 cm^-3, 23.0 ng m^-3 at 0.1 Tg) | abstract, Sects. 1-2, App. B | `density_geometry_revisit.py` (`dgr`) | `density_geometry_revisit.json` (`densities`) |
+| particle densities at the sensitivity (0.098 cm^-3, 24.1 ng m^-3 at 0.105 Tg; 0.093 cm^-3, 23.0 ng m^-3 at 0.1 Tg) | abstract, Sects. 1-2, App. B | `density_geometry_revisit.py` (`dgr`) | `density_geometry_revisit.json` (`densities`) |
 | equatorial injection (+-1 deg, 89 hPa: best bin 0.019-0.043 Tg within 20 deg, below 0.1 Tg 69S-73N, 20.5-km level no better than 0.26 Tg) | Sect. 6, App. M | same | `density_geometry_revisit.json` (`geometry`) |
 | orbit revisit statistics (ISS-like 11,029 occultations per year, 2001 within 20 deg, 18-day return; 70-deg orbit 898 and 1512 poleward of 70 deg) | Sect. 6 | same | `density_geometry_revisit.json` (`revisit`) |
 | false-alarm arithmetic | App. K (last subsection; Sect. 5.3 until round 101) | `false_alarm_trials.py` (`far`) | `false_alarm_trials.txt` |
@@ -94,10 +105,10 @@ Tables of earlier candidates that the manuscript no longer inputs:
 
 ## Current model and reproduction entry point
 
-The primary 46-parameter joint retrieval gives 0.116274 Tg (band plus triplet)
-and 0.164335 Tg (the fifteen gas-modeled 7.8-9.3 um elements plus triplet,
+The primary 45-parameter joint retrieval gives 0.105072 Tg (band plus triplet)
+and 0.108048 Tg (the fifteen gas-modeled 7.8-9.3 um elements plus triplet,
 formerly the window option), three sigma per 0.5-km shell at 20 km. The
-manuscript quotes the band value; the diagonal-floor scenario 0.099/0.138 Tg
+manuscript quotes the band value; the diagonal-floor scenario 0.098/0.102 Tg
 was removed from it in round 81 and survives only in the archives. The sections
 below retain historical provenance; this map and Sect. 0 specify the active calculations.
 
@@ -235,11 +246,11 @@ Figures shipped in `figures/` that are **not** in the paper: `ace_ash_positive_c
 
 ## 4. Primary numbers and comparison archive inventory
 
-The active headline values are 0.116274/0.164335 Tg from
+The active headline values are 0.105072/0.108048 Tg from
 `outputs/closure_final.json`, `estimator/{posterior_3sig_band_tg,posterior_3sig_window_tg}`.
 The covariance-scenario archive `outputs/uncertainty_model.json` gives
-0.116405/0.164520 Tg; these numerical differences do not change the quoted
-0.116 Tg band value (the window values round to 0.164 and 0.165 Tg).
+0.105190/0.108169 Tg; these numerical differences do not change the quoted
+0.105 Tg band value (the 7.8-9.3 um values round to 0.108 Tg).
 The current closure is `outputs/closure_final.json`, its convergence audit is
 `outputs/closure_stability.json`, and the gas decomposition is
 `outputs/gas_budget_conditioning.json`. The single-sounding decision threshold

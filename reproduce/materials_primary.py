@@ -78,7 +78,7 @@ def joint_sigma(K_mir, K_tri, rows="band", triplet=True):
 def two_stage(floors_od, shell_rows, shell_trip, rows="band", triplet=True):
     idx = np.arange(n_mir) if rows == "band" else win
     t_all = np.r_[shell_trip[0], shell_rows[idx, 0]]
-    nuis = [np.r_[shell_trip[j], shell_rows[idx, j]] for j in range(1, 7)]
+    nuis = [np.r_[shell_trip[j], shell_rows[idx, j]] for j in range(1, C.N_AER)]
     sig_all = np.r_[np.sqrt(np.diag(S_tri)), floors_od[idx] * M1_PER_OD]
     ch = np.arange(len(t_all)) if triplet else np.arange(3, len(t_all))
     sa, _, R2 = cbt.marginal(ch, nuis, sig_all, t_all)
@@ -111,7 +111,7 @@ def main():
     t0 = time.time()
     res = dict(script="reproduce/materials_primary.py", round=74, correlation_length_um=ell, aerosol_prior=AER_FLAT, materials={})
     # the paper's shell rows for the sulfate columns (two-stage reference)
-    shell_bg = np.zeros((n_mir, 7))
+    shell_bg = np.zeros((n_mir, C.N_AER))
     for n, c in enumerate(band_el):
         if c < 9.25:
             m = (C.lam_coarse >= c - C.EL_HALF_UM) & (C.lam_coarse < c + C.EL_HALF_UM); shell_bg[n] = C.shell_c[:, m].mean(axis=1)

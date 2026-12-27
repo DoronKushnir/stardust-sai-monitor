@@ -16,18 +16,18 @@ PART A  K-sweep: K log-spaced channels 385-1550 nm, uniform fractional
         two-component background with nuisance sets
           A2      (two amplitudes; 3-param fit with silica)
           A2+rs   (+ fine-mode PSD; 5-param fit)
-          full    (+ coarse-mode PSD; 7-param fit)
+          full    (+ the visible/NIR offset of the gray term; 6-param fit)
         plus the Franta-silica robustness check and the measured-phi
         variant at K = 16.
 PART B  Forward-model input table (the tab:input replacement): per-channel
-        fine/coarse/total sulfate extinction, silica extinction, adopted
+        sulfate/gray/total background extinction, silica extinction, adopted
         errors and silica/sulfate ratios at z = 20 km.
 PART C  The mid-infrared continuum alternative (Sect. 3.4) under the
         calibrated background: Wrana3 + one continuum channel (3.8 and
         4.0 um, 0.25-um boxcar) at the 4-param convention (A1+rs, directly
         comparable to the reststrahlen 4-param row), and the modern
         comparison: extended vis/NIR + continuum channel vs + window,
-        full 7-param.  Also K = 16 with one channel moved to 4.0 um.
+        full fit.  Also K = 16 with one channel moved to 4.0 um.
 PART D  Window-mode extras: reproduction check against the archived
         rounds-25b numbers (asserts), floor-scale scan (all measured MIR
         window floors x f), per-element silica extinction on the 0.1-um
@@ -42,7 +42,7 @@ PART D  Window-mode extras: reproduction check against the archived
         'floor_scan_band01_triplet', 'mmin_7p_band01_triplet').
 PART E  Loading scan: the calibrated microphysics on the same profile
         scaled to SAOD525 = 0.003 / 0.0045 (calibrated) / 0.010 / 0.0083*
-        (*the post-HT matched anchor), full 7-param window mode.
+        (*the post-HT matched anchor), full fit window mode.
 
 Results (2026-09-15 run) are quoted in the script output and archived to
 outputs/calibrated_background_problem.json.
@@ -105,30 +105,18 @@ class GenBackground(TwoComponentBackground):
 
     def __init__(self, bext, *a, **k):
         super().__init__(*a, **k)
-        self._bext = bext
-
-    def component_ext(self):
-        return [self._bext(self._col(r, s, f)) for r, s, f in self.comps]
-
-    def psd_derivs(self, i):
-        r0, s0, f = self.comps[i]
-        dr, ds = self.fd * r0, self.fd * s0
-        er = (self._bext(self._col(r0 + dr, s0, f))
-              - self._bext(self._col(r0 - dr, s0, f))) / (2 * dr)
-        es = (self._bext(self._col(r0, s0 + ds, f))
-              - self._bext(self._col(r0, s0 - ds, f))) / (2 * ds)
-        return er, es
+        self._ext = bext
 
 
 def nuisance_sets(bg):
     exts = bg.component_ext()
     s_total = np.sum(exts, axis=0)
     jr_f, js_f = bg.psd_derivs(0)
-    jr_c, js_c = bg.psd_derivs(1)
+    sh_c = list(bg.psd_derivs(1))
     return s_total, {
         'A2 (3-param)':    [exts[0], exts[1]],
         'A2+rs (5-param)': [exts[0], exts[1], jr_f, js_f],
-        'full 7-param':    [exts[0], exts[1], jr_f, js_f, jr_c, js_c],
+        'full fit':    [exts[0], exts[1], jr_f, js_f, *sh_c],
     }, exts
 
 
@@ -183,7 +171,7 @@ def main():
     # (a) Franta silica optics
     t_fr = bext(sai_layer(silica_ri_franta))
     sig = PHI_SWEEP * s_total
-    for lab in ('A2+rs (5-param)', 'full 7-param'):
+    for lab in ('A2+rs (5-param)', 'full fit'):
         sa, _, R2 = marginal(idx, nsets[lab], sig, t_fr)
         print(f"  Franta silica    {lab:18s} M_min = {3 * sa:7.2f} Tg  "
               f"(1-R2 = {1 - R2:.2e})")
@@ -193,7 +181,7 @@ def main():
     phi_l = np.interp(np.log(wl), np.log(PHI_MEAS_WL), PHI_MEAS)
     sig_m = phi_l * s_total
     t_sil = bext(sai_layer(silica_ri))
-    for lab in ('A2+rs (5-param)', 'full 7-param'):
+    for lab in ('A2+rs (5-param)', 'full fit'):
         sa, _, R2 = marginal(idx, nsets[lab], sig_m, t_sil)
         print(f"  measured phi(l)  {lab:18s} M_min = {3 * sa:7.2f} Tg")
         arch["k16_variants"][f"measured-phi {lab}"] = dict(mmin_tg=3 * sa)
@@ -211,14 +199,14 @@ def main():
     sig7 = np.maximum(PHI * s_tot7, ALPHA_FLOOR)
     sig7[I874] = SIG_874_ABS
     arch["input_table"] = []
-    print(f"  {'lam [nm]':>9s} {'s_fine':>10s} {'s_coarse':>10s} "
+    print(f"  {'lam [nm]':>9s} {'s_fine':>10s} {'s_gray':>10s} "
           f"{'s_total':>10s} {'t_sil':>10s} {'sigma':>10s} {'t/s':>7s}")
     for j, lam in enumerate(WL_NM):
         print(f"  {lam:9.0f} {exts7[0][j]:10.3e} {exts7[1][j]:10.3e} "
               f"{s_tot7[j]:10.3e} {t7[j]:10.3e} {sig7[j]:10.3e} "
               f"{t7[j] / s_tot7[j]:7.3f}")
         arch["input_table"].append(dict(
-            lam_nm=lam, s_fine=exts7[0][j], s_coarse=exts7[1][j],
+            lam_nm=lam, s_fine=exts7[0][j], s_gray=exts7[1][j],
             s_total=s_tot7[j], t_sil=t7[j], sigma=sig7[j],
             ratio=t7[j] / s_tot7[j]))
 
@@ -257,7 +245,7 @@ def main():
     t_e = bext_e(sai_layer(silica_ri))
     sig_e = np.maximum(PHI[:I874] * s_te[:I874], ALPHA_FLOOR)
     sig_e = np.r_[sig_e, 1.5e-8]
-    for lab in ('A2+rs (5-param)', 'full 7-param'):
+    for lab in ('A2+rs (5-param)', 'full fit'):
         sa, _, R2 = marginal(np.arange(len(wl_e)), nsets_e[lab], sig_e,
                              t_e)
         tagv = f"{3 * sa:7.3f}" if np.isfinite(sa) else "    ---"
@@ -272,7 +260,7 @@ def main():
     s_tk, nsets_k, _ = nuisance_sets(bg_k)
     t_k = bext_k(sai_layer(silica_ri))
     sig_k = PHI_SWEEP * s_tk
-    for lab in ('A2+rs (5-param)', 'full 7-param'):
+    for lab in ('A2+rs (5-param)', 'full fit'):
         sa, _, R2 = marginal(np.arange(16), nsets_k[lab], sig_k, t_k)
         print(f"  K=16 w/ one 4.0-um channel: {lab:18s} M_min = "
               f"{3 * sa:7.2f} Tg  (1-R2 = {1 - R2:.2e})")
@@ -299,7 +287,7 @@ def main():
     ref = prev["results"]["CALIBRATED quiet (LM65T223, 2-comp)"][
         "window 7.8-9.3 @0.1: measured floors"]
     for lab, refl in (('A2+rs (5-param)', 'A2+rs (5-param)'),
-                      ('full 7-param', 'full 7-param')):
+                      ('full fit', 'full fit')):
         sa, tperp, R2 = marginal(idx_all, nsets_w[lab], sig_w, t_w)
         want = ref[refl]['vis/NIR 6 + window']['mmin_tg']
         print(f"  reproduce {lab:18s}: M_min = {3 * sa:.4f} Tg "
@@ -310,21 +298,21 @@ def main():
     # round 31 (Doron): the quoted roster is the Wrana heritage triplet
     # (448, 756, 1544 nm) + window; the six-channel roster is footnoted
     idx_tri = np.r_[[0, 1, 5], np.arange(I874, len(wl_w))]
-    for lab in ('A2+rs (5-param)', 'full 7-param'):
+    for lab in ('A2+rs (5-param)', 'full fit'):
         sa, tperp, R2 = marginal(idx_tri, nsets_w[lab], sig_w, t_w)
         print(f"  triplet + window {lab:18s}: M_min = {3 * sa:.4f} Tg; "
               f"||t_perp|| = {tperp:.1f}; 1-R2 = {1 - R2:.4f}")
         arch[f"window_triplet {lab}"] = dict(mmin_tg=3 * sa, tperp=tperp,
                                              one_minus_R2=1 - R2)
-    # floor-scale scan (full 7-param), both rosters
+    # floor-scale scan (full fit), both rosters
     arch["floor_scan"] = {}
     arch["floor_scan_triplet"] = {}
     for f in (0.5, 0.7, 1.0, 1.5, 2.0, 3.0):
         sig_f = np.r_[np.maximum(PHI[:I874] * s_tw[:I874], ALPHA_FLOOR),
                       f * sig_win]
-        sa, _, _ = marginal(idx_all, nsets_w['full 7-param'], sig_f, t_w)
-        sa_t, _, _ = marginal(idx_tri, nsets_w['full 7-param'], sig_f, t_w)
-        print(f"  floors x {f:3.1f}: full 7-param M_min = {3 * sa:.3f} Tg "
+        sa, _, _ = marginal(idx_all, nsets_w['full fit'], sig_f, t_w)
+        sa_t, _, _ = marginal(idx_tri, nsets_w['full fit'], sig_f, t_w)
+        print(f"  floors x {f:3.1f}: full fit M_min = {3 * sa:.3f} Tg "
               f"(six channels), {3 * sa_t:.3f} Tg (triplet)")
         arch["floor_scan"][f] = 3 * sa
         arch["floor_scan_triplet"][f] = 3 * sa_t
@@ -343,7 +331,7 @@ def main():
     t_b_fr = bext_b(sai_layer(silica_ri_franta))
     idx_tri_b = np.r_[[0, 1, 5], np.arange(I874, len(wl_b))]
     sig_b = np.r_[np.maximum(PHI[:I874] * s_tb[:I874], ALPHA_FLOOR), sig_b01]
-    for lab in ('A2+rs (5-param)', 'full 7-param'):
+    for lab in ('A2+rs (5-param)', 'full fit'):
         sa, tperp, R2 = marginal(idx_tri_b, nsets_b[lab], sig_b, t_b)
         want = prev["results"]["CALIBRATED quiet (LM65T223, 2-comp)"][
             "band 8-13 @0.1: measured floors"][lab]["triplet + band01"]["mmin_tg"]
@@ -360,8 +348,8 @@ def main():
     for f in (0.5, 0.7, 1.0, 1.5, 2.0, 3.0):
         sig_f = np.r_[np.maximum(PHI[:I874] * s_tb[:I874], ALPHA_FLOOR),
                       f * sig_b01]
-        sa_t, _, _ = marginal(idx_tri_b, nsets_b['full 7-param'], sig_f, t_b)
-        print(f"  band01 floors x {f:3.1f}: full 7-param M_min = {3 * sa_t:.3f} Tg (triplet)")
+        sa_t, _, _ = marginal(idx_tri_b, nsets_b['full fit'], sig_f, t_b)
+        print(f"  band01 floors x {f:3.1f}: full fit M_min = {3 * sa_t:.3f} Tg (triplet)")
         arch["floor_scan_band01_triplet"][f] = 3 * sa_t
     # per-element silica extinction and sulfate ratios on the window grid
     j874 = int(np.argmin(np.abs(win_c - 8.75))) + I874
@@ -387,7 +375,7 @@ def main():
 
     # ---- PART E: loading scan ----------------------------------------------
     print("\n" + "=" * 72)
-    print("PART E: loading scan (window mode, full 7-param, measured "
+    print("PART E: loading scan (window mode, full fit, measured "
           "floors)")
     arch["loading"] = {}
     for saod in (0.003, saod_cal, 0.0083, 0.010):
@@ -398,24 +386,24 @@ def main():
         t_s = t_w
         sig_s = np.r_[np.maximum(PHI[:I874] * s_ts[:I874], ALPHA_FLOOR),
                       sig_win]
-        sa, _, _ = marginal(idx_all, nsets_s['full 7-param'], sig_s, t_s)
+        sa, _, _ = marginal(idx_all, nsets_s['full fit'], sig_s, t_s)
         sa5, _, _ = marginal(idx_all, nsets_s['A2+rs (5-param)'], sig_s,
                              t_s)
-        sa_t, _, _ = marginal(idx_tri, nsets_s['full 7-param'], sig_s, t_s)
+        sa_t, _, _ = marginal(idx_tri, nsets_s['full fit'], sig_s, t_s)
         sa5_t, _, _ = marginal(idx_tri, nsets_s['A2+rs (5-param)'], sig_s,
                                t_s)
-        # round 33: band01 (triplet, full 7-param) at the same loading
+        # round 33: band01 (triplet, full fit) at the same loading
         bg_sb = GenBackground(bext_b, alpha_cal * scale, CAL_QUIET,
                               ri_lm65, wt65, T65)
         s_tsb, nsets_sb, _ = nuisance_sets(bg_sb)
         sig_sb = np.r_[np.maximum(PHI[:I874] * s_tsb[:I874], ALPHA_FLOOR),
                        sig_b01]
-        sa_b, _, _ = marginal(idx_tri_b, nsets_sb['full 7-param'], sig_sb, t_b)
+        sa_b, _, _ = marginal(idx_tri_b, nsets_sb['full fit'], sig_sb, t_b)
         print(f"  SAOD525 = {saod:.4f} (x{scale:4.2f}): 5-param "
-              f"{3 * sa5:.3f} Tg, full 7-param {3 * sa:.3f} Tg (six "
-              f"channels); triplet: 5-param {3 * sa5_t:.3f}, full 7-param "
+              f"{3 * sa5:.3f} Tg, full fit {3 * sa:.3f} Tg (six "
+              f"channels); triplet: 5-param {3 * sa5_t:.3f}, full fit "
               f"{3 * sa_t:.3f} Tg")
-        print(f"    band01 triplet full 7-param: {3 * sa_b:.3f} Tg")
+        print(f"    band01 triplet full fit: {3 * sa_b:.3f} Tg")
         arch["loading"][f"{saod:.4f}"] = dict(mmin_5p=3 * sa5,
                                               mmin_7p=3 * sa,
                                               mmin_5p_triplet=3 * sa5_t,
@@ -453,7 +441,7 @@ def franta_window():
     idx_all = np.arange(len(wl_w))
     res = {}
     idx_tri = np.r_[[0, 1, 5], np.arange(I874, len(wl_w))]
-    for lab in ('A2+rs (5-param)', 'full 7-param'):
+    for lab in ('A2+rs (5-param)', 'full fit'):
         sa, tperp, R2 = marginal(idx_all, nsets_w[lab], sig_w, t_fr)
         print(f"  Franta window {lab:18s}: M_min = {3 * sa:.4f} Tg  "
               f"(1-R2 = {1 - R2:.2e})")
@@ -472,7 +460,7 @@ def franta_window():
                                         np.arange(I874, len(wl_w))],
                'extended + window': idx_all}
     for rlab, idx in rosters.items():
-        for lab in ('A2+rs (5-param)', 'full 7-param'):
+        for lab in ('A2+rs (5-param)', 'full fit'):
             sa, tperp, R2 = marginal(idx, nsets_w[lab], sig_w, t_kt)
             tagv = f"{3 * sa:.4f}" if np.isfinite(sa) else "---"
             print(f"  {rlab:18s} {lab:18s}: M_min = {tagv} Tg")

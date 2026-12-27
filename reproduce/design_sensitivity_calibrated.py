@@ -5,7 +5,7 @@ CALIBRATED two-component background with the nominal configuration
 (round 32, Doron): the Wrana heritage triplet (448, 756, 1544 nm) plus
 the whole 8-13 um band at 0.1-um sampling (45 elements; round 33) or its
 minimal 15-element subset, the 7.8-9.3 um window, measured
-per-element floors, full 7-parameter background fit, z = 20 km.
+per-element floors, full background fit, z = 20 km.
 
 Machinery imported bit-identically from calibrated_background_thresholds.py
 (member optics, GloSSAC 20-25N undisturbed profile, TwoComponentBackground,
@@ -71,7 +71,7 @@ for p in (_ROOT, _HERE):
         sys.path.insert(0, str(p))
 
 from calibrated_background_thresholds import (  # noqa: E402
-    ALT, iz, RMED_SIL_NM, SIGMA_SIL, ALPHA_FLOOR, CAL_QUIET,
+    ALT, iz, RMED_SIL_NM, SIGMA_SIL, ALPHA_FLOOR, CAL_QUIET, component_derivatives,
     TwoComponentBackground, glossac_2025N_quiet_profile, marginal,
     member_ri)
 from saimon.materials import SilicaRefractiveIndex  # noqa: E402
@@ -135,14 +135,7 @@ class ElementSet:
                                     ri, wt, T)
         cols = bg.columns()
         exts = [self.prof(c) for c in cols]
-        ders = []
-        for i, (r0, s0, f) in enumerate(comps):
-            dr, ds = bg.fd * r0, bg.fd * s0
-            er = (self.prof(bg.column(i, dr=+dr))
-                  - self.prof(bg.column(i, dr=-dr))) / (2 * dr)
-            es = (self.prof(bg.column(i, ds=+ds))
-                  - self.prof(bg.column(i, ds=-ds))) / (2 * ds)
-            ders.append((er, es))
+        ders = component_derivatives(bg, self.prof)
         return exts, ders
 
     def mmin(self, exts, ders, t_prof, k=iz, g_vis=1.0, mir_scale=1.0,
@@ -175,9 +168,9 @@ def compute(dry_run=False, family_only=False):
                        thr["band01_floors_m1"])]
     cq = thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]
     ref = {"window 7.8-9.3 @0.1": cq["window 7.8-9.3 @0.1: measured floors"][
-               "full 7-param"]["triplet + window"]["mmin_tg"],
+               "full fit"]["triplet + window"]["mmin_tg"],
            "band 8-13 @0.1": cq["band 8-13 @0.1: measured floors"][
-               "full 7-param"]["triplet + band01"]["mmin_tg"]}
+               "full fit"]["triplet + band01"]["mmin_tg"]}
 
     ri65, wt65, T65 = member_ri("LM65T223")
     ri_kp = SilicaRefractiveIndex("data/optics/SiO2_KitamuraPopova.yml")
@@ -205,7 +198,7 @@ def compute(dry_run=False, family_only=False):
         t_nom = es.prof(sil())
         m0, tperp, r2 = es.mmin(exts, ders, t_nom)
         m0_5, _, _ = es.mmin(exts, ders, t_nom, nset='std')
-        print(f"  baseline full 7-param: {m0:.4f} Tg (||t_perp|| {tperp:.1f}, "
+        print(f"  baseline full fit: {m0:.4f} Tg (||t_perp|| {tperp:.1f}, "
               f"1-R2 {r2:.3f}); 5-param {m0_5:.4f}"
               + (f"; archived {ref[es.name]:.4f}" if es.name in ref else ""))
         if es.name in ref:
@@ -229,8 +222,8 @@ def compute(dry_run=False, family_only=False):
         res["second_member_tperp"] = tperp_b
         print(f"  enlarged family: third mode (r_med {THIRD_MODE['rmed_nm']:.0f} nm, "
               f"sigma {THIRD_MODE['sigma']}, {THIRD_MODE['fine_share']:.0%} of the fine "
-              f"share; 10 params) {m3:.4f} Tg (||t_perp|| {tperp3:.1f}); "
-              f"second member {SECOND_MEMBER} as free column (8 params) {m_b:.4f} Tg "
+              f"share; 9 params) {m3:.4f} Tg (||t_perp|| {tperp3:.1f}); "
+              f"second member {SECOND_MEMBER} as free column (7 params) {m_b:.4f} Tg "
               f"(||t_perp|| {tperp_b:.1f})")
         if family_only:
             arch["sets"][es.name] = res
@@ -267,8 +260,7 @@ def compute(dry_run=False, family_only=False):
         k = iz
         s_tot = sum(e[k] for e in exts)
         sig = np.r_[np.maximum(VIS_PHI * s_tot[:N_VIS], ALPHA_FLOOR), es.floors]
-        N = np.column_stack([exts[0][k], exts[1][k], ders[0][0][k],
-                             ders[0][1][k], ders[1][0][k], ders[1][1][k],
+        N = np.column_stack([exts[0][k], exts[1][k], *[d[k] for g in ders for d in g],
                              t_nom[k]]) / sig[:, None]
         d = (t_aggs['8 Tg/yr'][k] - t_nom[k]) / sig
         d_perp = d - N @ np.linalg.lstsq(N, d, rcond=None)[0]
@@ -295,19 +287,19 @@ def compute(dry_run=False, family_only=False):
     prob = json.load(open(_ROOT / "outputs" / "calibrated_background_problem.json"))
     arch["archived"] = {
         "window": dict(
-            post_ht=ph["window 7.8-9.3 @0.1: measured floors"]["full 7-param"]["triplet + window"]["mmin_tg"],
-            optics_swap=os_["window 7.8-9.3 @0.1: measured floors"]["full 7-param"]["triplet + window"]["mmin_tg"],
-            mir_offset=cq["window 7.8-9.3 @0.1: measured floors"]["7-param + MIR offs"]["triplet + window"]["mmin_tg"],
-            uniform_floors=cq["window 7.8-9.3 @0.1: uniform 1.5e-8 floors"]["full 7-param"]["triplet + window"]["mmin_tg"],
+            post_ht=ph["window 7.8-9.3 @0.1: measured floors"]["full fit"]["triplet + window"]["mmin_tg"],
+            optics_swap=os_["window 7.8-9.3 @0.1: measured floors"]["full fit"]["triplet + window"]["mmin_tg"],
+            mir_offset=cq["window 7.8-9.3 @0.1: measured floors"]["full fit + MIR offs"]["triplet + window"]["mmin_tg"],
+            uniform_floors=cq["window 7.8-9.3 @0.1: uniform 1.5e-8 floors"]["full fit"]["triplet + window"]["mmin_tg"],
             floor_scan=prob["floor_scan_triplet"],
             loading={k: v["mmin_7p_triplet"] for k, v in prob["loading"].items()}),
         "band": dict(
             floor_scan=prob["floor_scan_band01_triplet"],
             loading={k: v["mmin_7p_band01_triplet"] for k, v in prob["loading"].items()},
-            post_ht=ph["band 8-13 @0.1: measured floors"]["full 7-param"]["triplet + band01"]["mmin_tg"],
-            optics_swap=os_["band 8-13 @0.1: measured floors"]["full 7-param"]["triplet + band01"]["mmin_tg"],
-            mir_offset=cq["band 8-13 @0.1: measured floors"]["7-param + MIR offs"]["triplet + band01"]["mmin_tg"],
-            uniform_floors=cq["band 8-13 @0.1: uniform 1.5e-8 floors"]["full 7-param"]["triplet + band01"]["mmin_tg"]),
+            post_ht=ph["band 8-13 @0.1: measured floors"]["full fit"]["triplet + band01"]["mmin_tg"],
+            optics_swap=os_["band 8-13 @0.1: measured floors"]["full fit"]["triplet + band01"]["mmin_tg"],
+            mir_offset=cq["band 8-13 @0.1: measured floors"]["full fit + MIR offs"]["triplet + band01"]["mmin_tg"],
+            uniform_floors=cq["band 8-13 @0.1: uniform 1.5e-8 floors"]["full fit"]["triplet + band01"]["mmin_tg"]),
     }
     arch["enlarged_family"] = dict(third_mode=THIRD_MODE, second_member=SECOND_MEMBER)
     out = OUT_JSON

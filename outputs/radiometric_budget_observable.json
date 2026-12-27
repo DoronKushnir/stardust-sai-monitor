@@ -7,22 +7,22 @@
   "8.80": {
    "tau_gas_element": 0.4062,
    "tau_gas_mean": 1.196,
-   "tau_total_element": 0.4911,
+   "tau_total_element": 0.451,
    "n_grid": 11,
    "tau_gas_element_landscape_meanOD": 1.173,
-   "tau_total_element_landscape_meanOD": 1.258,
+   "tau_total_element_landscape_meanOD": 1.218,
    "source": "line-resolved element observable -ln<T> of Appendix D4 (element_observable_closure.json)"
   },
   "11.40": {
    "tau_gas_element": 0.2579,
    "tau_gas_mean": 0.2585,
-   "tau_total_element": 0.3174,
+   "tau_total_element": 0.2815,
    "n_grid": 11
   },
   "20.40": {
    "tau_gas_element": 0.08608,
    "tau_gas_mean": 0.0899,
-   "tau_total_element": 0.1217,
+   "tau_total_element": 0.1042,
    "n_grid": 11
   },
   "window_elements_tau_gas": {
@@ -52,8 +52,8 @@
    "dwell_0.5": {
     "inputs": {
      "lambda_um": 8.8,
-     "tau_atm": 0.4911,
-     "T": 0.612,
+     "tau_atm": 0.451,
+     "T": 0.637,
      "dwell_s": 0.5,
      "n_ref_samples": 100,
      "E_disk_5772K_W_m2_um": 0.4683,
@@ -66,14 +66,14 @@
     },
     "signal": {
      "P_element_TOA_W": 2.113e-06,
-     "P_element_atm_W": 1.293e-06,
+     "P_element_atm_W": 1.346e-06,
      "P_pixel_TOA_W": 9.468e-09,
-     "P_pixel_atm_W": 5.794e-09,
+     "P_pixel_atm_W": 6.031e-09,
      "P_bkg_pixel_W": 2.656e-11,
      "P_bkg_element_W": 5.929e-09,
-     "bkg_over_signal_pixel_atm": 0.004584,
+     "bkg_over_signal_pixel_atm": 0.004404,
      "photons_TOA_per_sample": 37450000000000.0,
-     "photons_atm_per_sample": 22920000000000.0,
+     "photons_atm_per_sample": 23860000000000.0,
      "photons_bkg_per_sample": 105100000000.0
     },
     "noise": {
@@ -82,40 +82,40 @@
      "sigma_det_per_sample_W": 2.54e-11,
      "snr_shot_TOA": 6111000.0,
      "snr_nep_TOA": 83210.0,
-     "snr_shot_atm": 4776000.0,
-     "snr_nep_atm": 50920.0
+     "snr_shot_atm": 4874000.0,
+     "snr_nep_atm": 53000.0
     },
     "result": {
      "SNR_single_TOA": 83200.0,
-     "SNR_single_atm": 50920.0,
+     "SNR_single_atm": 53000.0,
      "SNR_reference_100samples": 832000.0,
-     "sigmaT_over_T": 1.968e-05,
-     "SNR_T_ratio": 50820.0,
-     "SNR_net_with_cap2000": 1998.0,
-     "sigma_alpha_random_m1": 1.352e-10,
+     "sigmaT_over_T": 1.891e-05,
+     "SNR_T_ratio": 52890.0,
+     "SNR_net_with_cap2000": 1999.0,
+     "sigma_alpha_random_m1": 1.299e-10,
      "sigma_alpha_net_m1": 3.439e-09,
      "limited_by": "systematics cap",
      "floor_m1": 1.692e-08,
-     "floor_ratio_random": 0.007993
+     "floor_ratio_random": 0.00768
     },
     "separated_terms_attenuated_sample": {
-     "T": 0.612,
-     "y": 0.4911,
-     "shot_fractional": 2.094e-07,
-     "detector_fractional": 1.964e-05,
+     "T": 0.637,
+     "y": 0.451,
+     "shot_fractional": 2.052e-07,
+     "detector_fractional": 1.887e-05,
      "reference_fractional": 1.202e-06,
      "systematic_floor_fractional": 0.0005,
-     "detector_over_shot": 93.79,
+     "detector_over_shot": 91.96,
      "scaling": "shot ~ e^{y/2}, detector ~ e^{y} (additive), floor: per sample and element, covariance not known",
-     "total_random_fractional": 1.968e-05,
+     "total_random_fractional": 1.891e-05,
      "total_with_floor_fractional": 0.0005004
     }
    },
    "dwell_0.17": {
     "inputs": {
      "lambda_um": 8.8,
-     "tau_atm": 0.4911,
-     "T": 0.612,
+     "tau_atm": 0.451,
+     "T": 0.637,
      "dwell_s": 0.1667,
      "n_ref_samples": 100,
      "E_disk_5772K_W_m2_um": 0.4683,
@@ -128,14 +128,14 @@
     },
     "signal": {
      "P_element_TOA_W": 2.113e-06,
-     "P_element_atm_W": 1.293e-06,
+     "P_element_atm_W": 1.346e-06,
      "P_pixel_TOA_W": 9.468e-09,
-     "P_pixel_atm_W": 5.794e-09,
+     "P_pixel_atm_W": 6.031e-09,
      "P_bkg_pixel_W": 2.656e-11,
      "P_bkg_element_W": 5.929e-09,
-     "bkg_over_signal_pixel_atm": 0.004584,
+     "bkg_over_signal_pixel_atm": 0.004404,
      "photons_TOA_per_sample": 12480000000000.0,
-     "photons_atm_per_sample": 7639000000000.0,
+     "photons_atm_per_sample": 7952000000000.0,
      "photons_bkg_per_sample": 35020000000.0
     },
     "noise": {
@@ -144,33 +144,33 @@
      "sigma_det_per_sample_W": 4.399e-11,
      "snr_shot_TOA": 3528000.0,
      "snr_nep_TOA": 48040.0,
-     "snr_shot_atm": 2758000.0,
-     "snr_nep_atm": 29400.0
+     "snr_shot_atm": 2814000.0,
+     "snr_nep_atm": 30600.0
     },
     "result": {
      "SNR_single_TOA": 48040.0,
-     "SNR_single_atm": 29400.0,
+     "SNR_single_atm": 30600.0,
      "SNR_reference_100samples": 480400.0,
-     "sigmaT_over_T": 3.408e-05,
-     "SNR_T_ratio": 29340.0,
-     "SNR_net_with_cap2000": 1995.0,
-     "sigma_alpha_random_m1": 2.343e-10,
-     "sigma_alpha_net_m1": 3.445e-09,
+     "sigmaT_over_T": 3.275e-05,
+     "SNR_T_ratio": 30540.0,
+     "SNR_net_with_cap2000": 1996.0,
+     "sigma_alpha_random_m1": 2.251e-10,
+     "sigma_alpha_net_m1": 3.444e-09,
      "limited_by": "systematics cap",
      "floor_m1": 1.692e-08,
-     "floor_ratio_random": 0.01384
+     "floor_ratio_random": 0.0133
     },
     "separated_terms_attenuated_sample": {
-     "T": 0.612,
-     "y": 0.4911,
-     "shot_fractional": 3.626e-07,
-     "detector_fractional": 3.401e-05,
+     "T": 0.637,
+     "y": 0.451,
+     "shot_fractional": 3.554e-07,
+     "detector_fractional": 3.268e-05,
      "reference_fractional": 2.082e-06,
      "systematic_floor_fractional": 0.0005,
-     "detector_over_shot": 93.81,
+     "detector_over_shot": 91.96,
      "scaling": "shot ~ e^{y/2}, detector ~ e^{y} (additive), floor: per sample and element, covariance not known",
-     "total_random_fractional": 3.408e-05,
-     "total_with_floor_fractional": 0.0005012
+     "total_random_fractional": 3.275e-05,
+     "total_with_floor_fractional": 0.0005011
     }
    }
   },
@@ -178,8 +178,8 @@
    "dwell_0.5": {
     "inputs": {
      "lambda_um": 11.4,
-     "tau_atm": 0.3174,
-     "T": 0.728,
+     "tau_atm": 0.2815,
+     "T": 0.7547,
      "dwell_s": 0.5,
      "n_ref_samples": 100,
      "E_disk_5772K_W_m2_um": 0.172,
@@ -192,14 +192,14 @@
     },
     "signal": {
      "P_element_TOA_W": 7.761e-07,
-     "P_element_atm_W": 5.65e-07,
+     "P_element_atm_W": 5.857e-07,
      "P_pixel_TOA_W": 3.477e-09,
-     "P_pixel_atm_W": 2.531e-09,
+     "P_pixel_atm_W": 2.624e-09,
      "P_bkg_pixel_W": 2.55e-11,
      "P_bkg_element_W": 5.692e-09,
-     "bkg_over_signal_pixel_atm": 0.01007,
+     "bkg_over_signal_pixel_atm": 0.009719,
      "photons_TOA_per_sample": 17820000000000.0,
-     "photons_atm_per_sample": 12970000000000.0,
+     "photons_atm_per_sample": 13440000000000.0,
      "photons_bkg_per_sample": 130700000000.0
     },
     "noise": {
@@ -208,40 +208,40 @@
      "sigma_det_per_sample_W": 2.54e-11,
      "snr_shot_TOA": 4205000.0,
      "snr_nep_TOA": 30560.0,
-     "snr_shot_atm": 3583000.0,
-     "snr_nep_atm": 22250.0
+     "snr_shot_atm": 3649000.0,
+     "snr_nep_atm": 23060.0
     },
     "result": {
      "SNR_single_TOA": 30560.0,
-     "SNR_single_atm": 22250.0,
+     "SNR_single_atm": 23060.0,
      "SNR_reference_100samples": 305600.0,
-     "sigmaT_over_T": 4.507e-05,
-     "SNR_T_ratio": 22190.0,
+     "sigmaT_over_T": 4.349e-05,
+     "SNR_T_ratio": 22990.0,
      "SNR_net_with_cap2000": 1992.0,
-     "sigma_alpha_random_m1": 3.098e-10,
-     "sigma_alpha_net_m1": 3.451e-09,
+     "sigma_alpha_random_m1": 2.989e-10,
+     "sigma_alpha_net_m1": 3.45e-09,
      "limited_by": "systematics cap",
      "floor_m1": 1.2e-08,
-     "floor_ratio_random": 0.02582
+     "floor_ratio_random": 0.02491
     },
     "separated_terms_attenuated_sample": {
-     "T": 0.728,
-     "y": 0.3174,
-     "shot_fractional": 2.791e-07,
-     "detector_fractional": 4.494e-05,
+     "T": 0.7547,
+     "y": 0.2815,
+     "shot_fractional": 2.74e-07,
+     "detector_fractional": 4.337e-05,
      "reference_fractional": 3.272e-06,
      "systematic_floor_fractional": 0.0005,
-     "detector_over_shot": 161.0,
+     "detector_over_shot": 158.2,
      "scaling": "shot ~ e^{y/2}, detector ~ e^{y} (additive), floor: per sample and element, covariance not known",
-     "total_random_fractional": 4.506e-05,
-     "total_with_floor_fractional": 0.000502
+     "total_random_fractional": 4.349e-05,
+     "total_with_floor_fractional": 0.0005019
     }
    },
    "dwell_0.17": {
     "inputs": {
      "lambda_um": 11.4,
-     "tau_atm": 0.3174,
-     "T": 0.728,
+     "tau_atm": 0.2815,
+     "T": 0.7547,
      "dwell_s": 0.1667,
      "n_ref_samples": 100,
      "E_disk_5772K_W_m2_um": 0.172,
@@ -254,14 +254,14 @@
     },
     "signal": {
      "P_element_TOA_W": 7.761e-07,
-     "P_element_atm_W": 5.65e-07,
+     "P_element_atm_W": 5.857e-07,
      "P_pixel_TOA_W": 3.477e-09,
-     "P_pixel_atm_W": 2.531e-09,
+     "P_pixel_atm_W": 2.624e-09,
      "P_bkg_pixel_W": 2.55e-11,
      "P_bkg_element_W": 5.692e-09,
-     "bkg_over_signal_pixel_atm": 0.01007,
+     "bkg_over_signal_pixel_atm": 0.009719,
      "photons_TOA_per_sample": 5939000000000.0,
-     "photons_atm_per_sample": 4324000000000.0,
+     "photons_atm_per_sample": 4482000000000.0,
      "photons_bkg_per_sample": 43560000000.0
     },
     "noise": {
@@ -270,33 +270,33 @@
      "sigma_det_per_sample_W": 4.399e-11,
      "snr_shot_TOA": 2428000.0,
      "snr_nep_TOA": 17640.0,
-     "snr_shot_atm": 2069000.0,
-     "snr_nep_atm": 12840.0
+     "snr_shot_atm": 2107000.0,
+     "snr_nep_atm": 13310.0
     },
     "result": {
      "SNR_single_TOA": 17640.0,
-     "SNR_single_atm": 12840.0,
+     "SNR_single_atm": 13310.0,
      "SNR_reference_100samples": 176400.0,
-     "sigmaT_over_T": 7.807e-05,
-     "SNR_T_ratio": 12810.0,
-     "SNR_net_with_cap2000": 1976.0,
-     "sigma_alpha_random_m1": 5.366e-10,
-     "sigma_alpha_net_m1": 3.478e-09,
+     "sigmaT_over_T": 7.533e-05,
+     "SNR_T_ratio": 13280.0,
+     "SNR_net_with_cap2000": 1978.0,
+     "sigma_alpha_random_m1": 5.178e-10,
+     "sigma_alpha_net_m1": 3.476e-09,
      "limited_by": "systematics cap",
      "floor_m1": 1.2e-08,
-     "floor_ratio_random": 0.04472
+     "floor_ratio_random": 0.04315
     },
     "separated_terms_attenuated_sample": {
-     "T": 0.728,
-     "y": 0.3174,
-     "shot_fractional": 4.833e-07,
-     "detector_fractional": 7.788e-05,
+     "T": 0.7547,
+     "y": 0.2815,
+     "shot_fractional": 4.746e-07,
+     "detector_fractional": 7.513e-05,
      "reference_fractional": 5.669e-06,
      "systematic_floor_fractional": 0.0005,
-     "detector_over_shot": 161.1,
+     "detector_over_shot": 158.3,
      "scaling": "shot ~ e^{y/2}, detector ~ e^{y} (additive), floor: per sample and element, covariance not known",
-     "total_random_fractional": 7.809e-05,
-     "total_with_floor_fractional": 0.0005061
+     "total_random_fractional": 7.535e-05,
+     "total_with_floor_fractional": 0.0005056
     }
    }
   },
@@ -304,8 +304,8 @@
    "dwell_0.5": {
     "inputs": {
      "lambda_um": 20.4,
-     "tau_atm": 0.1217,
-     "T": 0.8854,
+     "tau_atm": 0.1042,
+     "T": 0.901,
      "dwell_s": 0.5,
      "n_ref_samples": 100,
      "E_disk_5772K_W_m2_um": 0.01762,
@@ -318,14 +318,14 @@
     },
     "signal": {
      "P_element_TOA_W": 7.954e-08,
-     "P_element_atm_W": 7.042e-08,
+     "P_element_atm_W": 7.166e-08,
      "P_pixel_TOA_W": 3.563e-10,
-     "P_pixel_atm_W": 3.155e-10,
+     "P_pixel_atm_W": 3.21e-10,
      "P_bkg_pixel_W": 9.682e-12,
      "P_bkg_element_W": 2.161e-09,
-     "bkg_over_signal_pixel_atm": 0.03069,
+     "bkg_over_signal_pixel_atm": 0.03016,
      "photons_TOA_per_sample": 3267000000000.0,
-     "photons_atm_per_sample": 2893000000000.0,
+     "photons_atm_per_sample": 2944000000000.0,
      "photons_bkg_per_sample": 88780000000.0
     },
     "noise": {
@@ -334,40 +334,40 @@
      "sigma_det_per_sample_W": 2.54e-11,
      "snr_shot_TOA": 1783000.0,
      "snr_nep_TOA": 3131.0,
-     "snr_shot_atm": 1675000.0,
-     "snr_nep_atm": 2773.0
+     "snr_shot_atm": 1690000.0,
+     "snr_nep_atm": 2822.0
     },
     "result": {
      "SNR_single_TOA": 3131.0,
-     "SNR_single_atm": 2773.0,
+     "SNR_single_atm": 2822.0,
      "SNR_reference_100samples": 31310.0,
-     "sigmaT_over_T": 0.0003621,
-     "SNR_T_ratio": 2762.0,
-     "SNR_net_with_cap2000": 1620.0,
-     "sigma_alpha_random_m1": 2.489e-09,
-     "sigma_alpha_net_m1": 4.243e-09,
+     "sigmaT_over_T": 0.0003559,
+     "SNR_T_ratio": 2810.0,
+     "SNR_net_with_cap2000": 1629.0,
+     "sigma_alpha_random_m1": 2.446e-09,
+     "sigma_alpha_net_m1": 4.218e-09,
      "limited_by": "systematics cap",
      "floor_m1": 3.4e-09,
-     "floor_ratio_random": 0.732
+     "floor_ratio_random": 0.7194
     },
     "separated_terms_attenuated_sample": {
-     "T": 0.8854,
-     "y": 0.1217,
-     "shot_fractional": 5.97e-07,
-     "detector_fractional": 0.0003606,
+     "T": 0.901,
+     "y": 0.1042,
+     "shot_fractional": 5.917e-07,
+     "detector_fractional": 0.0003544,
      "reference_fractional": 3.194e-05,
      "systematic_floor_fractional": 0.0005,
-     "detector_over_shot": 604.0,
+     "detector_over_shot": 598.9,
      "scaling": "shot ~ e^{y/2}, detector ~ e^{y} (additive), floor: per sample and element, covariance not known",
-     "total_random_fractional": 0.000362,
-     "total_with_floor_fractional": 0.0006173
+     "total_random_fractional": 0.0003558,
+     "total_with_floor_fractional": 0.0006137
     }
    },
    "dwell_0.17": {
     "inputs": {
      "lambda_um": 20.4,
-     "tau_atm": 0.1217,
-     "T": 0.8854,
+     "tau_atm": 0.1042,
+     "T": 0.901,
      "dwell_s": 0.1667,
      "n_ref_samples": 100,
      "E_disk_5772K_W_m2_um": 0.01762,
@@ -380,14 +380,14 @@
     },
     "signal": {
      "P_element_TOA_W": 7.954e-08,
-     "P_element_atm_W": 7.042e-08,
+     "P_element_atm_W": 7.166e-08,
      "P_pixel_TOA_W": 3.563e-10,
-     "P_pixel_atm_W": 3.155e-10,
+     "P_pixel_atm_W": 3.21e-10,
      "P_bkg_pixel_W": 9.682e-12,
      "P_bkg_element_W": 2.161e-09,
-     "bkg_over_signal_pixel_atm": 0.03069,
+     "bkg_over_signal_pixel_atm": 0.03016,
      "photons_TOA_per_sample": 1089000000000.0,
-     "photons_atm_per_sample": 964300000000.0,
+     "photons_atm_per_sample": 981300000000.0,
      "photons_bkg_per_sample": 29590000000.0
     },
     "noise": {
@@ -396,33 +396,33 @@
      "sigma_det_per_sample_W": 4.399e-11,
      "snr_shot_TOA": 1030000.0,
      "snr_nep_TOA": 1808.0,
-     "snr_shot_atm": 967200.0,
-     "snr_nep_atm": 1601.0
+     "snr_shot_atm": 976000.0,
+     "snr_nep_atm": 1629.0
     },
     "result": {
      "SNR_single_TOA": 1808.0,
-     "SNR_single_atm": 1601.0,
+     "SNR_single_atm": 1629.0,
      "SNR_reference_100samples": 18080.0,
-     "sigmaT_over_T": 0.0006271,
-     "SNR_T_ratio": 1595.0,
-     "SNR_net_with_cap2000": 1247.0,
-     "sigma_alpha_random_m1": 4.311e-09,
-     "sigma_alpha_net_m1": 5.513e-09,
+     "sigmaT_over_T": 0.0006164,
+     "SNR_T_ratio": 1622.0,
+     "SNR_net_with_cap2000": 1260.0,
+     "sigma_alpha_random_m1": 4.237e-09,
+     "sigma_alpha_net_m1": 5.455e-09,
      "limited_by": "detector NEP",
      "floor_m1": 3.4e-09,
-     "floor_ratio_random": 1.268
+     "floor_ratio_random": 1.246
     },
     "separated_terms_attenuated_sample": {
-     "T": 0.8854,
-     "y": 0.1217,
-     "shot_fractional": 1.034e-06,
-     "detector_fractional": 0.0006246,
+     "T": 0.901,
+     "y": 0.1042,
+     "shot_fractional": 1.025e-06,
+     "detector_fractional": 0.0006139,
      "reference_fractional": 5.531e-05,
      "systematic_floor_fractional": 0.0005,
-     "detector_over_shot": 604.1,
+     "detector_over_shot": 599.1,
      "scaling": "shot ~ e^{y/2}, detector ~ e^{y} (additive), floor: per sample and element, covariance not known",
-     "total_random_fractional": 0.0006271,
-     "total_with_floor_fractional": 0.000802
+     "total_random_fractional": 0.0006164,
+     "total_with_floor_fractional": 0.0007937
     }
    }
   }
@@ -430,8 +430,8 @@
  "ratio_cancellation_observable": {
   "budget_fractional": 0.0005,
   "lambda_um": 8.8,
-  "tau": 0.4911,
-  "T": 0.6119,
+  "tau": 0.451,
+  "T": 0.637,
   "cancelled_by_ratio": [
    "absolute radiometric calibration",
    "optical throughput (mirrors, grating, filters)",
@@ -448,14 +448,14 @@
   ],
   "offset_requirement": {
    "P_element_TOA_W": 2.113e-06,
-   "P_element_atm_W": 1.293e-06,
+   "P_element_atm_W": 1.346e-06,
    "P_bkg_element_W": 5.929e-09,
-   "dB_allowed_W": 6.466e-10,
-   "fraction_of_background_to_know": 0.1091,
-   "background_over_attenuated_solar": 0.004584
+   "dB_allowed_W": 6.731e-10,
+   "fraction_of_background_to_know": 0.1135,
+   "background_over_attenuated_solar": 0.004404
   },
   "nonlinearity_requirement": {
-   "quadratic_coefficient_e2_max": 0.001288
+   "quadratic_coefficient_e2_max": 0.001377
   },
   "drift_requirement": {
    "dt_ref_to_sample_s": [

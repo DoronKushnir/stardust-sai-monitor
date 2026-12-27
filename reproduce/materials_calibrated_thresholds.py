@@ -64,7 +64,7 @@ for p in (_ROOT, _HERE):
         sys.path.insert(0, str(p))
 
 from calibrated_background_thresholds import (  # noqa: E402
-    ALT, iz, CAL_QUIET, CAL_POSTHT, ALPHA_FLOOR, RMED_SIL_NM, SIGMA_SIL,
+    ALT, iz, CAL_QUIET, CAL_POSTHT, ALPHA_FLOOR, RMED_SIL_NM, SIGMA_SIL, component_derivatives,
     TwoComponentBackground, glossac_2025N_quiet_profile, marginal, member_ri)
 from design_sensitivity_calibrated import ElementSet, VIS_NM, VIS_PHI, N_VIS  # noqa: E402
 from detectability_2d_calibrated import Engine, BRACKETS  # noqa: E402
@@ -155,18 +155,13 @@ def far_background(fs: FarSet, comps, member):
     bg = TwoComponentBackground(glossac_2025N_quiet_profile(), comps, ri, wt, T)
     cols = bg.columns()
     exts = [fs.prof(c) for c in cols]
-    ders = []
-    for i, (r0, s0, f) in enumerate(comps):
-        dr, ds = bg.fd * r0, bg.fd * s0
-        er = (fs.prof(bg.column(i, dr=+dr)) - fs.prof(bg.column(i, dr=-dr))) / (2 * dr)
-        es_ = (fs.prof(bg.column(i, ds=+ds)) - fs.prof(bg.column(i, ds=-ds))) / (2 * ds)
-        ders.append((er, es_))
+    ders = component_derivatives(bg, fs.prof)
     return exts, ders
 
 
 def mmin_general(exts, ders, sig, t, idx):
     k = iz
-    cols = [exts[0][k], exts[1][k], ders[0][0][k], ders[0][1][k], ders[1][0][k], ders[1][1][k]]
+    cols = [exts[0][k], exts[1][k], *[d[k] for g in ders for d in g]]
     sa, tperp, R2 = marginal(np.asarray(idx), cols, sig, t)
     return 3 * sa, tperp, (1 - R2 if np.isfinite(R2) else None)
 
@@ -194,7 +189,7 @@ def main():
             cache = ENGINE_DIR / f"engine_{sname}_{bname}.npz"
             assert cache.exists(), cache
             engines[(sname, bname)] = Engine(es, comps, member, alpha525, None, cache=cache)
-    ref = thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]["band 8-13 @0.1: measured floors"]["full 7-param"]["triplet + band01"]["mmin_tg"]
+    ref = thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]["band 8-13 @0.1: measured floors"]["full fit"]["triplet + band01"]["mmin_tg"]
     for mat, lay in layers.items():
         r = {}
         for sname, es in (("band", es_band), ("window", es_win)):
@@ -228,8 +223,7 @@ def main():
         exts_f, ders_f = far_background(fs, comps, member)
         # concatenate: [vis(3) + band01(46)] from the cached engine, then far-IR
         exts = [np.concatenate([eng_b.exts[i], exts_f[i]], axis=1) for i in range(2)]
-        ders = [(np.concatenate([eng_b.ders[i][0], ders_f[i][0]], axis=1),
-                 np.concatenate([eng_b.ders[i][1], ders_f[i][1]], axis=1)) for i in range(2)]
+        ders = [tuple(np.concatenate([a, b], axis=1) for a, b in zip(eng_b.ders[i], ders_f[i])) for i in range(2)]
         t = np.concatenate([es_band.prof(lay)[iz], fs.prof(lay)[iz]])
         s_tot = sum(e[iz] for e in exts)
         sig = np.r_[np.maximum(VIS_PHI * s_tot[:N_VIS], ALPHA_FLOOR), es_band.floors, f_far]
@@ -261,8 +255,7 @@ def main():
           f"(floor held at {f_red[0]:.2e}) ...", flush=True)
     exts_r, ders_r = far_background(rs, comps, member)
     exts = [np.concatenate([eng_b.exts[i], exts_r[i]], axis=1) for i in range(2)]
-    ders = [(np.concatenate([eng_b.ders[i][0], ders_r[i][0]], axis=1),
-             np.concatenate([eng_b.ders[i][1], ders_r[i][1]], axis=1)) for i in range(2)]
+    ders = [tuple(np.concatenate([a, b], axis=1) for a, b in zip(eng_b.ders[i], ders_r[i])) for i in range(2)]
     res["red_extension"] = dict(elements_um=list(map(float, c_red)), floor_m1=float(f_red[0]), quiet={})
     for mat, lay in layers.items():
         t = np.concatenate([es_band.prof(lay)[iz], rs.prof(lay)[iz]])

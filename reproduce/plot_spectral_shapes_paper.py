@@ -48,6 +48,7 @@ if str(_THIS.parent) not in sys.path:
 from calibrated_background_thresholds import (  # noqa: E402
     member_ri, glossac_2025N_quiet_profile)
 from calibrated_background_problem import CAL_QUIET  # noqa: E402
+from calibrated_background_thresholds import TwoComponentBackground  # noqa: E402
 
 plt.rcParams.update({
     "font.family": "STIXGeneral",
@@ -85,14 +86,11 @@ alpha_sil_franta = sai_franta.extinction_profile_m1(wl_m)[iz, :]
 ri_lm65, wt65, T65 = member_ri("LM65T223")
 alpha_cal = glossac_2025N_quiet_profile()
 comps = []
-for rmed, sg, frac in CAL_QUIET:
-    colm = make_profile_column(ALT, frac * alpha_cal, rmed, sg,
-                               weight_percent_h2so4=wt65,
-                               temperature_k=T65,
-                               refractive_index=ri_lm65)
+_bg = TwoComponentBackground(alpha_cal, CAL_QUIET, ri_lm65, wt65, T65)
+for colm in _bg.columns():
     comps.append(colm.extinction_profile_m1(wl_m)[iz, :])
-alpha_fine, alpha_coarse = comps
-alpha_sulf = alpha_fine + alpha_coarse
+alpha_fine, alpha_gray = comps          # round 127: the fine sulfate mode and the gray term
+alpha_sulf = alpha_fine + alpha_gray
 
 i525 = int(np.argmin(np.abs(wl_um - 0.525)))
 norm = lambda arr: arr / arr[i525]
@@ -106,13 +104,12 @@ ax.plot(wl_um, norm(alpha_sil), color='black', lw=3.0,
 ax.plot(wl_um, norm(alpha_sil_franta), color='red', lw=2.2, ls=(0, (4, 2)),
         label=r'Silica (same PSD, Franta 2016 optical constants)')
 ax.plot(wl_um, norm(alpha_sulf), color='tab:blue', lw=2.6, ls='-',
-        label='Sulfate (calibrated two-component background)')
+        label='Calibrated background (sulfate and gray term)')
 ax.plot(wl_um, norm_tot(alpha_fine), color='tab:blue', lw=1.8, ls=':',
-        label=r'fine mode (60 nm, $\sigma_\mathrm{psd}=1.6$; 82\% of 525 nm)'
-        .replace(r'\%', '%'))
-ax.plot(wl_um, norm_tot(alpha_coarse), color='tab:blue', lw=1.8,
+        label=rf'sulfate ({CAL_QUIET[0][0]:.0f} nm, $\sigma_\mathrm{{psd}}={CAL_QUIET[0][1]:g}$)')
+ax.plot(wl_um, norm_tot(alpha_gray), color='tab:blue', lw=1.8,
         ls=(0, (5, 2, 1, 2)),
-        label=r'coarse mode (1.5 $\mu$m, $\sigma_\mathrm{psd}=1.8$; 18% of 525 nm)')
+        label=rf'gray term ({100 * CAL_QUIET[1][2] / (CAL_QUIET[0][2] + CAL_QUIET[1][2]):.0f}% of 525 nm)')
 
 # Channel markers: same five channels as the refractive-index figure
 # (round 3): three Wrana channels + two reststrahlen channels, all dashed

@@ -4,23 +4,23 @@
  "level_km": 20.465590299712925,
  "models": {
   "band_adopted_const": {
-   "fixed_level_best_tg": 2.225495747487597,
-   "best_bin_core_tg": 0.015017176241934058,
+   "fixed_level_best_tg": 1.9968827729402956,
+   "best_bin_core_tg": 0.013843940648137138,
    "core_lat_deg": 41.000000000000014,
    "core_best_altitude_km": 16.059302287739364
   },
   "band_adopted_atlas": {
-   "fixed_level_best_tg": 2.225495747487597,
-   "best_bin_core_tg": 0.03376930738623887,
+   "fixed_level_best_tg": 1.9968827729402956,
+   "best_bin_core_tg": 0.02610336811911363,
    "core_lat_deg": 41.000000000000014,
    "core_best_altitude_km": 16.059302287739364
   },
   "window_adopted_const": {
-   "fixed_level_best_tg": 3.088939156567006,
-   "best_bin_core_tg": 0.022810947283513815,
+   "fixed_level_best_tg": 2.054394417377882,
+   "best_bin_core_tg": 0.01396065714533652,
    "core_lat_deg": 41.000000000000014,
    "core_best_altitude_km": 16.059302287739364
   }
  },
- "check_51hPa_core_tg": 0.03026341772266315
+ "check_51hPa_core_tg": 0.027154316943479494
 }

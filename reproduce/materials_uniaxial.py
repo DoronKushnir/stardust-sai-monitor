@@ -194,7 +194,7 @@ def setup():
         cache = MCT.ENGINE_DIR / f"engine_band_{bname}.npz"
         assert cache.exists(), cache
         engines[bname] = Engine(es, comps, member, alpha525, None, cache=cache)
-    ref = thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]["band 8-13 @0.1: measured floors"]["full 7-param"]["triplet + band01"]["mmin_tg"]
+    ref = thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]["band 8-13 @0.1: measured floors"]["full fit"]["triplet + band01"]["mmin_tg"]
     return es, engines, ref
 
 

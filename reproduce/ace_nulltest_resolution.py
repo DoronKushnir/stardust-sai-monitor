@@ -6,7 +6,7 @@ arbitrary?  can one resolution serve both?).
 
 Same machinery as reproduce/ace_fullspectrum_retrieval.py (imported): the 101
 ensemble occultations, self-calibrated slant OD near 20.5 km, the full
-seven-parameter calibrated background + silica + constant, linearized
+calibrated background (sulfate amplitude, radius and width) + silica + constant, linearized
 around the calibrated background at the occultation's own tangent height.
 The residual spectrum and the basis columns are box-averaged into
 contiguous elements of width dlam (transmission-weighted for the data,
@@ -166,7 +166,7 @@ def main():
             if not ok_ph:
                 res["ranges"][rname][str(dlam)] = dict(n_elements=per_phase[0]["n_elements"], usable=False)
                 print(f"{rname:8s} dlam={dlam:4.2f}: {per_phase[0]['n_elements']:3d} el, "
-                      f"too few elements for the 8-parameter fit")
+                      f"too few elements for the fit")
                 continue
             se = np.array([r["sigma_emp"] for r in ok_ph]); sf = np.array([r["sigma_formal"] for r in ok_ph])
             row = dict(n_elements=per_phase[0]["n_elements"], usable=True,

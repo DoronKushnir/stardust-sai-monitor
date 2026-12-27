@@ -1,110 +1,110 @@
 # round 70 item 6: marginal() span test, SVD_RTOL=1e-10, TPERP_RTOL=1e-08
 configuration                                                           K nuis rank |t_perp|/|t| smin/smax  M_min new  M_min old   archived  verdict
-band: A2+rs (5-param), triplet + band01                                50    4    4    3.157e-01   4.8e-02    0.09379    0.09379    0.09379  identifiable
-band: A2+rs (5-param), band01 alone                                    47    4    4    4.396e-01   1.8e-05    0.14217    0.14217    0.14217  identifiable
-band: full 7-param, triplet + band01                                   50    6    6    2.989e-01   3.6e-02    0.09906    0.09906    0.09906  identifiable
-band: full 7-param, band01 alone                                       47    6    6    3.621e-01   5.6e-06    0.17260    0.17260    0.17260  identifiable
-band: 7-param + MIR offs, triplet + band01                             50    7    7    2.967e-01   1.0e-02    0.09978    0.09978    0.09978  identifiable
-band: 7-param + MIR offs, band01 alone                                 47    7    7    3.615e-01   4.3e-06    0.17288    0.17288    0.17287  identifiable
-window: A2+rs (5-param), triplet + window                              18    4    4    2.888e-01   4.3e-02    0.10258    0.10258    0.10258  identifiable
-window: A2+rs (5-param), window alone                                  15    4    4    2.536e-01   5.1e-06    0.24710    0.24710    0.24710  identifiable
-window: full 7-param, triplet + window                                 18    6    6    2.141e-01   2.0e-02    0.13839    0.13839    0.13839  identifiable
-window: full 7-param, window alone                                     15    6    6    1.771e-01   1.1e-06    0.35393    0.35393    0.35393  identifiable
-window: 7-param + MIR offs, triplet + window                           18    7    7    1.162e-01   5.4e-03    0.25496    0.25496    0.25496  identifiable
-window: 7-param + MIR offs, window alone                               15    7    7    1.491e-01   1.0e-06    0.42044    0.42044    0.42043  identifiable
-element: A1+rs (4-param), (a) triplet alone 448/756/1544 [fractional]   3    3    3    3.283e-16   4.8e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: A1+rs (4-param), (b) triplet + 8.80 um element [fractional]    4    3    3    1.368e-01   5.8e-02    0.22686    0.22686    0.22686  identifiable
-element: A1+rs (4-param), vis/NIR six alone [fractional]                6    3    3    8.547e-02   8.8e-03    0.27460    0.27460        nan  identifiable
-element: A1+rs (4-param), baseline roster (+1021, 1250) + element [fractional]  6    3    3    1.461e-01   4.7e-02    0.17774    0.17774    0.17774  identifiable
-element: A1+rs (4-param), extended roster (+869) + element [fractional]  7    3    3    1.287e-01   4.0e-02    0.17511    0.17511    0.17511  identifiable
-element: A2 (3-param), (a) triplet alone 448/756/1544 [fractional]      3    2    2    2.732e-01   4.4e-01    0.12306    0.12306        nan  identifiable
-element: A2 (3-param), (b) triplet + 8.80 um element [fractional]       4    2    2    2.941e-01   4.3e-01    0.10557    0.10557    0.10557  identifiable
-element: A2 (3-param), vis/NIR six alone [fractional]                   6    2    2    2.194e-01   4.2e-01    0.10698    0.10698        nan  identifiable
-element: A2 (3-param), baseline roster (+1021, 1250) + element [fractional]  6    2    2    2.597e-01   4.6e-01    0.09998    0.09998    0.09998  identifiable
-element: A2 (3-param), extended roster (+869) + element [fractional]    7    2    2    2.361e-01   4.1e-01    0.09547    0.09547    0.09547  identifiable
-element: A2+rs (5-param), (a) triplet alone 448/756/1544 [fractional]   3    4    3    2.422e-16   2.6e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: A2+rs (5-param), (b) triplet + 8.80 um element [fractional]    4    4    4    7.534e-16   4.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: A2+rs (5-param), vis/NIR six alone [fractional]                6    4    4    4.605e-03   4.7e-03    5.09667    5.09667        nan  identifiable
-element: A2+rs (5-param), baseline roster (+1021, 1250) + element [fractional]  6    4    4    2.892e-03   3.3e-02    8.97872    8.97872    8.97872  identifiable
-element: A2+rs (5-param), extended roster (+869) + element [fractional]  7    4    4    5.952e-03   2.8e-02    3.78735    3.78735    3.78735  identifiable
-element: A2+rs+rc (6-param), (a) triplet alone 448/756/1544 [fractional]  3    5    3    3.649e-16   5.2e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: A2+rs+rc (6-param), (b) triplet + 8.80 um element [fractional]  4    5    4    6.282e-16   3.0e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: A2+rs+rc (6-param), vis/NIR six alone [fractional]             6    5    5    4.108e-03   5.7e-04    5.71264    5.71264        nan  identifiable
-element: A2+rs+rc (6-param), baseline roster (+1021, 1250) + element [fractional]  6    5    5    1.386e-03   1.6e-03   18.73043   18.73043   18.73043  identifiable
-element: A2+rs+rc (6-param), extended roster (+869) + element [fractional]  7    5    5    5.470e-03   1.4e-03    4.12082    4.12082    4.12082  identifiable
-element: full 7-param, (a) triplet alone 448/756/1544 [fractional]      3    6    3    2.979e-16   5.2e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: full 7-param, (b) triplet + 8.80 um element [fractional]       4    6    4    4.291e-16   2.8e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: full 7-param, vis/NIR six alone [fractional]                   6    6    6    5.162e-16   1.7e-05        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: full 7-param, baseline roster (+1021, 1250) + element [fractional]  6    6    6    4.959e-16   5.5e-05        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: full 7-param, extended roster (+869) + element [fractional]    7    6    6    4.975e-03   4.8e-05    4.53075    4.53075        nan  identifiable
-element: A1+rs (4-param), (a) triplet alone 448/756/1544 [with SNR=2000 floor]  3    3    3    3.283e-16   4.8e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: A1+rs (4-param), (b) triplet + 8.80 um element [with SNR=2000 floor]  4    3    3    1.368e-01   5.8e-02    0.22686    0.22686    0.22686  identifiable
-element: A1+rs (4-param), vis/NIR six alone [with SNR=2000 floor]       6    3    3    8.547e-02   8.8e-03    0.27460    0.27460        nan  identifiable
-element: A1+rs (4-param), baseline roster (+1021, 1250) + element [with SNR=2000 floor]  6    3    3    1.461e-01   4.7e-02    0.17774    0.17774    0.17774  identifiable
-element: A1+rs (4-param), extended roster (+869) + element [with SNR=2000 floor]  7    3    3    1.287e-01   4.0e-02    0.17511    0.17511    0.17511  identifiable
-element: A2 (3-param), (a) triplet alone 448/756/1544 [with SNR=2000 floor]  3    2    2    2.732e-01   4.4e-01    0.12306    0.12306        nan  identifiable
-element: A2 (3-param), (b) triplet + 8.80 um element [with SNR=2000 floor]  4    2    2    2.941e-01   4.3e-01    0.10557    0.10557    0.10557  identifiable
-element: A2 (3-param), vis/NIR six alone [with SNR=2000 floor]          6    2    2    2.194e-01   4.2e-01    0.10698    0.10698        nan  identifiable
-element: A2 (3-param), baseline roster (+1021, 1250) + element [with SNR=2000 floor]  6    2    2    2.597e-01   4.6e-01    0.09998    0.09998    0.09998  identifiable
-element: A2 (3-param), extended roster (+869) + element [with SNR=2000 floor]  7    2    2    2.361e-01   4.1e-01    0.09547    0.09547    0.09547  identifiable
-element: A2+rs (5-param), (a) triplet alone 448/756/1544 [with SNR=2000 floor]  3    4    3    2.422e-16   2.6e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: A2+rs (5-param), (b) triplet + 8.80 um element [with SNR=2000 floor]  4    4    4    7.534e-16   4.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: A2+rs (5-param), vis/NIR six alone [with SNR=2000 floor]       6    4    4    4.605e-03   4.7e-03    5.09667    5.09667        nan  identifiable
-element: A2+rs (5-param), baseline roster (+1021, 1250) + element [with SNR=2000 floor]  6    4    4    2.892e-03   3.3e-02    8.97872    8.97872    8.97872  identifiable
-element: A2+rs (5-param), extended roster (+869) + element [with SNR=2000 floor]  7    4    4    5.952e-03   2.8e-02    3.78735    3.78735    3.78735  identifiable
-element: A2+rs+rc (6-param), (a) triplet alone 448/756/1544 [with SNR=2000 floor]  3    5    3    3.649e-16   5.2e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: A2+rs+rc (6-param), (b) triplet + 8.80 um element [with SNR=2000 floor]  4    5    4    6.282e-16   3.0e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: A2+rs+rc (6-param), vis/NIR six alone [with SNR=2000 floor]    6    5    5    4.108e-03   5.7e-04    5.71264    5.71264        nan  identifiable
-element: A2+rs+rc (6-param), baseline roster (+1021, 1250) + element [with SNR=2000 floor]  6    5    5    1.386e-03   1.6e-03   18.73043   18.73043   18.73043  identifiable
-element: A2+rs+rc (6-param), extended roster (+869) + element [with SNR=2000 floor]  7    5    5    5.470e-03   1.4e-03    4.12082    4.12082    4.12082  identifiable
-element: full 7-param, (a) triplet alone 448/756/1544 [with SNR=2000 floor]  3    6    3    2.979e-16   5.2e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: full 7-param, (b) triplet + 8.80 um element [with SNR=2000 floor]  4    6    4    4.291e-16   2.8e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: full 7-param, vis/NIR six alone [with SNR=2000 floor]          6    6    6    5.162e-16   1.7e-05        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: full 7-param, baseline roster (+1021, 1250) + element [with SNR=2000 floor]  6    6    6    4.959e-16   5.5e-05        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-element: full 7-param, extended roster (+869) + element [with SNR=2000 floor]  7    6    6    4.975e-03   4.8e-05    4.53075    4.53075        nan  identifiable
-(c) triplet + 3.8 um: A1+rs (4-param) [floor 1.692e-08]                 4    3    3    7.727e-03   2.9e-02    3.52234    3.52234        nan  identifiable
-(c) triplet + 3.8 um: A2 (3-param) [floor 1.692e-08]                    4    2    2    2.417e-01   3.2e-01    0.11262    0.11262        nan  identifiable
-(c) triplet + 3.8 um: A2+rs (5-param) [floor 1.692e-08]                 4    4    4    5.659e-16   4.0e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(c) triplet + 3.8 um: A2+rs+rc (6-param) [floor 1.692e-08]              4    5    4    7.193e-16   6.8e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(c) triplet + 3.8 um: full 7-param [floor 1.692e-08]                    4    6    4    9.905e-16   6.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(c) triplet + 3.8 um: A1+rs (4-param) [floor 1.500e-08]                 4    3    3    7.749e-03   3.2e-02    3.51230    3.51230    3.51230  identifiable
-(c) triplet + 3.8 um: A2 (3-param) [floor 1.500e-08]                    4    2    2    2.645e-01   3.2e-01    0.10291    0.10291        nan  identifiable
-(c) triplet + 3.8 um: A2+rs (5-param) [floor 1.500e-08]                 4    4    4    2.671e-16   4.0e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(c) triplet + 3.8 um: A2+rs+rc (6-param) [floor 1.500e-08]              4    5    4    1.310e-15   6.7e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(c) triplet + 3.8 um: full 7-param [floor 1.500e-08]                    4    6    4    7.071e-16   6.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(c) triplet + 4.0 um: A1+rs (4-param) [floor 1.692e-08]                 4    3    3    8.814e-03   2.7e-02    3.08803    3.08803        nan  identifiable
-(c) triplet + 4.0 um: A2 (3-param) [floor 1.692e-08]                    4    2    2    2.392e-01   3.2e-01    0.11377    0.11377        nan  identifiable
-(c) triplet + 4.0 um: A2+rs (5-param) [floor 1.692e-08]                 4    4    4    4.713e-16   3.5e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(c) triplet + 4.0 um: A2+rs+rc (6-param) [floor 1.692e-08]              4    5    4    3.498e-16   6.6e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(c) triplet + 4.0 um: full 7-param [floor 1.692e-08]                    4    6    4    3.868e-16   6.2e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(c) triplet + 4.0 um: A1+rs (4-param) [floor 1.500e-08]                 4    3    3    8.843e-03   3.0e-02    3.07782    3.07782    3.07782  identifiable
-(c) triplet + 4.0 um: A2 (3-param) [floor 1.500e-08]                    4    2    2    2.617e-01   3.2e-01    0.10401    0.10401        nan  identifiable
-(c) triplet + 4.0 um: A2+rs (5-param) [floor 1.500e-08]                 4    4    4    7.326e-16   3.5e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(c) triplet + 4.0 um: A2+rs+rc (6-param) [floor 1.500e-08]              4    5    4    9.721e-16   6.6e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(c) triplet + 4.0 um: full 7-param [floor 1.500e-08]                    4    6    4    5.036e-16   6.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-six vis/NIR + 3.8 um: A2+rs (5-param) [floor 1.5e-8]                    7    4    4    3.352e-02   1.8e-02    0.70019    0.70019    0.70019  identifiable
-six vis/NIR + 3.8 um: full 7-param [floor 1.5e-8]                       7    6    6    3.903e-03   7.5e-04    6.01367    6.01367    6.01367  identifiable
-(d) K=3 log-spaced vis/NIR: A2 (3-param)                                3    2    2    4.118e-01   6.5e-01    0.09634    0.09634        nan  identifiable
-(d) K=3 log-spaced vis/NIR: A2+rs (5-param)                             3    4    3    1.993e-16   3.7e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(d) K=3 log-spaced vis/NIR: A2+rs+rc (6-param)                          3    5    3    6.390e-16   4.8e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(d) K=3 log-spaced vis/NIR: full 7-param                                3    6    3    4.531e-16   4.7e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(d) K=4 log-spaced vis/NIR: A2 (3-param)                                4    2    2    3.532e-01   6.1e-01    0.09184    0.09184    0.09184  identifiable
-(d) K=4 log-spaced vis/NIR: A2+rs (5-param)                             4    4    4    3.542e-16   1.4e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(d) K=4 log-spaced vis/NIR: A2+rs+rc (6-param)                          4    5    4    4.994e-16   6.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(d) K=4 log-spaced vis/NIR: full 7-param                                4    6    4    5.392e-16   7.7e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(d) K=5 log-spaced vis/NIR: A2 (3-param)                                5    2    2    3.284e-01   5.9e-01    0.08512    0.08512    0.08512  identifiable
-(d) K=5 log-spaced vis/NIR: A2+rs (5-param)                             5    4    4    1.707e-02   1.4e-02    1.63789    1.63789    1.63789  identifiable
-(d) K=5 log-spaced vis/NIR: A2+rs+rc (6-param)                          5    5    5    3.818e-16   4.3e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(d) K=5 log-spaced vis/NIR: full 7-param                                5    6    5    8.512e-16   1.2e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(d) K=6 log-spaced vis/NIR: A2 (3-param)                                6    2    2    3.101e-01   5.8e-01    0.08096    0.08096    0.08096  identifiable
-(d) K=6 log-spaced vis/NIR: A2+rs (5-param)                             6    4    4    1.520e-02   1.4e-02    1.65143    1.65143    1.65143  identifiable
-(d) K=6 log-spaced vis/NIR: A2+rs+rc (6-param)                          6    5    5    8.029e-03   4.4e-03    3.12710    3.12710        nan  identifiable
-(d) K=6 log-spaced vis/NIR: full 7-param                                6    6    6    4.098e-16   2.7e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
-(d) K=7 log-spaced vis/NIR: A2 (3-param)                                7    2    2    2.965e-01   5.7e-01    0.07781    0.07781    0.07781  identifiable
-(d) K=7 log-spaced vis/NIR: A2+rs (5-param)                             7    4    4    1.434e-02   1.4e-02    1.60824    1.60824    1.60824  identifiable
-(d) K=7 log-spaced vis/NIR: A2+rs+rc (6-param)                          7    5    5    9.542e-03   4.6e-03    2.41780    2.41780        nan  identifiable
-(d) K=7 log-spaced vis/NIR: full 7-param                                7    6    6    4.928e-04   2.6e-03   46.81634   46.81634   46.81634  identifiable
-(d) K=8 log-spaced vis/NIR: A2 (3-param)                                8    2    2    2.938e-01   5.6e-01    0.07212    0.07212    0.07212  identifiable
-(d) K=8 log-spaced vis/NIR: A2+rs (5-param)                             8    4    4    1.097e-02   1.3e-02    1.93056    1.93056    1.93056  identifiable
-(d) K=8 log-spaced vis/NIR: A2+rs+rc (6-param)                          8    5    5    5.611e-03   4.6e-03    3.77591    3.77591        nan  identifiable
-(d) K=8 log-spaced vis/NIR: full 7-param                                8    6    6    4.580e-03   2.8e-03    4.62593    4.62593    4.62593  identifiable
+band: A2+rs (5-param), triplet + band01                                50    4    4    3.137e-01   3.4e-02    0.09724    0.09724    0.09724  identifiable
+band: A2+rs (5-param), band01 alone                                    47    4    4    4.141e-01   2.8e-04    0.15092    0.15092    0.15091  identifiable
+band: full fit, triplet + band01                                       50    5    5    3.095e-01   2.9e-02    0.09855    0.09855    0.09855  identifiable
+band: full fit, band01 alone                                           47    5    4    4.141e-01   2.8e-04    0.15092        inf    0.15091  identifiable
+band: full fit + MIR offs, triplet + band01                            50    6    5    3.095e-01   4.6e-17    0.09855    0.09855    0.09855  identifiable
+band: full fit + MIR offs, band01 alone                                47    6    4    4.141e-01   6.5e-17    0.15092        inf    0.15091  identifiable
+window: A2+rs (5-param), triplet + window                              18    4    4    3.076e-01   1.9e-02    0.09924    0.09924    0.09923  identifiable
+window: A2+rs (5-param), window alone                                  15    4    4    3.936e-01   1.1e-04    0.15922    0.15922    0.15922  identifiable
+window: full fit, triplet + window                                     18    5    5    2.985e-01   9.0e-03    0.10224    0.10224    0.10224  identifiable
+window: full fit, window alone                                         15    5    4    3.936e-01   1.1e-04    0.15922        inf    0.15922  identifiable
+window: full fit + MIR offs, triplet + window                          18    6    5    2.985e-01   3.7e-17    0.10224    0.10224    0.10224  identifiable
+window: full fit + MIR offs, window alone                              15    6    4    3.936e-01   3.0e-17    0.15922        inf    0.15922  identifiable
+element: A1+rs (4-param), (a) triplet alone 448/756/1544 [fractional]   3    3    3    2.027e-16   2.7e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: A1+rs (4-param), (b) triplet + 8.80 um element [fractional]    4    3    3    2.733e-01   3.6e-02    0.11737    0.11737    0.11737  identifiable
+element: A1+rs (4-param), vis/NIR six alone [fractional]                6    3    3    2.410e-02   1.8e-02    0.96415    0.96415        nan  identifiable
+element: A1+rs (4-param), baseline roster (+1021, 1250) + element [fractional]  6    3    3    2.226e-01   2.5e-02    0.11366    0.11366    0.11366  identifiable
+element: A1+rs (4-param), extended roster (+869) + element [fractional]  7    3    3    2.000e-01   2.3e-02    0.11166    0.11166    0.11166  identifiable
+element: A2 (3-param), (a) triplet alone 448/756/1544 [fractional]      3    2    2    1.866e-01   4.7e-01    0.18727    0.18727        nan  identifiable
+element: A2 (3-param), (b) triplet + 8.80 um element [fractional]       4    2    2    3.106e-01   4.6e-01    0.10330    0.10330    0.10330  identifiable
+element: A2 (3-param), vis/NIR six alone [fractional]                   6    2    2    1.550e-01   3.6e-01    0.14992    0.14992        nan  identifiable
+element: A2 (3-param), baseline roster (+1021, 1250) + element [fractional]  6    2    2    2.516e-01   3.9e-01    0.10055    0.10055    0.10055  identifiable
+element: A2 (3-param), extended roster (+869) + element [fractional]    7    2    2    2.271e-01   3.6e-01    0.09831    0.09831    0.09831  identifiable
+element: A2+rs (5-param), (a) triplet alone 448/756/1544 [fractional]   3    4    3    8.277e-17   2.6e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: A2+rs (5-param), (b) triplet + 8.80 um element [fractional]    4    4    4    8.495e-17   8.7e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: A2+rs (5-param), vis/NIR six alone [fractional]                6    4    4    3.413e-03   5.5e-03    6.80722    6.80722        nan  identifiable
+element: A2+rs (5-param), baseline roster (+1021, 1250) + element [fractional]  6    4    4    1.779e-01   8.5e-03    0.14222    0.14222    0.14222  identifiable
+element: A2+rs (5-param), extended roster (+869) + element [fractional]  7    4    4    1.574e-01   7.4e-03    0.14184    0.14184    0.14184  identifiable
+element: A2+rs+rc (6-param), (a) triplet alone 448/756/1544 [fractional]  3    5    3    2.617e-16   2.8e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: A2+rs+rc (6-param), (b) triplet + 8.80 um element [fractional]  4    5    4    5.209e-16   8.0e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: A2+rs+rc (6-param), vis/NIR six alone [fractional]             6    5    4    3.413e-03   4.1e-17    6.80722    6.80722        nan  identifiable
+element: A2+rs+rc (6-param), baseline roster (+1021, 1250) + element [fractional]  6    5    5    2.575e-03   5.5e-03    9.82270    9.82270    9.82270  identifiable
+element: A2+rs+rc (6-param), extended roster (+869) + element [fractional]  7    5    5    3.281e-03   4.8e-03    6.80722    6.80722    6.80722  identifiable
+element: full fit, (a) triplet alone 448/756/1544 [fractional]          3    5    3    2.617e-16   2.8e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: full fit, (b) triplet + 8.80 um element [fractional]           4    5    4    5.209e-16   8.0e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: full fit, vis/NIR six alone [fractional]                       6    5    4    3.413e-03   4.1e-17    6.80722    6.80722        nan  identifiable
+element: full fit, baseline roster (+1021, 1250) + element [fractional]  6    5    5    2.575e-03   5.5e-03    9.82270    9.82270        nan  identifiable
+element: full fit, extended roster (+869) + element [fractional]        7    5    5    3.281e-03   4.8e-03    6.80722    6.80722        nan  identifiable
+element: A1+rs (4-param), (a) triplet alone 448/756/1544 [with SNR=2000 floor]  3    3    3    2.027e-16   2.7e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: A1+rs (4-param), (b) triplet + 8.80 um element [with SNR=2000 floor]  4    3    3    2.733e-01   3.6e-02    0.11737    0.11737    0.11737  identifiable
+element: A1+rs (4-param), vis/NIR six alone [with SNR=2000 floor]       6    3    3    2.410e-02   1.8e-02    0.96415    0.96415        nan  identifiable
+element: A1+rs (4-param), baseline roster (+1021, 1250) + element [with SNR=2000 floor]  6    3    3    2.226e-01   2.5e-02    0.11366    0.11366    0.11366  identifiable
+element: A1+rs (4-param), extended roster (+869) + element [with SNR=2000 floor]  7    3    3    2.000e-01   2.3e-02    0.11166    0.11166    0.11166  identifiable
+element: A2 (3-param), (a) triplet alone 448/756/1544 [with SNR=2000 floor]  3    2    2    1.866e-01   4.7e-01    0.18727    0.18727        nan  identifiable
+element: A2 (3-param), (b) triplet + 8.80 um element [with SNR=2000 floor]  4    2    2    3.106e-01   4.6e-01    0.10330    0.10330    0.10330  identifiable
+element: A2 (3-param), vis/NIR six alone [with SNR=2000 floor]          6    2    2    1.550e-01   3.6e-01    0.14992    0.14992        nan  identifiable
+element: A2 (3-param), baseline roster (+1021, 1250) + element [with SNR=2000 floor]  6    2    2    2.516e-01   3.9e-01    0.10055    0.10055    0.10055  identifiable
+element: A2 (3-param), extended roster (+869) + element [with SNR=2000 floor]  7    2    2    2.271e-01   3.6e-01    0.09831    0.09831    0.09831  identifiable
+element: A2+rs (5-param), (a) triplet alone 448/756/1544 [with SNR=2000 floor]  3    4    3    8.277e-17   2.6e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: A2+rs (5-param), (b) triplet + 8.80 um element [with SNR=2000 floor]  4    4    4    8.495e-17   8.7e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: A2+rs (5-param), vis/NIR six alone [with SNR=2000 floor]       6    4    4    3.413e-03   5.5e-03    6.80722    6.80722        nan  identifiable
+element: A2+rs (5-param), baseline roster (+1021, 1250) + element [with SNR=2000 floor]  6    4    4    1.779e-01   8.5e-03    0.14222    0.14222    0.14222  identifiable
+element: A2+rs (5-param), extended roster (+869) + element [with SNR=2000 floor]  7    4    4    1.574e-01   7.4e-03    0.14184    0.14184    0.14184  identifiable
+element: A2+rs+rc (6-param), (a) triplet alone 448/756/1544 [with SNR=2000 floor]  3    5    3    2.617e-16   2.8e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: A2+rs+rc (6-param), (b) triplet + 8.80 um element [with SNR=2000 floor]  4    5    4    5.209e-16   8.0e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: A2+rs+rc (6-param), vis/NIR six alone [with SNR=2000 floor]    6    5    4    3.413e-03   4.1e-17    6.80722    6.80722        nan  identifiable
+element: A2+rs+rc (6-param), baseline roster (+1021, 1250) + element [with SNR=2000 floor]  6    5    5    2.575e-03   5.5e-03    9.82270    9.82270    9.82270  identifiable
+element: A2+rs+rc (6-param), extended roster (+869) + element [with SNR=2000 floor]  7    5    5    3.281e-03   4.8e-03    6.80722    6.80722    6.80722  identifiable
+element: full fit, (a) triplet alone 448/756/1544 [with SNR=2000 floor]  3    5    3    2.617e-16   2.8e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: full fit, (b) triplet + 8.80 um element [with SNR=2000 floor]  4    5    4    5.209e-16   8.0e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+element: full fit, vis/NIR six alone [with SNR=2000 floor]              6    5    4    3.413e-03   4.1e-17    6.80722    6.80722        nan  identifiable
+element: full fit, baseline roster (+1021, 1250) + element [with SNR=2000 floor]  6    5    5    2.575e-03   5.5e-03    9.82270    9.82270        nan  identifiable
+element: full fit, extended roster (+869) + element [with SNR=2000 floor]  7    5    5    3.281e-03   4.8e-03    6.80722    6.80722        nan  identifiable
+(c) triplet + 3.8 um: A1+rs (4-param) [floor 1.692e-08]                 4    3    3    2.060e-02   1.3e-02    1.40919    1.40919        nan  identifiable
+(c) triplet + 3.8 um: A2 (3-param) [floor 1.692e-08]                    4    2    2    1.754e-01   2.4e-01    0.16545    0.16545        nan  identifiable
+(c) triplet + 3.8 um: A2+rs (5-param) [floor 1.692e-08]                 4    4    4    2.063e-16   3.2e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(c) triplet + 3.8 um: A2+rs+rc (6-param) [floor 1.692e-08]              4    5    4    2.062e-16   3.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(c) triplet + 3.8 um: full fit [floor 1.692e-08]                        4    5    4    2.062e-16   3.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(c) triplet + 3.8 um: A1+rs (4-param) [floor 1.500e-08]                 4    3    3    2.120e-02   1.4e-02    1.36870    1.36870    1.36870  identifiable
+(c) triplet + 3.8 um: A2 (3-param) [floor 1.500e-08]                    4    2    2    1.889e-01   2.4e-01    0.15368    0.15368        nan  identifiable
+(c) triplet + 3.8 um: A2+rs (5-param) [floor 1.500e-08]                 4    4    4    4.457e-16   3.3e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(c) triplet + 3.8 um: A2+rs+rc (6-param) [floor 1.500e-08]              4    5    4    4.709e-16   3.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(c) triplet + 3.8 um: full fit [floor 1.500e-08]                        4    5    4    4.709e-16   3.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(c) triplet + 4.0 um: A1+rs (4-param) [floor 1.692e-08]                 4    3    3    2.102e-02   1.2e-02    1.38104    1.38104        nan  identifiable
+(c) triplet + 4.0 um: A2 (3-param) [floor 1.692e-08]                    4    2    2    1.738e-01   2.4e-01    0.16701    0.16701        nan  identifiable
+(c) triplet + 4.0 um: A2+rs (5-param) [floor 1.692e-08]                 4    4    4    5.781e-16   3.4e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(c) triplet + 4.0 um: A2+rs+rc (6-param) [floor 1.692e-08]              4    5    4    2.109e-16   3.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(c) triplet + 4.0 um: full fit [floor 1.692e-08]                        4    5    4    2.109e-16   3.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(c) triplet + 4.0 um: A1+rs (4-param) [floor 1.500e-08]                 4    3    3    2.171e-02   1.4e-02    1.33666    1.33666    1.33666  identifiable
+(c) triplet + 4.0 um: A2 (3-param) [floor 1.500e-08]                    4    2    2    1.869e-01   2.5e-01    0.15525    0.15525        nan  identifiable
+(c) triplet + 4.0 um: A2+rs (5-param) [floor 1.500e-08]                 4    4    4    4.729e-16   3.5e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(c) triplet + 4.0 um: A2+rs+rc (6-param) [floor 1.500e-08]              4    5    4    3.540e-16   3.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(c) triplet + 4.0 um: full fit [floor 1.500e-08]                        4    5    4    3.540e-16   3.1e-02        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+six vis/NIR + 3.8 um: A2+rs (5-param) [floor 1.5e-8]                    7    4    4    2.016e-02   5.6e-03    1.15258    1.15258    1.15258  identifiable
+six vis/NIR + 3.8 um: full fit [floor 1.5e-8]                           7    5    5    3.413e-03   4.9e-03    6.80722    6.80722    6.80722  identifiable
+(d) K=3 log-spaced vis/NIR: A2 (3-param)                                3    2    2    2.364e-01   5.2e-01    0.14646    0.14646        nan  identifiable
+(d) K=3 log-spaced vis/NIR: A2+rs (5-param)                             3    4    3    6.663e-16   2.1e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(d) K=3 log-spaced vis/NIR: A2+rs+rc (6-param)                          3    5    3    2.626e-16   2.3e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(d) K=3 log-spaced vis/NIR: full fit                                    3    5    3    2.626e-16   2.3e-01        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(d) K=4 log-spaced vis/NIR: A2 (3-param)                                4    2    2    2.235e-01   5.0e-01    0.12947    0.12947    0.12947  identifiable
+(d) K=4 log-spaced vis/NIR: A2+rs (5-param)                             4    4    4    8.987e-16   9.5e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(d) K=4 log-spaced vis/NIR: A2+rs+rc (6-param)                          4    5    4    1.813e-16   8.4e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(d) K=4 log-spaced vis/NIR: full fit                                    4    5    4    1.813e-16   8.4e-03        inf        inf        nan  unidentifiable: nuisance span = whole space (rank = K), t_perp = 0 to round-off
+(d) K=5 log-spaced vis/NIR: A2 (3-param)                                5    2    2    2.183e-01   4.8e-01    0.11543    0.11543    0.11543  identifiable
+(d) K=5 log-spaced vis/NIR: A2+rs (5-param)                             5    4    4    7.755e-03   1.0e-02    3.24948    3.24948    3.24948  identifiable
+(d) K=5 log-spaced vis/NIR: A2+rs+rc (6-param)                          5    5    4    7.755e-03   7.9e-18    3.24948        inf        nan  identifiable
+(d) K=5 log-spaced vis/NIR: full fit                                    5    5    4    7.755e-03   7.9e-18    3.24948        inf    3.24948  identifiable
+(d) K=6 log-spaced vis/NIR: A2 (3-param)                                6    2    2    2.066e-01   4.7e-01    0.11036    0.11036    0.11036  identifiable
+(d) K=6 log-spaced vis/NIR: A2+rs (5-param)                             6    4    4    8.761e-03   1.0e-02    2.60209    2.60209    2.60209  identifiable
+(d) K=6 log-spaced vis/NIR: A2+rs+rc (6-param)                          6    5    4    8.761e-03   1.3e-17    2.60209    2.60209        nan  identifiable
+(d) K=6 log-spaced vis/NIR: full fit                                    6    5    4    8.761e-03   1.3e-17    2.60209    2.60209    2.60209  identifiable
+(d) K=7 log-spaced vis/NIR: A2 (3-param)                                7    2    2    1.962e-01   4.6e-01    0.10736    0.10736    0.10736  identifiable
+(d) K=7 log-spaced vis/NIR: A2+rs (5-param)                             7    4    4    1.142e-02   1.0e-02    1.84345    1.84345    1.84345  identifiable
+(d) K=7 log-spaced vis/NIR: A2+rs+rc (6-param)                          7    5    4    1.142e-02   2.0e-17    1.84345    1.84345        nan  identifiable
+(d) K=7 log-spaced vis/NIR: full fit                                    7    5    4    1.142e-02   2.0e-17    1.84345    1.84345    1.84345  identifiable
+(d) K=8 log-spaced vis/NIR: A2 (3-param)                                8    2    2    1.972e-01   4.6e-01    0.09858    0.09858    0.09858  identifiable
+(d) K=8 log-spaced vis/NIR: A2+rs (5-param)                             8    4    4    4.907e-03   9.9e-03    3.96206    3.96206    3.96206  identifiable
+(d) K=8 log-spaced vis/NIR: A2+rs+rc (6-param)                          8    5    4    4.907e-03   3.6e-17    3.96206    3.96206        nan  identifiable
+(d) K=8 log-spaced vis/NIR: full fit                                    8    5    4    4.907e-03   3.6e-17    3.96206    3.96206    3.96206  identifiable

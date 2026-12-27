@@ -93,8 +93,7 @@ def run_far(mat):
     exts_f, ders_f = far_background(fs, comps, member)
     print(f"[{mat}] background built in {time.time()-t0:.0f} s", flush=True)
     exts = [np.concatenate([eng_b.exts[i], exts_f[i]], axis=1) for i in range(2)]
-    ders = [(np.concatenate([eng_b.ders[i][0], ders_f[i][0]], axis=1),
-             np.concatenate([eng_b.ders[i][1], ders_f[i][1]], axis=1)) for i in range(2)]
+    ders = [tuple(np.concatenate([a, b], axis=1) for a, b in zip(eng_b.ders[i], ders_f[i])) for i in range(2)]
     s_tot = sum(e[iz] for e in exts)
     sig = np.r_[np.maximum(VIS_PHI * s_tot[:N_VIS], ALPHA_FLOOR), es_band.floors, f_far]
     n_b = es_band.n
@@ -151,8 +150,7 @@ def run_red():
     print(f"[red] design band + {len(c_red)} elements {c_red.min():.2f}-{c_red.max():.2f} um (floor {f_red[0]:.2e}) ...", flush=True)
     exts_r, ders_r = far_background(rs, comps, member)
     exts = [np.concatenate([eng_b.exts[i], exts_r[i]], axis=1) for i in range(2)]
-    ders = [(np.concatenate([eng_b.ders[i][0], ders_r[i][0]], axis=1),
-             np.concatenate([eng_b.ders[i][1], ders_r[i][1]], axis=1)) for i in range(2)]
+    ders = [tuple(np.concatenate([a, b], axis=1) for a, b in zip(eng_b.ders[i], ders_r[i])) for i in range(2)]
     s_tot = sum(e[iz] for e in exts)
     sig = np.r_[np.maximum(VIS_PHI * s_tot[:N_VIS], ALPHA_FLOOR), es_band.floors, f_red]
     n_b = es_band.n

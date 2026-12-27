@@ -6,9 +6,9 @@
   "mean_volume_m3": 1.1194170991311857e-19,
   "mass_density_20km_ng_m3_per_tg": 229.69911757486074,
   "at_sensitivity": {
-   "mass_tg": 0.11628491536254365,
-   "n_p_cm3": 0.10845962301912034,
-   "mass_density_ng_m3": 26.710542446043643
+   "mass_tg": 0.10507237130949532,
+   "n_p_cm3": 0.09800161737593421,
+   "mass_density_ng_m3": 24.13503097128919
   },
   "at_0p1_tg": {
    "n_p_cm3": 0.09327058688650523,
@@ -30,74 +30,70 @@
    "f_level_20p5_max": 3.803807227229854,
    "f_level_20p5_pm41": 3.4382363549451456,
    "band_adopted_const": {
-    "level_min_tg": 0.03026341772266315,
-    "level_max_tg": 0.49669527943889513,
+    "level_min_tg": 0.027154316943479494,
+    "level_max_tg": 0.44569619343407463,
     "level_coverage": {
      "intervals_deg": [
       [
        -61.0,
-       61.00000000000001
+       63.000000000000014
       ]
      ],
-     "bin_fraction": 0.6888888888888889,
-     "area_fraction": 0.8829475928589269
+     "bin_fraction": 0.7,
+     "area_fraction": 0.8908708195790469
     },
-    "best_min_tg": 0.03026341772266315,
+    "best_min_tg": 0.027154316943479494,
     "best_min_lat_deg": 41.000000000000014,
     "best_min_z_km": 20.465590299712925,
-    "best_max_tg": 0.1003878636981921,
+    "best_max_tg": 0.09273350083479058,
     "best_coverage": {
      "intervals_deg": [
       [
        -89.0,
-       -81.0
-      ],
-      [
-       -75.0,
        89.0
       ]
      ],
-     "bin_fraction": 0.9777777777777777,
-     "area_fraction": 0.9927439866318942
+     "bin_fraction": 1.0,
+     "area_fraction": 1.0
     },
     "best_tropics_20S20N_tg": [
-     0.06550657132945764,
-     0.09938833565085844
+     0.05877679278556497,
+     0.08917986018297776
     ],
-    "best_equator_tg": 0.09938833565085844
+    "best_equator_tg": 0.08917986018297776
    },
    "band_adopted_atlas": {
-    "level_min_tg": 0.03026341772266315,
-    "level_max_tg": 0.49669527943889513,
+    "level_min_tg": 0.027154316943479494,
+    "level_max_tg": 0.44569619343407463,
     "level_coverage": {
      "intervals_deg": [
       [
        -61.0,
-       61.00000000000001
+       63.000000000000014
       ]
      ],
-     "bin_fraction": 0.6888888888888889,
-     "area_fraction": 0.8829475928589269
+     "bin_fraction": 0.7,
+     "area_fraction": 0.8908708195790469
     },
-    "best_min_tg": 0.03026341772266315,
+    "best_min_tg": 0.027154316943479494,
     "best_min_lat_deg": 41.000000000000014,
     "best_min_z_km": 20.465590299712925,
-    "best_max_tg": 0.2051698588640496,
+    "best_max_tg": 0.16948116518788753,
     "best_coverage": {
      "intervals_deg": [
       [
-       -65.0,
-       71.0
+       -67.0,
+       73.0
       ]
      ],
-     "bin_fraction": 0.7666666666666667,
-     "area_fraction": 0.9323009869688772
+     "bin_fraction": 0.7888888888888889,
+     "area_fraction": 0.9442227752525532
     },
     "best_tropics_20S20N_tg": [
-     0.06550657132945764,
-     0.09938833565085844
+     0.05877679278556497,
+     0.08917986018297776
     ],
-    "best_equator_tg": 0.09938833565085844
+    "best_equator_tg": 0.08917986018297776
    }
   },
   "eq_89hPa": {
@@ -114,64 +110,64 @@
    "f_level_20p5_max": 0.453919832605189,
    "f_level_20p5_pm41": 0.11532827828160236,
    "band_adopted_const": {
-    "level_min_tg": 0.2535751484853641,
-    "level_max_tg": 11.455283510878425,
+    "level_min_tg": 0.2275267639706074,
+    "level_max_tg": 10.278806558236658,
     "level_coverage": {
      "intervals_deg": [],
      "bin_fraction": 0.0,
      "area_fraction": 0.0
     },
-    "best_min_tg": 0.019371737282521517,
+    "best_min_tg": 0.017815189129792963,
     "best_min_lat_deg": -1.0000000000000013,
     "best_min_z_km": 16.93999857025603,
-    "best_max_tg": 0.10914528335997879,
+    "best_max_tg": 0.10047653097111643,
     "best_coverage": {
      "intervals_deg": [
       [
        -89.0,
-       -83.0
+       -77.0
       ],
       [
-       -69.0,
-       73.0
+       -73.0,
+       89.0
       ]
      ],
-     "bin_fraction": 0.8444444444444444,
-     "area_fraction": 0.9553431239913286
+     "bin_fraction": 0.9888888888888889,
+     "area_fraction": 0.9954829848311613
     },
     "best_tropics_20S20N_tg": [
-     0.019371737282521517,
-     0.042471094201998585
+     0.017815189129792963,
+     0.0390501902004307
     ],
-    "best_equator_tg": 0.019371737282521517
+    "best_equator_tg": 0.017815189129792963
    },
    "band_adopted_atlas": {
-    "level_min_tg": 0.2535751484853641,
-    "level_max_tg": 11.455283510878425,
+    "level_min_tg": 0.2275267639706074,
+    "level_max_tg": 10.278806558236658,
     "level_coverage": {
      "intervals_deg": [],
      "bin_fraction": 0.0,
      "area_fraction": 0.0
     },
-    "best_min_tg": 0.04525790294054541,
+    "best_min_tg": 0.03488239803612565,
     "best_min_lat_deg": -1.0000000000000013,
     "best_min_z_km": 16.93999857025603,
-    "best_max_tg": 0.2309601733658922,
+    "best_max_tg": 0.18058224358895442,
     "best_coverage": {
      "intervals_deg": [
       [
-       -24.999999999999996,
-       19.0
+       -39.0,
+       39.0
       ]
      ],
-     "bin_fraction": 0.25555555555555554,
-     "area_fraction": 0.3901956450573731
+     "bin_fraction": 0.4444444444444444,
+     "area_fraction": 0.6427876096865393
     },
     "best_tropics_20S20N_tg": [
-     0.04525790294054541,
-     0.09922465956303152
+     0.03488239803612565,
+     0.07646087493101356
     ],
-    "best_equator_tg": 0.04525790294054541
+    "best_equator_tg": 0.03488239803612565
    }
   },
   "eq_51hPa": {
@@ -188,70 +184,70 @@
    "f_level_20p5_max": 13.89477730292149,
    "f_level_20p5_pm41": 0.8641829317103832,
    "band_adopted_const": {
-    "level_min_tg": 0.008282738871953042,
-    "level_max_tg": 1.0483914781540138,
+    "level_min_tg": 0.007431993801845169,
+    "level_max_tg": 0.9407459872979343,
     "level_coverage": {
      "intervals_deg": [
       [
-       -29.0,
-       29.000000000000004
+       -33.0,
+       33.0
       ]
      ],
-     "bin_fraction": 0.3333333333333333,
-     "area_fraction": 0.5
+     "bin_fraction": 0.37777777777777777,
+     "area_fraction": 0.5591929034707468
     },
-    "best_min_tg": 0.008282738871953042,
+    "best_min_tg": 0.007431993801845169,
     "best_min_lat_deg": -1.0000000000000013,
     "best_min_z_km": 20.465590299712925,
-    "best_max_tg": 0.21875944655330432,
+    "best_max_tg": 0.20159103829149785,
     "best_coverage": {
      "intervals_deg": [
       [
-       -29.0,
-       29.000000000000004
+       -33.0,
+       33.0
       ]
      ],
-     "bin_fraction": 0.3333333333333333,
-     "area_fraction": 0.5
+     "bin_fraction": 0.37777777777777777,
+     "area_fraction": 0.5591929034707468
     },
     "best_tropics_20S20N_tg": [
-     0.008282738871953042,
-     0.06574299939914448
+     0.007431993801845169,
+     0.058988931558494835
     ],
-    "best_equator_tg": 0.008282738871953042
+    "best_equator_tg": 0.007431993801845169
    },
    "band_adopted_atlas": {
-    "level_min_tg": 0.008282738871953042,
-    "level_max_tg": 1.0483914781540138,
+    "level_min_tg": 0.007431993801845169,
+    "level_max_tg": 0.9407459872979343,
     "level_coverage": {
      "intervals_deg": [
       [
-       -29.0,
-       29.000000000000004
+       -33.0,
+       33.0
       ]
      ],
-     "bin_fraction": 0.3333333333333333,
-     "area_fraction": 0.5
+     "bin_fraction": 0.37777777777777777,
+     "area_fraction": 0.5591929034707468
     },
-    "best_min_tg": 0.008282738871953042,
+    "best_min_tg": 0.007431993801845169,
     "best_min_lat_deg": -1.0000000000000013,
     "best_min_z_km": 20.465590299712925,
-    "best_max_tg": 0.46704549419433444,
+    "best_max_tg": 0.36700208970571063,
     "best_coverage": {
      "intervals_deg": [
       [
-       -29.0,
-       29.000000000000004
+       -33.0,
+       33.0
       ]
      ],
-     "bin_fraction": 0.3333333333333333,
-     "area_fraction": 0.5
+     "bin_fraction": 0.37777777777777777,
+     "area_fraction": 0.5591929034707468
     },
     "best_tropics_20S20N_tg": [
-     0.008282738871953042,
-     0.06574299939914448
+     0.007431993801845169,
+     0.058988931558494835
     ],
-    "best_equator_tg": 0.008282738871953042
+    "best_equator_tg": 0.007431993801845169
    }
   }
  },

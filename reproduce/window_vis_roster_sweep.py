@@ -22,8 +22,8 @@ numbers are bit-identical), but the visible/NIR roster is swept:
 
 Calibrated undisturbed background (LM65T223, two-component), z = 20 km,
 measured window floors; nuisance conventions: A2+rs (5-param) and the
-paper's full 7-param fit.  Post-Hunga-Tonga calibration bracket printed
-for the full 7-param rows.
+paper's full fit.  Post-Hunga-Tonga calibration bracket printed
+for the full fit rows.
 
 Run from the repo root:  python scripts/window_vis_roster_sweep.py
 Output: printed table + outputs/window_vis_roster_sweep.json
@@ -90,17 +90,7 @@ def main():
         return out
 
     class BandBackground(TwoComponentBackground):
-        def component_ext(self):
-            return [bext(self._col(r, s, f)) for r, s, f in self.comps]
-
-        def psd_derivs(self, i):
-            r0, s0, f = self.comps[i]
-            dr, ds = self.fd * r0, self.fd * s0
-            er = (bext(self._col(r0 + dr, s0, f))
-                  - bext(self._col(r0 - dr, s0, f))) / (2 * dr)
-            es = (bext(self._col(r0, s0 + ds, f))
-                  - bext(self._col(r0, s0 - ds, f))) / (2 * ds)
-            return er, es
+        _ext = staticmethod(bext)
 
     silica_ri = SilicaRefractiveIndex("data/optics/SiO2_KitamuraPopova.yml")
     sai = create_silica_sai_layer(ALT, 1.0, refractive_index=silica_ri,
@@ -126,10 +116,10 @@ def main():
         exts = bg.component_ext()
         s_total = np.sum(exts, axis=0)
         jr_f, js_f = bg.psd_derivs(0)
-        jr_c, js_c = bg.psd_derivs(1)
+        sh_c = list(bg.psd_derivs(1))
         nsets = {
             'A2+rs (5-param)': [exts[0], exts[1], jr_f, js_f],
-            'full 7-param': [exts[0], exts[1], jr_f, js_f, jr_c, js_c],
+            'full fit': [exts[0], exts[1], jr_f, js_f, *sh_c],
         }
         sig = np.r_[np.maximum(VIS_PHI * s_total[:n_vis], ALPHA_FLOOR),
                     sig_win]

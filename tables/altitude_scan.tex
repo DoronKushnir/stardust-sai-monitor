@@ -1,7 +1,7 @@
 % Moved from sections/appendix_sensitivity.tex in round 44 (was an inline tabular).
 % Round 75: adopted-model columns added by reproduce/adopted_robustness.py (outputs/adopted_robustness.json); the scenario columns are read from outputs/design_sensitivity_calibrated.json (round 115).
 \begin{table}[t]
-\caption{Single-sounding threshold $M_{\min}^{(3\sigma)}$ against the tangent altitude for the $7.8$--$13~\mu$m band and its $7.8$--$9.3~\mu$m window (heritage triplet, six background parameters free beside the silica amplitude, calibrated undisturbed background). Adopted model: the joint retrieval of Table~\ref{tab:error_budget} re-evaluated at each tangent, with the discrepancy term constant with altitude (in parentheses, scaled by the measured $16$--$19$ and $22$--$25$-km bins of Appendix~\ref{app:acefloor}). Scenario: the diagonal-floor scenario with the per-element floors re-derived per tangent altitude.}
+\caption{Single-sounding threshold $M_{\min}^{(3\sigma)}$ against the tangent altitude for the $7.8$--$13~\mu$m band and its $7.8$--$9.3~\mu$m window (heritage triplet, five background parameters free beside the silica amplitude, calibrated undisturbed background). Adopted model: the joint retrieval of Table~\ref{tab:error_budget} re-evaluated at each tangent, with the discrepancy term constant with altitude (in parentheses, scaled by the measured $16$--$19$ and $22$--$25$-km bins of Appendix~\ref{app:acefloor}). Scenario: the diagonal-floor scenario with the per-element floors re-derived per tangent altitude.}
 \label{tab:altitude_scan}
 \centering
 \small
@@ -9,11 +9,11 @@
 \toprule
 $z$ [km] & Band, adopted [Tg] & Window, adopted [Tg] & Band, scenario [Tg] & Window, scenario [Tg] \\
 \midrule
-$16.5$ & 0.078 (0.179) & 0.121 (0.242) & $0.060$ & $0.083$ \\
-$18$ & 0.092 (0.224) & 0.140 (0.296) & $0.076$ & $0.106$ \\
-$20$ & 0.116 (0.116) & 0.164 (0.164) & $0.099$ & $0.138$ \\
-$22$ & 0.151 (0.116) & 0.201 (0.159) & $0.123$ & $0.172$ \\
-$23.5$ & 0.187 (0.142) & 0.239 (0.186) & $0.138$ & $0.193$ \\
+$16.5$ & 0.072 (0.139) & 0.073 (0.143) & $0.059$ & $0.062$ \\
+$18$ & 0.084 (0.173) & 0.086 (0.179) & $0.075$ & $0.078$ \\
+$20$ & 0.105 (0.105) & 0.108 (0.108) & $0.099$ & $0.102$ \\
+$22$ & 0.134 (0.109) & 0.138 (0.111) & $0.122$ & $0.127$ \\
+$23.5$ & 0.164 (0.131) & 0.168 (0.134) & $0.138$ & $0.143$ \\
 \bottomrule
 \end{tabular}
 \end{table}

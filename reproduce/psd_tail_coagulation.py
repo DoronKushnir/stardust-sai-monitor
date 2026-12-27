@@ -67,7 +67,7 @@ DCUT = 4.0           # um, truncation diameter (fit_segev_psd.py)
 D_FLAT = (4.0, 10.0)  # um, the alternative tail placement
 X_GEOM = 300.0        # Q_ext = 2 beyond this size parameter
 RHO_DROP = 1700.0     # kg m^-3, sulfate droplet (paper App. A)
-R_SULF_NM = 60.0      # fine-mode median of the quiet calibration (CAL_QUIET)
+R_SULF_NM = CAL_QUIET[0][0]      # fine-mode median of the quiet calibration
 YR = 365.25 * 86400.0
 DAY = 86400.0
 PLUME_FACTORS = (1e3, 1e4, 1e5, 1e6)
@@ -193,7 +193,7 @@ def part_a(res):
     for bname, (comps, member) in BRACKETS.items():
         cache = MCT.ENGINE_DIR / f"engine_band_{bname}.npz"
         engines[bname] = Engine(es, comps, member, None, None, cache=cache)
-    ref = thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]["band 8-13 @0.1: measured floors"]["full 7-param"]["triplet + band01"]["mmin_tg"]
+    ref = thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]["band 8-13 @0.1: measured floors"]["full fit"]["triplet + band01"]["mmin_tg"]
     ri = SilicaRefractiveIndex(str(_ROOT / "data/optics/SiO2_KitamuraPopova.yml"))
     j880 = int(np.argmin(np.abs(es.c - 8.80)))
     rho = SILICA_DENSITY_KG_M3
@@ -389,24 +389,25 @@ def part_c(res):
     K_het_grid, _ = fuchs_kernel(r_grid, r_s, SILICA_DENSITY_KG_M3, RHO_DROP, T20, p20)
     K_het_mean = float((w * K_het_grid).sum())
     K_het_med = float(K_het_grid[i_med])
-    # the sulfate fine mode's own width (CAL_QUIET: 60 nm, sigma 1.6): PSD-averaged kernel over both
-    rs_grid = np.exp(np.linspace(np.log(r_s) - 4 * np.log(1.6), np.log(r_s) + 4 * np.log(1.6), 161))
-    ws = np.exp(-0.5 * (np.log(rs_grid / r_s) / np.log(1.6)) ** 2); ws /= ws.sum()
+    # the sulfate fine mode's own width (CAL_QUIET): PSD-averaged kernel over both
+    sg_s = CAL_QUIET[0][1]
+    rs_grid = np.exp(np.linspace(np.log(r_s) - 4 * np.log(sg_s), np.log(r_s) + 4 * np.log(sg_s), 161))
+    ws = np.exp(-0.5 * (np.log(rs_grid / r_s) / np.log(sg_s)) ** 2); ws /= ws.sum()
     K2, _ = fuchs_kernel(r_grid[:, None], rs_grid[None, :], SILICA_DENSITY_KG_M3, RHO_DROP, T20, p20)
     K_het_both = float((w[:, None] * ws[None, :] * K2).sum())
     het = dict(sulfate_radius_nm=R_SULF_NM, sulfate_density_kg_m3=RHO_DROP,
                K_268nm_60nm_cm3_s=K_het_med * 1e6, K_psd_mean_silica_cm3_s=K_het_mean * 1e6,
-               K_psd_mean_both_sigma1p6_cm3_s=K_het_both * 1e6, lifetimes={})
+               K_psd_mean_both_cm3_s=K_het_both * 1e6, sulfate_sigma=sg_s, lifetimes={})
     # the calibrated quiet background's own number densities at 20 km
     n_bg = []
     try:
         ri, wt, T = member_ri("LM65T223")
         bg = TwoComponentBackground(glossac_2025N_quiet_profile(), CAL_QUIET, ri, wt, T)
         cols = bg.columns()
-        nd = [float(c.number_density_m3()[iz]) * 1e-6 for c in cols]
-        het["calibrated_quiet_background_number_density_20km_cm3"] = dict(fine_60nm=nd[0], coarse_1500nm=nd[1], total=sum(nd))
+        nd = [float(cols[0].number_density_m3()[iz]) * 1e-6]      # round 127: the fine sulfate mode (the gray term carries no sulfate particles)
+        het["calibrated_quiet_background_number_density_20km_cm3"] = dict(fine_60nm=nd[0], total=sum(nd))
         n_bg = [nd[0]]
-        print(f"  calibrated quiet background at 20 km: fine {nd[0]:.2f}, coarse {nd[1]:.4f} cm^-3", flush=True)
+        print(f"  calibrated quiet background at 20 km: fine sulfate mode {nd[0]:.2f} cm^-3", flush=True)
     except Exception as exc:  # noqa: BLE001
         het["calibrated_quiet_background_number_density_20km_cm3"] = f"not computed: {exc!r}"
     for N_s in [1.0, 10.0] + n_bg:

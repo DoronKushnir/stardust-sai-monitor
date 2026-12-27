@@ -113,26 +113,26 @@
  ],
  "conventions": {
   "a": {
-   "band_quiet": 0.09906482939664162,
-   "band_plus_farir_quiet": 0.03547918361288488,
-   "triplet_plus_farir_quiet": 0.04653485354529841,
-   "one_minus_R2_all": 0.3036680675620661,
+   "band_quiet": 0.09855111521100487,
+   "band_plus_farir_quiet": 0.03396605329058956,
+   "triplet_plus_farir_quiet": 0.04744634428869521,
+   "one_minus_R2_all": 0.3399007069111031,
    "floor_scan": {
     "1.0": {
-     "band_plus_farir": 0.03547918361288488,
-     "triplet_plus_farir": 0.04653485354529841
+     "band_plus_farir": 0.03396605329058956,
+     "triplet_plus_farir": 0.04744634428869521
     },
     "3.0": {
-     "band_plus_farir": 0.07335152115580962,
-     "triplet_plus_farir": 0.13959546396521794
+     "band_plus_farir": 0.07050902460562476,
+     "triplet_plus_farir": 0.14233892505066714
     },
     "10.0": {
-     "band_plus_farir": 0.09324105649163439,
-     "triplet_plus_farir": 0.4653147632740798
+     "band_plus_farir": 0.0919552308375689,
+     "triplet_plus_farir": 0.4744630426185542
     },
     "30.0": {
-     "band_plus_farir": 0.09682558350561286,
-     "triplet_plus_farir": 1.3959433799239573
+     "band_plus_farir": 0.09744124461788073,
+     "triplet_plus_farir": 1.4233891170730466
     }
    },
    "far_peak_wl_um": 20.35,
@@ -193,26 +193,26 @@
    ]
   },
   "b": {
-   "band_quiet": 0.09906482939664162,
-   "band_plus_farir_quiet": 0.03547918361288488,
-   "triplet_plus_farir_quiet": 0.04653485354529841,
-   "one_minus_R2_all": 0.3036680675620661,
+   "band_quiet": 0.09855111521100487,
+   "band_plus_farir_quiet": 0.03396605329058956,
+   "triplet_plus_farir_quiet": 0.04744634428869521,
+   "one_minus_R2_all": 0.3399007069111031,
    "floor_scan": {
     "1.0": {
-     "band_plus_farir": 0.03547918361288488,
-     "triplet_plus_farir": 0.04653485354529841
+     "band_plus_farir": 0.03396605329058956,
+     "triplet_plus_farir": 0.04744634428869521
     },
     "3.0": {
-     "band_plus_farir": 0.07335152115580962,
-     "triplet_plus_farir": 0.13959546396521794
+     "band_plus_farir": 0.07050902460562476,
+     "triplet_plus_farir": 0.14233892505066714
     },
     "10.0": {
-     "band_plus_farir": 0.09324105649163439,
-     "triplet_plus_farir": 0.4653147632740798
+     "band_plus_farir": 0.0919552308375689,
+     "triplet_plus_farir": 0.4744630426185542
     },
     "30.0": {
-     "band_plus_farir": 0.09682558350561286,
-     "triplet_plus_farir": 1.3959433799239573
+     "band_plus_farir": 0.09744124461788073,
+     "triplet_plus_farir": 1.4233891170730466
     }
    },
    "far_peak_wl_um": 20.35,
@@ -273,26 +273,26 @@
    ]
   },
   "c": {
-   "band_quiet": 0.09906482939664162,
-   "band_plus_farir_quiet": 0.03547918361288488,
-   "triplet_plus_farir_quiet": 0.04653485354529841,
-   "one_minus_R2_all": 0.3036680675620661,
+   "band_quiet": 0.09855111521100487,
+   "band_plus_farir_quiet": 0.03396605329058956,
+   "triplet_plus_farir_quiet": 0.04744634428869521,
+   "one_minus_R2_all": 0.3399007069111031,
    "floor_scan": {
     "1.0": {
-     "band_plus_farir": 0.03547918361288488,
-     "triplet_plus_farir": 0.04653485354529841
+     "band_plus_farir": 0.03396605329058956,
+     "triplet_plus_farir": 0.04744634428869521
     },
     "3.0": {
-     "band_plus_farir": 0.07335152115580962,
-     "triplet_plus_farir": 0.13959546396521794
+     "band_plus_farir": 0.07050902460562476,
+     "triplet_plus_farir": 0.14233892505066714
     },
     "10.0": {
-     "band_plus_farir": 0.09324105649163439,
-     "triplet_plus_farir": 0.4653147632740798
+     "band_plus_farir": 0.0919552308375689,
+     "triplet_plus_farir": 0.4744630426185542
     },
     "30.0": {
-     "band_plus_farir": 0.09682558350561286,
-     "triplet_plus_farir": 1.3959433799239573
+     "band_plus_farir": 0.09744124461788073,
+     "triplet_plus_farir": 1.4233891170730466
     }
    },
    "far_peak_wl_um": 20.35,
@@ -354,9 +354,9 @@
   }
  },
  "reproduces_round35_archive_a": {
-  "band_quiet_archive": 0.09906482939664162,
-  "band_plus_farir_archive": 0.03547918361288488,
-  "triplet_plus_farir_archive": 0.04653485354529841,
+  "band_quiet_archive": 0.09855111521100487,
+  "band_plus_farir_archive": 0.03396605329058956,
+  "triplet_plus_farir_archive": 0.04744634428869521,
   "max_rel_diff": 0.0
  }
 }

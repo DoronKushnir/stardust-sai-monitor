@@ -24,7 +24,7 @@ band_el = np.round(np.array(thr["band01_elements_um"]), 2); band_fl = np.array(t
 outer = [k for k, c in enumerate(band_el) if c > 9.25]
 K_out = np.zeros((len(outer), C.N_STATE))
 for n, c in enumerate(band_el[outer]):
-    K_out[n, C.I_AER] = [np.mean(C.shell_o[jj][(C.lam_outer >= c - 0.05) & (C.lam_outer < c + 0.05 + 1e-9)]) for jj in range(7)]
+    K_out[n, C.I_AER] = [np.mean(C.shell_o[jj][(C.lam_outer >= c - 0.05) & (C.lam_outer < c + 0.05 + 1e-9)]) for jj in range(C.N_AER)]
 S_out = np.diag(band_fl[outer] ** 2)
 paper_od = np.array(thr["window_floors_m1"]) * C.OD_PER_M1
 res = {}

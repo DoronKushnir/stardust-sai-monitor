@@ -81,7 +81,7 @@ ASH_RI = {"calbuco": _ROOT / "data" / "optics" / "ash_deguine2020" / "calbuco_as
 H_SHAPE, H_REF_SHAPE = 20.5, 33.0      # null-test reference pair for the shapes
 RM_ASH_UM, S_ASH = 0.085, 1.6          # Lecours: S fixed; r_m their PCC median
 SIG = F.SIG_BIN
-NAMES_BG = ("f", "c", "jrf", "jsf", "jrc", "jsc")
+NAMES_BG = ("f", "jrf", "jsf")      # round 127: fine sulfate mode; the gray term is the constant
 
 
 # ---------------------------------------------------------------------------
@@ -128,6 +128,29 @@ def self_calibrated(occ, alt, nu_grid):
     with np.errstate(invalid="ignore", divide="ignore"):
         tau = -np.log(t) + np.log(tref)
     return tau, float(np.median(hi))
+
+
+SECOND_MODES = ((150.0, 1.4), (250.0, 1.2), (1500.0, 1.8))   # round 127: second sulfate mode of the enlarged background
+
+
+def second_mode_bases(nu_grid, r_nm, s):
+    """Slant spectra of a second sulfate mode and its (r_med, sigma) derivatives on the height grid of the
+    null-test bases, per unit of the GloSSAC 525-nm extinction (cached)."""
+    cache = OUT / f"basis_second_mode_{r_nm:g}_{s:g}.npz"
+    if cache.exists():
+        dat = np.load(cache)
+        if np.array_equal(dat["nu"], nu_grid):
+            return {k: dat[k] for k in ("c", "jrc", "jsc")}
+    comp = (float(r_nm), float(s), 1.0)
+    ri, wt, T = F.member_ri("LM65T223")
+    bg = F.TwoComponentBackground(F.glossac_2025N_quiet_profile(), [comp] + list(F.CAL_QUIET[1:]), ri, wt, T)
+    wl_m = 1.0e-2 / nu_grid
+    C = np.array(F.tangent_to_slant_paths(F.H_GRID_KM * 1e3, F.ALT))
+    prof = lambda layer: layer.extinction_profile_m1(wl_m)
+    der = [(prof(bg.column(0, **{kw: +h})) - prof(bg.column(0, **{kw: -h}))) / (2 * h) for _, kw, h in F.shape_steps(comp)]
+    b = dict(c=C @ prof(bg.column(0)), jrc=C @ der[0], jsc=C @ der[1])
+    np.savez(cache, nu=nu_grid, **b)
+    return b
 
 
 def fit_family(tau, nu_grid, cols_bg, col_sil, col_ash):
@@ -377,9 +400,67 @@ def main():
                                                 np.log(theirs))[0, 1]),
             pearson_log_matched=float(np.corrcoef(np.log(ours_m.clip(1e6)),
                                                   np.log(theirs))[0, 1]))
+    # ---- enlarged background family (round 127) ------------------------------
+    # The plume spectra lie at 9-14.5 km and hold volcanic sulfate, which the quiet 20-km background (one sulfate
+    # mode; the gray term is the constant) need not span.  The same fits with a second sulfate mode added to the
+    # background (amplitude, median radius and width free): the two enlarged families of the robustness table and
+    # the coarse mode of the former calibration.
+    summ["enlarged_background"] = {}
+    for r2_nm, s2 in SECOND_MODES:
+        b2 = second_mode_bases(nu, r2_nm, s2)
+        J2 = F.basis_columns(H_SHAPE, H_REF_SHAPE, b2, nu, ("c", "jrc", "jsc"))
+        cols2 = cols_bg + [J2[:, i] for i in range(3)]
+        ea, en = [], []
+        for occ, alt, tag in flagged:
+            got = self_calibrated(occ, alt, nu)
+            if got is None:
+                continue
+            r = fit_family(got[0], nu, cols2, col_sil, col_ash["calbuco"])
+            if r is not None:
+                ea.append({k: v for k, v in r.items() if not k.startswith("_")})
+                ea[-1]["lec_Nl_ash"] = lec[(occ, alt)]["Nl_ash"] if (occ, alt) in lec else np.nan
+        for d in sorted((F.DATA / "residual").iterdir()):
+            if d.name not in keep:
+                continue
+            got = F.occultation_data(d.name, nu)
+            if got is None:
+                continue
+            h, tau, h_ref = got
+            Jh = F.basis_columns(h, h_ref, bases, nu, NAMES_BG + ("sil",))
+            Jh2 = F.basis_columns(h, h_ref, b2, nu, ("c", "jrc", "jsc"))
+            r = fit_family(tau, nu, [Jh[:, i] for i in range(len(NAMES_BG))] + [Jh2[:, i] for i in range(3)],
+                           Jh[:, len(NAMES_BG)], col_ash["calbuco"])
+            if r is not None:
+                en.append({k: v for k, v in r.items() if not k.startswith("_")})
+        e = dict(second_mode=dict(r_med_nm=r2_nm, sigma=s2), n_background_parameters=len(cols2) + 1)
+        for lab, rs in (("ash", ea), ("null", en)):
+            z_ash = arr(rs, "N_ash") / arr(rs, "sN_ash")
+            z_ash_s = z_ash / np.sqrt(arr(rs, "chi2red_ash"))
+            d = dict(n=len(rs), n_ash_gt3=int(np.sum(z_ash > 3)), n_ash_gt3_scaled=int(np.sum(z_ash_s > 3)),
+                     z_ash_median=float(np.median(z_ash)),
+                     n_prefer_ash=int(np.sum(arr(rs, "dchi2_ash") > arr(rs, "dchi2_sil"))),
+                     chi2red_S_median=float(np.median(arr(rs, "chi2red_S"))),
+                     chi2red_ash_median=float(np.median(arr(rs, "chi2red_ash"))),
+                     chi2red_both_median=float(np.median(arr(rs, "chi2red_both"))))
+            d["M_sil_median"], d["M_sil_robust_sd"] = robust(arr(rs, "M_sil"))
+            d["M_sil_both_median"], d["M_sil_both_robust_sd"] = robust(arr(rs, "M_sil_b"))
+            d["sM_sil_both_median"] = float(np.median(arr(rs, "sM_sil_b")))
+            d["N_ash_median"], d["N_ash_robust_sd"] = robust(arr(rs, "N_ash"))
+            e[lab] = d
+        mm = np.isfinite(arr(ea, "lec_Nl_ash"))
+        e["lecours_compare"] = dict(n=int(mm.sum()), ratio_median=float(np.median(arr(ea, "N_ash")[mm] / arr(ea, "lec_Nl_ash")[mm])),
+                                    n_ours_larger=int(np.sum(arr(ea, "N_ash")[mm] > arr(ea, "lec_Nl_ash")[mm])),
+                                    n_ours_positive=int(np.sum(arr(ea, "N_ash")[mm] > 0)))
+        summ["enlarged_background"][f"{r2_nm:g}_{s2:g}"] = e
+        print(f"enlarged background, second sulfate mode {r2_nm:g} nm / {s2:g}: ash >3 sigma in {e['ash']['n_ash_gt3']}/{e['ash']['n']} "
+              f"(null {e['null']['n_ash_gt3']}/{e['null']['n']}), prefer ash {e['ash']['n_prefer_ash']}/{e['ash']['n']}, "
+              f"silica with ash co-fitted {e['ash']['M_sil_both_median']:+.3f} +- {e['ash']['M_sil_both_robust_sd']:.3f} Tg-eq "
+              f"(null {e['null']['M_sil_both_median']:+.3f} +- {e['null']['M_sil_both_robust_sd']:.3f}), "
+              f"chi2red S/ash/both {e['ash']['chi2red_S_median']:.2f}/{e['ash']['chi2red_ash_median']:.2f}/{e['ash']['chi2red_both_median']:.2f}; "
+              f"column / published: median {e['lecours_compare']['ratio_median']:.2f} over {e['lecours_compare']['n']}, larger in {e['lecours_compare']['n_ours_larger']}; ash z median {e['ash']['z_ash_median']:.1f}")
     with open(OUT / "ash_positive_control.json", "w") as f:
         json.dump(summ, f, indent=1)
-    print(json.dumps(summ, indent=1))
+    print(json.dumps({k: v for k, v in summ.items() if k != "enlarged_background"}, indent=1))
 
     # ---- per-spectrum table (the 10 with a retrieval) -----------------------
     print("\nocc        alt  tag       N_ash(ours)   +-      N_ash(Lecours)  +-     "

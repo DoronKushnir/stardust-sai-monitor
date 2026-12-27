@@ -61,6 +61,8 @@ OUT = ROOT / "outputs/multitangent_retrieval.json"
 log = E.log
 Z_SHELL = np.arange(14_000.0, 40_000.0, E.DZ_M)                           # shell bottoms = tangent heights (edge convention)
 N_SH = len(Z_SHELL)
+NSHP = C.N_AER - 3          # shape entries of the background (round 127: r_f, s_f and the visible/NIR gray offset), common to all shells
+assert C.N_AMP == 2
 FINE = np.arange(13_500.0, 40_500.1, 125.0)                               # fine tangents for the field of view (125-m sub-rays)
 FOV = {"point": {0.0: 1.0}, "0.5 km": {-250.0: 0.25, 0.0: 0.5, 250.0: 0.25},
        "1 km": {-500.0: 0.125, -250.0: 0.25, 0.0: 0.25, 250.0: 0.25, 500.0: 0.125},
@@ -116,11 +118,11 @@ def main():
     # ---- assemble per (FOV, sampling)
     def assemble(fov, step_m, sulfate_per_shell=False):
         """rows of all tangents on the sampling grid (shells of thickness step_m); state = fixed block (gas, T, CFC, groups) +
-        silica per shell + [sulfate: 6 global, or per-shell A_f, A_c and 4 global PSD parameters] + response."""
+        silica per shell + [background: all entries global, or per-shell A_f, A_g and the global shape entries] + response."""
         tangents = Z_SHELL[::int(round(step_m / E.DZ_M))]
         shells = tangents                                            # shell bottoms = tangent heights, thickness step_m
         n_t, n_s = len(tangents), len(shells)
-        n_sulf = 2 * n_s + 4 if sulfate_per_shell else 6
+        n_sulf = 2 * n_s + NSHP if sulfate_per_shell else 2 + NSHP
         n_p = C.I_SIL + n_s + n_sulf + 2
         i_sh = slice(C.I_SIL, C.I_SIL + n_s); i_af = C.I_SIL + n_s; i_ac = i_af + (n_s if sulfate_per_shell else 1)
         i_psd = C.I_SIL + n_s + (2 * n_s if sulfate_per_shell else 2); i_resp = n_p - 2
@@ -144,7 +146,7 @@ def main():
                 Kf = f["K"]; d = f["h"] - h
                 K[r0:r0 + 47, :C.I_SIL] += Wr[:, None] * Kf[:, :C.I_SIL]
                 K[r0:r0 + 47, i_sh] += Wr[:, None] * np.outer(f["s_el"], path(h + d))        # silica shells: P_ij <alpha_20>_T,i
-                K[r0:r0 + 47, i_psd:i_psd + 4] += Wr[:, None] * Kf[:, C.I_SIL + 3:C.I_SIL + 7]
+                K[r0:r0 + 47, i_psd:i_psd + NSHP] += Wr[:, None] * Kf[:, C.I_SIL + 3:C.I_SIL + C.N_AER]
                 K[r0:r0 + 47, i_resp:] += Wr[:, None] * Kf[:, C.I_SHIFT:]
                 if sulfate_per_shell:
                     P = path(h + d)
@@ -157,7 +159,7 @@ def main():
             f0 = fine[h]; Kt = f0["Kt"]
             j = int(np.argmin(np.abs(shells - h)))
             K[r0 + 47:r0 + 50, C.I_SIL + j] = a20_trip
-            K[r0 + 47:r0 + 50, i_psd:i_psd + 4] = Kt[:, C.I_SIL + 3:C.I_SIL + 7]
+            K[r0 + 47:r0 + 50, i_psd:i_psd + NSHP] = Kt[:, C.I_SIL + 3:C.I_SIL + C.N_AER]
             if sulfate_per_shell:
                 K[r0 + 47:r0 + 50, i_af + j] = C.prof_t[1][iz_sh[j]]; K[r0 + 47:r0 + 50, i_ac + j] = C.prof_t[2][iz_sh[j]]
             else:
@@ -236,7 +238,7 @@ def main():
     res = dict(script="reproduce/multitangent_retrieval.py", round=75, shells_km=(Z_SHELL / 1e3).tolist(), n_rows_per_tangent=50,
                single_tangent_20km_shell_equivalent_tg=float(E.UM["models"]["B_primary"]["band_triplet"]), scenarios={})
     for per_shell, tag in ((False, "sulfate_prescribed"), (True, "sulfate_per_shell")):
-        lab = "sulfate profile prescribed (6 parameters)" if not per_shell else "sulfate amplitudes free per shell (2 per shell + 4)"
+        lab = f"background profile prescribed ({2 + NSHP} parameters)" if not per_shell else f"background amplitudes free per shell (2 per shell + {NSHP})"
         t_, K_, y_, St_, A_, L_ = assemble("point", 500.0, per_shell)
         base = covariance(t_, y_, St_, A_)
         res["scenarios"][f"{tag}_base"] = solve(K_, base, L_, f"{lab}; point tangent, 0.5-km sampling")

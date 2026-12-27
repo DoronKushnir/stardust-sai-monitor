@@ -9,10 +9,9 @@ every residual spectrum with tangent height in three 1-km bins around 20.5 km, f
   ant       190 occultations at 60-90 S, August-September, inside the vortex (ant_manifest_v52.txt; residual_ant)
 
 Three parameter sets, the silica amplitude always fitted, each with a constant:
-  five  [A_bg, dr_f, ds_f, M_sil, const]: one amplitude on the calibrated background (fine + coarse at the calibrated
-        share) and the two fine-mode size parameters.  Quoted in Appendix M up to round 116.
-  std   [A_f, A_c, dr_f, ds_f, M_sil, const]
-  full  [A_f, A_c, dr_f, ds_f, dr_c, ds_c, M_sil, const]: the fit of Sect. 4.3.  Quoted in Appendix M since round 117.
+  full  [A_f, dr_f, ds_f, M_sil, const]: the fit of Sect. 4.3 (round 127: the fine sulfate mode, the silica amplitude and
+        the constant, which carries the gray term of the background).  Quoted in Appendix M.
+  five, std: the same set (they differed in the treatment of the former coarse sulfate mode); kept for the archive layout.
 The silica column is the reference layer per Tg viewed at the 20-km tangent ("t20") or at the tangent height of the
 spectrum ("phys", the slant-fit convention of Sect. 4.3 and of the quoted numbers; on the tropical set it reproduces
 the 0.025 Tg of ace_fullspectrum_retrieval.py).  The statistic is the robust scatter of the fitted mass
@@ -47,7 +46,9 @@ SAMPLE = _HERE / "data" / "ace_floor" / "sample.csv"
 BIN_EDGES = (19.0, 20.0, 21.0, 22.0)
 H_REF_MIN = 30.0
 MIN_BINS = 100
-VARIANTS = {"five": (("f", "c"), "jrf", "jsf"), "std": ("f", "c", "jrf", "jsf"), "full": ("f", "c", "jrf", "jsf", "jrc", "jsc")}
+# round 127: one fine sulfate mode; the gray term of the background is the constant.  The three sets coincide and the
+# names are kept for the archive layout.
+VARIANTS = {"five": ("f", "jrf", "jsf"), "std": ("f", "jrf", "jsf"), "full": ("f", "jrf", "jsf")}
 H_SIL_T20 = 20.0
 
 

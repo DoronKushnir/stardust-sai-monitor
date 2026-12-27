@@ -57,7 +57,7 @@ from saimon.sai import (create_silica_sai_layer, create_calcite_sai_layer,  # no
 from saimon.backgrounds import make_profile_column  # noqa: E402
 from saimon.materials import SilicaRefractiveIndex  # noqa: E402
 from calibrated_background_thresholds import (  # noqa: E402
-    ALT as CAL_ALT, CAL_QUIET, member_ri, glossac_2025N_quiet_profile)
+    ALT as CAL_ALT, CAL_QUIET, member_ri, glossac_2025N_quiet_profile, GrayColumn, GrayComponent)
 
 TANGENT_KM = 20.0
 NODE_KM = [16.0, 20.0, 26.0, 35.0, 55.0]
@@ -104,6 +104,9 @@ STYLE = {
 }
 
 
+BACKGROUND_TAG = repr(CAL_QUIET)      # the calibrated background the archived curves belong to
+
+
 def compute():
     alt_m = np.arange(14_000.0, 80_001.0, 500.0)
     atm = us_standard_atmosphere(alt_m)
@@ -130,11 +133,12 @@ def compute():
     ri_lm65, wt65, T65 = member_ri("LM65T223")
     alpha_cal = np.interp(alt_m, CAL_ALT, glossac_2025N_quiet_profile(),
                           left=0.0, right=0.0)
-    sulfate_modes = [make_profile_column(alt_m, frac * alpha_cal, rmed, sg,
+    sulfate_modes = [GrayColumn(alt_m, c.fraction * alpha_cal) if isinstance(c, GrayComponent) else
+                     make_profile_column(alt_m, c[2] * alpha_cal, c[0], c[1],
                                          weight_percent_h2so4=wt65,
                                          temperature_k=T65,
                                          refractive_index=ri_lm65)
-                     for rmed, sg, frac in CAL_QUIET]
+                     for c in CAL_QUIET]      # round 127: the fine sulfate mode and the gray term
 
     def slant(alpha_zl):
         return chord @ alpha_zl
@@ -191,7 +195,7 @@ def compute():
         wl_um, curves = compute_panel(ranges, step, fwhm, gas_keys)
         results.append((wl_um, curves))
     CURVES.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(CURVES, **{f"p{i}_wl": r[0] for i, r in enumerate(results)},
+    np.savez_compressed(CURVES, background_tag=np.array(BACKGROUND_TAG), **{f"p{i}_wl": r[0] for i, r in enumerate(results)},
                         **{f"p{i}_{k}": v for i, r in enumerate(results) for k, v in r[1].items()})
     print(f"Curves archived -> {CURVES}")
     return results
@@ -208,8 +212,16 @@ def load_curves():
     return results
 
 
+def archive_is_current():
+    """Round 127: the archive holds the background curve, so it is reused only if it was computed for the present calibrated background."""
+    if not CURVES.exists():
+        return False
+    with np.load(CURVES) as d:
+        return "background_tag" in d.files and str(d["background_tag"]) == BACKGROUND_TAG
+
+
 def main():
-    if CURVES.exists() and "--recompute" not in sys.argv:
+    if archive_is_current() and "--recompute" not in sys.argv:
         print(f"Loading archived curves from {CURVES}")
         results = load_curves()
     else:

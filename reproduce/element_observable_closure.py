@@ -226,28 +226,25 @@ ri, wt, Tm = cbt.member_ri("LM65T223")
 bg = cbt.TwoComponentBackground(cbt.glossac_2025N_quiet_profile(), cbt.CAL_QUIET, ri, wt, Tm)
 sil_layer = create_silica_sai_layer(ALT121, 1.0, refractive_index=SilicaRefractiveIndex(
     str(ROOT / "data/optics/SiO2_KitamuraPopova.yml")), rmed_nm=cbt.RMED_SIL_NM, sigma=cbt.SIGMA_SIL)
-AER_NAMES = ("sil", "A_f", "A_c", "r_f", "s_f", "r_c", "s_c")
+AER_NAMES = ("sil",) + cbt.background_names(cbt.CAL_QUIET)      # silica, then the background entries (round 127: 5)
+N_AER = len(AER_NAMES)
+N_AMP = len(cbt.CAL_QUIET)                                       # background amplitude entries (columns 1..N_AMP)
 AER_CACHE = OUT / "element_observable_closure_aerosol.npz"
 
 
 def aerosol_profiles(wl_m):
-    """per-shell extinction profiles (7, nz, n_wl) of the seven aerosol columns."""
+    """per-shell extinction profiles (N_AER, nz, n_wl) of the aerosol columns: silica, the background amplitudes,
+    the background shape derivatives."""
     def prof(layer):
         return layer.extinction_profile_m1(wl_m)
-
-    def jac(i):
-        r0, s0, _ = cbt.CAL_QUIET[i]
-        dr, ds = 0.05 * r0, 0.05 * s0
-        return ((prof(bg.column(i, dr=+dr)) - prof(bg.column(i, dr=-dr))) / (2 * dr),
-                (prof(bg.column(i, ds=+ds)) - prof(bg.column(i, ds=-ds))) / (2 * ds))
-    P = [prof(sil_layer), prof(bg.column(0)), prof(bg.column(1))]
-    jrf, jsf = jac(0); jrc, jsc = jac(1)
-    return np.array(P + [jrf, jsf, jrc, jsc])
+    amps, ders = cbt.background_columns(bg, prof)
+    return np.array([prof(sil_layer)] + amps + ders)
 
 
 lam_coarse = np.arange(7.70, 9.4001, 0.005)
 lam_outer = np.arange(9.30, 13.3001, 0.01)
-if AER_CACHE.exists():
+_bg_key = json.dumps([list(map(float, c)) + [type(c).__name__] for c in cbt.CAL_QUIET] + list(AER_NAMES))
+if AER_CACHE.exists() and str(np.load(AER_CACHE).get("key", "")) == _bg_key:
     d = np.load(AER_CACHE)
     prof_c, prof_o, prof_t = d["prof_c"], d["prof_o"], d["prof_t"]
 else:
@@ -255,7 +252,7 @@ else:
     t0 = time.time()
     prof_c = aerosol_profiles(lam_coarse * 1e-6); prof_o = aerosol_profiles(lam_outer * 1e-6)
     prof_t = aerosol_profiles(WL_TRIPLET_NM * 1e-9)
-    np.savez_compressed(AER_CACHE, prof_c=prof_c, prof_o=prof_o, prof_t=prof_t)
+    np.savez_compressed(AER_CACHE, prof_c=prof_c, prof_o=prof_o, prof_t=prof_t, key=_bg_key)
     log(f"  done in {time.time()-t0:.0f} s")
 
 
@@ -360,12 +357,12 @@ I_GAS = {g: slice(k * NN, (k + 1) * NN) for k, g in enumerate(GASES)}
 I_O3 = I_GAS["o3"]; I_N2O = I_GAS["n2o"]
 I_T = NGAS * NN; I_CFC = NGAS * NN + 1
 I_GRP = slice(NGAS * NN + 2, NGAS * NN + 2 + NG)
-I_SIL = NGAS * NN + 2 + NG; I_AER = slice(I_SIL, I_SIL + 7)
-I_SHIFT = I_SIL + 7; I_SOFT = I_SIL + 8
+I_SIL = NGAS * NN + 2 + NG; I_AER = slice(I_SIL, I_SIL + N_AER)
+I_SHIFT = I_SIL + N_AER; I_SOFT = I_SIL + N_AER + 1
 N_STATE = len(names)
 RESP_PRIOR_UM = 0.005                      # prior on the wavelength registration (and 0.002 on the edge softness)
 x_ref = np.zeros(N_STATE); x_ref[:NGAS * NN] = 1.0; x_ref[I_CFC] = 1.0
-x_ref[I_AER] = [0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]; x_ref[I_SOFT] = RESP_SOFT0
+x_ref[I_AER] = [0.0] + [1.0] * N_AMP + [0.0] * (N_AER - 1 - N_AMP); x_ref[I_SOFT] = RESP_SOFT0
 
 
 def tau_total(x, dtau_extra=None):
@@ -556,7 +553,7 @@ def two_stage(floors_od):
     def boxc(j):
         return np.array([np.mean(shell_c[j][(lam_coarse >= c - EL_HALF_UM) & (lam_coarse < c + EL_HALF_UM)]) for c in EL_CENTRES_UM])
     t_all = np.r_[shell_trip[0], boxc(0)]
-    nuis = [np.r_[shell_trip[j], boxc(j)] for j in range(1, 7)]
+    nuis = [np.r_[shell_trip[j], boxc(j)] for j in range(1, N_AER)]
     sig_all = np.r_[np.maximum(PHI_TRIPLET * (shell_trip[1] + shell_trip[2]), cbt.ALPHA_FLOOR), sig_ext]
     sa, _, R2 = cbt.marginal(np.arange(18), nuis, sig_all, t_all)
     sa_m, _, _ = cbt.marginal(np.arange(3, 18), nuis, sig_all, t_all)
@@ -730,9 +727,7 @@ def mc_closure(ndraw, sigma_eta, rng, snr=SNR_REF, masses_shell=(0.0, 0.05, 0.1,
         xt[I_T] = T_PRIOR_K * rng.standard_normal()
         xt[I_CFC] = 1.0 + CFC_PRIOR * rng.standard_normal()
         xt[I_GRP] = sig_grp * rng.standard_normal(NG) if line_errors else 0.0
-        xt[I_AER] = [0.0, np.exp(rng.uniform(-0.7, 0.7)), np.exp(rng.uniform(-0.7, 0.7)),
-                     rng.uniform(-0.2, 0.2) * cbt.CAL_QUIET[0][0], rng.uniform(-0.1, 0.1) * cbt.CAL_QUIET[0][1],
-                     rng.uniform(-0.2, 0.2) * cbt.CAL_QUIET[1][0], rng.uniform(-0.1, 0.1) * cbt.CAL_QUIET[1][1]]
+        xt[I_AER] = [0.0] + cbt.draw_background_state(cbt.CAL_QUIET, rng)
         dtau = np.zeros(n_nu)
         if line_errors and sigma_eta > 0:
             for g in GASES:
@@ -838,9 +833,9 @@ def main():
     thr = json.load(open(ROOT / "outputs/calibrated_background_thresholds.json"))
     # round 115: the scenario thresholds are read from the archive (were literals of round 70)
     _cq = thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]
-    _scen_w = _cq["window 7.8-9.3 @0.1: measured floors"]["full 7-param"]["triplet + window"]["mmin_tg"]
-    _scen_wa = _cq["window 7.8-9.3 @0.1: measured floors"]["full 7-param"]["window alone"]["mmin_tg"]
-    _scen_b = _cq["band 8-13 @0.1: measured floors"]["full 7-param"]["triplet + band01"]["mmin_tg"]
+    _scen_w = _cq["window 7.8-9.3 @0.1: measured floors"]["full fit"]["triplet + window"]["mmin_tg"]
+    _scen_wa = _cq["window 7.8-9.3 @0.1: measured floors"]["full fit"]["window alone"]["mmin_tg"]
+    _scen_b = _cq["band 8-13 @0.1: measured floors"]["full fit"]["triplet + band01"]["mmin_tg"]
     paper_fl = np.array(thr["window_floors_m1"], float) * OD_PER_M1
     sa_p, sa_pm, _ = two_stage(paper_fl)
     joint["paper_floors_two_stage"] = dict(window_triplet_shell=sa_p, window_alone_shell=sa_pm,
@@ -859,7 +854,7 @@ def main():
     outer = [k for k, c in enumerate(band_el) if c > 9.25]
     K_out = np.zeros((len(outer), N_STATE))
     for n, c in enumerate(band_el[outer]):
-        K_out[n, I_AER] = [np.mean(shell_o[jj][(lam_outer >= c - EL_HALF_UM) & (lam_outer < c + EL_HALF_UM + 1e-9)]) for jj in range(7)]
+        K_out[n, I_AER] = [np.mean(shell_o[jj][(lam_outer >= c - EL_HALF_UM) & (lam_outer < c + EL_HALF_UM + 1e-9)]) for jj in range(N_AER)]
     S_out = np.diag(band_fl[outer] ** 2)
     band = {str(eta): dict(joint_band_shell=joint_sigma_sil(SNR_REF, eta, extra_rows=(K_out, S_out)) * RHO_SLANT_TO_SHELL)
             for eta in SIGMA_ETA_SCAN}

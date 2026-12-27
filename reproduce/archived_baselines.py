@@ -17,7 +17,7 @@ _SCEN = {"band": ("band 8-13 @0.1: measured floors", "triplet + band01"), "windo
 def scenario(cfg):
     thr = json.load(open(ROOT / "outputs" / "calibrated_background_thresholds.json"))
     st, roster = _SCEN[cfg]
-    return float(thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"][st]["full 7-param"][roster]["mmin_tg"])
+    return float(thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"][st]["full fit"][roster]["mmin_tg"])
 
 
 def adopted(cfg):

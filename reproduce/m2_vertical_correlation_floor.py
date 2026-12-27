@@ -61,8 +61,8 @@ meas_white = M1_PER_OD * sd_meas
 mixed_meas = float(np.hypot(meas_white, coh))     # measured non-coherent part + coherent database term
 
 # --- thresholds scale linearly with the floors (Table 5 floor scan, unit slope) ---------
-base = {"band": thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]["band 8-13 @0.1: measured floors"]["full 7-param"]["triplet + band01"]["mmin_tg"],
-        "window": thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]["window 7.8-9.3 @0.1: measured floors"]["full 7-param"]["triplet + window"]["mmin_tg"]}
+base = {"band": thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]["band 8-13 @0.1: measured floors"]["full fit"]["triplet + band01"]["mmin_tg"],
+        "window": thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]["window 7.8-9.3 @0.1: measured floors"]["full fit"]["triplet + window"]["mmin_tg"]}
 out = dict(budget_od=dict(total=sig_tot, line=sig_line, oe=sig_oe, tau_o3=tau_o3, f_line=f_line),
            conversion_m1=dict(white_total=white_total, white_line=white_line, white_oe=white_oe,
                               coherent_line=float(coh), mixed_oe_white_line_coherent=mixed,

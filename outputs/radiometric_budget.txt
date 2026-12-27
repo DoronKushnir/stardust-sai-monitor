@@ -74,19 +74,19 @@ K_GEOM = 6.8735e-06 m^-1 (sigma_alpha = K_GEOM/SNR, dz = 0.5 km, g = 1.0973)
  "8.80": {
   "tau_gas_element": 1.173,
   "tau_gas_mean": 1.196,
-  "tau_total_element": 1.258,
+  "tau_total_element": 1.218,
   "n_grid": 11
  },
  "11.40": {
   "tau_gas_element": 0.2579,
   "tau_gas_mean": 0.2585,
-  "tau_total_element": 0.3174,
+  "tau_total_element": 0.2815,
   "n_grid": 11
  },
  "20.40": {
   "tau_gas_element": 0.08608,
   "tau_gas_mean": 0.0899,
-  "tau_total_element": 0.1217,
+  "tau_total_element": 0.1042,
   "n_grid": 11
  },
  "window_elements_tau_gas": {
@@ -115,38 +115,38 @@ K_GEOM = 6.8735e-06 m^-1 (sigma_alpha = K_GEOM/SNR, dz = 0.5 km, g = 1.0973)
 == solar irradiance == {"model": "5772-K blackbody disk (ETC) scaled to ASTM E490 at 10 um", "E490_at_10um_W_m2_um": 0.24, "disk_model_at_10um_W_m2_um": 0.2859, "scale": 0.8396, "disk_model_values": {"8.80": 0.4683, "11.40": 0.172, "20.40": 0.01762}, "used_values": {"8.80": 0.3932, "11.40": 0.1444, "20.40": 0.0148}, "note": "the paper's 2.5 uW at 8.80 um follows from the unscaled disk model; the E490-anchored value is lower by the scale factor"}
 
 == chain ==
-  8.80 um  vox_microbolometer     t=0.50s  P_toa=2.11e-06 W  P_atm=6.01e-07 W  shot_atm=3.2e+06  nep_atm=2.4e+04  SNR_T=2.36e+04  net=1993  sig_a_rand=2.91e-10  [systematics cap]
-  8.80 um  vox_microbolometer     t=0.17s  P_toa=2.11e-06 W  P_atm=6.01e-07 W  shot_atm=1.9e+06  nep_atm=1.4e+04  SNR_T=1.36e+04  net=1979  sig_a_rand=5.04e-10  [systematics cap]
-  8.80 um  vox_catalogue_1e-11    t=0.50s  P_toa=2.11e-06 W  P_atm=6.01e-07 W  shot_atm=3.2e+06  nep_atm=4.0e+03  SNR_T=4.02e+03  net=1791  sig_a_rand=1.71e-09  [systematics cap]
-  8.80 um  vox_catalogue_1e-11    t=0.17s  P_toa=2.11e-06 W  P_atm=6.01e-07 W  shot_atm=1.9e+06  nep_atm=2.3e+03  SNR_T=2.32e+03  net=1515  sig_a_rand=2.96e-09  [systematics cap]
-  8.80 um  vox_ideal_limit        t=0.50s  P_toa=2.11e-06 W  P_atm=6.01e-07 W  shot_atm=3.2e+06  nep_atm=4.3e+05  SNR_T=4.25e+05  net=2000  sig_a_rand=1.62e-11  [systematics cap]
-  8.80 um  vox_ideal_limit        t=0.17s  P_toa=2.11e-06 W  P_atm=6.01e-07 W  shot_atm=1.9e+06  nep_atm=2.5e+05  SNR_T=2.45e+05  net=2000  sig_a_rand=2.80e-11  [systematics cap]
-  8.80 um  thermopile             t=0.50s  P_toa=2.11e-06 W  P_atm=6.01e-07 W  shot_atm=3.2e+06  nep_atm=1.9e+04  SNR_T=1.89e+04  net=1989  sig_a_rand=3.63e-10  [systematics cap]
-  8.80 um  thermopile             t=0.17s  P_toa=2.11e-06 W  P_atm=6.01e-07 W  shot_atm=1.9e+06  nep_atm=1.1e+04  SNR_T=1.09e+04  net=1967  sig_a_rand=6.30e-10  [systematics cap]
-  8.80 um  dlatgs                 t=0.50s  P_toa=2.11e-06 W  P_atm=6.01e-07 W  shot_atm=3.2e+06  nep_atm=2.8e+04  SNR_T=2.84e+04  net=1995  sig_a_rand=2.42e-10  [systematics cap]
-  8.80 um  dlatgs                 t=0.17s  P_toa=2.11e-06 W  P_atm=6.01e-07 W  shot_atm=1.9e+06  nep_atm=1.6e+04  SNR_T=1.64e+04  net=1985  sig_a_rand=4.20e-10  [systematics cap]
-  8.80 um  hgcdte                 t=0.50s  P_toa=2.11e-06 W  P_atm=6.01e-07 W  shot_atm=3.2e+06  nep_atm=1.2e+06  SNR_T=1.11e+06  net=2000  sig_a_rand=6.19e-12  [systematics cap]
-  8.80 um  hgcdte                 t=0.17s  P_toa=2.11e-06 W  P_atm=6.01e-07 W  shot_atm=1.9e+06  nep_atm=6.8e+05  SNR_T=6.41e+05  net=2000  sig_a_rand=1.07e-11  [systematics cap]
-  11.40 um  vox_microbolometer     t=0.50s  P_toa=7.76e-07 W  P_atm=5.65e-07 W  shot_atm=3.6e+06  nep_atm=2.2e+04  SNR_T=2.22e+04  net=1992  sig_a_rand=3.10e-10  [systematics cap]
-  11.40 um  vox_microbolometer     t=0.17s  P_toa=7.76e-07 W  P_atm=5.65e-07 W  shot_atm=2.1e+06  nep_atm=1.3e+04  SNR_T=1.28e+04  net=1976  sig_a_rand=5.37e-10  [systematics cap]
-  11.40 um  vox_catalogue_1e-11    t=0.50s  P_toa=7.76e-07 W  P_atm=5.65e-07 W  shot_atm=3.6e+06  nep_atm=3.8e+03  SNR_T=3.77e+03  net=1767  sig_a_rand=1.82e-09  [systematics cap]
-  11.40 um  vox_catalogue_1e-11    t=0.17s  P_toa=7.76e-07 W  P_atm=5.65e-07 W  shot_atm=2.1e+06  nep_atm=2.2e+03  SNR_T=2.18e+03  net=1473  sig_a_rand=3.16e-09  [systematics cap]
-  11.40 um  thermopile             t=0.50s  P_toa=7.76e-07 W  P_atm=5.65e-07 W  shot_atm=3.6e+06  nep_atm=1.8e+04  SNR_T=1.78e+04  net=1987  sig_a_rand=3.87e-10  [systematics cap]
-  11.40 um  thermopile             t=0.17s  P_toa=7.76e-07 W  P_atm=5.65e-07 W  shot_atm=2.1e+06  nep_atm=1.0e+04  SNR_T=1.02e+04  net=1963  sig_a_rand=6.71e-10  [systematics cap]
-  11.40 um  dlatgs                 t=0.50s  P_toa=7.76e-07 W  P_atm=5.65e-07 W  shot_atm=3.6e+06  nep_atm=2.7e+04  SNR_T=2.66e+04  net=1994  sig_a_rand=2.58e-10  [systematics cap]
-  11.40 um  dlatgs                 t=0.17s  P_toa=7.76e-07 W  P_atm=5.65e-07 W  shot_atm=2.1e+06  nep_atm=1.5e+04  SNR_T=1.54e+04  net=1983  sig_a_rand=4.47e-10  [systematics cap]
-  11.40 um  hgcdte                 t=0.50s  P_toa=7.76e-07 W  P_atm=5.65e-07 W  shot_atm=3.6e+06  nep_atm=1.1e+06  SNR_T=1.06e+06  net=2000  sig_a_rand=6.49e-12  [systematics cap]
-  11.40 um  hgcdte                 t=0.17s  P_toa=7.76e-07 W  P_atm=5.65e-07 W  shot_atm=2.1e+06  nep_atm=6.4e+05  SNR_T=6.12e+05  net=2000  sig_a_rand=1.12e-11  [systematics cap]
-  20.40 um  vox_microbolometer     t=0.50s  P_toa=7.95e-08 W  P_atm=7.04e-08 W  shot_atm=1.7e+06  nep_atm=2.8e+03  SNR_T=2.76e+03  net=1620  sig_a_rand=2.49e-09  [systematics cap]
-  20.40 um  vox_microbolometer     t=0.17s  P_toa=7.95e-08 W  P_atm=7.04e-08 W  shot_atm=9.7e+05  nep_atm=1.6e+03  SNR_T=1.6e+03  net=1247  sig_a_rand=4.31e-09  [detector NEP]
-  20.40 um  vox_catalogue_1e-11    t=0.50s  P_toa=7.95e-08 W  P_atm=7.04e-08 W  shot_atm=1.7e+06  nep_atm=4.7e+02  SNR_T=470  net=457  sig_a_rand=1.46e-08  [detector NEP]
-  20.40 um  vox_catalogue_1e-11    t=0.17s  P_toa=7.95e-08 W  P_atm=7.04e-08 W  shot_atm=9.7e+05  nep_atm=2.7e+02  SNR_T=271  net=269  sig_a_rand=2.54e-08  [detector NEP]
-  20.40 um  thermopile             t=0.50s  P_toa=7.95e-08 W  P_atm=7.04e-08 W  shot_atm=1.7e+06  nep_atm=2.2e+03  SNR_T=2.21e+03  net=1483  sig_a_rand=3.11e-09  [systematics cap]
-  20.40 um  thermopile             t=0.17s  P_toa=7.95e-08 W  P_atm=7.04e-08 W  shot_atm=9.7e+05  nep_atm=1.3e+03  SNR_T=1.28e+03  net=1075  sig_a_rand=5.39e-09  [detector NEP]
-  20.40 um  dlatgs                 t=0.50s  P_toa=7.95e-08 W  P_atm=7.04e-08 W  shot_atm=1.7e+06  nep_atm=3.3e+03  SNR_T=3.31e+03  net=1712  sig_a_rand=2.07e-09  [systematics cap]
-  20.40 um  dlatgs                 t=0.17s  P_toa=7.95e-08 W  P_atm=7.04e-08 W  shot_atm=9.7e+05  nep_atm=1.9e+03  SNR_T=1.91e+03  net=1383  sig_a_rand=3.59e-09  [detector NEP]
-  20.40 um  si_as                  t=0.50s  P_toa=7.95e-08 W  P_atm=7.04e-08 W  shot_atm=1.7e+06  nep_atm=2.8e+05  SNR_T=2.72e+05  net=2000  sig_a_rand=2.52e-11  [systematics cap]
-  20.40 um  si_as                  t=0.17s  P_toa=7.95e-08 W  P_atm=7.04e-08 W  shot_atm=9.7e+05  nep_atm=1.6e+05  SNR_T=1.57e+05  net=2000  sig_a_rand=4.37e-11  [systematics cap]
+  8.80 um  vox_microbolometer     t=0.50s  P_toa=2.11e-06 W  P_atm=6.25e-07 W  shot_atm=3.3e+06  nep_atm=2.5e+04  SNR_T=2.46e+04  net=1993  sig_a_rand=2.79e-10  [systematics cap]
+  8.80 um  vox_microbolometer     t=0.17s  P_toa=2.11e-06 W  P_atm=6.25e-07 W  shot_atm=1.9e+06  nep_atm=1.4e+04  SNR_T=1.42e+04  net=1980  sig_a_rand=4.84e-10  [systematics cap]
+  8.80 um  vox_catalogue_1e-11    t=0.50s  P_toa=2.11e-06 W  P_atm=6.25e-07 W  shot_atm=3.3e+06  nep_atm=4.2e+03  SNR_T=4.18e+03  net=1804  sig_a_rand=1.64e-09  [systematics cap]
+  8.80 um  vox_catalogue_1e-11    t=0.17s  P_toa=2.11e-06 W  P_atm=6.25e-07 W  shot_atm=1.9e+06  nep_atm=2.4e+03  SNR_T=2.42e+03  net=1540  sig_a_rand=2.85e-09  [systematics cap]
+  8.80 um  vox_ideal_limit        t=0.50s  P_toa=2.11e-06 W  P_atm=6.25e-07 W  shot_atm=3.3e+06  nep_atm=4.5e+05  SNR_T=4.42e+05  net=2000  sig_a_rand=1.56e-11  [systematics cap]
+  8.80 um  vox_ideal_limit        t=0.17s  P_toa=2.11e-06 W  P_atm=6.25e-07 W  shot_atm=1.9e+06  nep_atm=2.6e+05  SNR_T=2.55e+05  net=2000  sig_a_rand=2.69e-11  [systematics cap]
+  8.80 um  thermopile             t=0.50s  P_toa=2.11e-06 W  P_atm=6.25e-07 W  shot_atm=3.3e+06  nep_atm=2.0e+04  SNR_T=1.97e+04  net=1990  sig_a_rand=3.49e-10  [systematics cap]
+  8.80 um  thermopile             t=0.17s  P_toa=2.11e-06 W  P_atm=6.25e-07 W  shot_atm=1.9e+06  nep_atm=1.1e+04  SNR_T=1.14e+04  net=1970  sig_a_rand=6.05e-10  [systematics cap]
+  8.80 um  dlatgs                 t=0.50s  P_toa=2.11e-06 W  P_atm=6.25e-07 W  shot_atm=3.3e+06  nep_atm=3.0e+04  SNR_T=2.95e+04  net=1995  sig_a_rand=2.33e-10  [systematics cap]
+  8.80 um  dlatgs                 t=0.17s  P_toa=2.11e-06 W  P_atm=6.25e-07 W  shot_atm=1.9e+06  nep_atm=1.7e+04  SNR_T=1.7e+04  net=1986  sig_a_rand=4.03e-10  [systematics cap]
+  8.80 um  hgcdte                 t=0.50s  P_toa=2.11e-06 W  P_atm=6.25e-07 W  shot_atm=3.3e+06  nep_atm=1.2e+06  SNR_T=1.15e+06  net=2000  sig_a_rand=5.96e-12  [systematics cap]
+  8.80 um  hgcdte                 t=0.17s  P_toa=2.11e-06 W  P_atm=6.25e-07 W  shot_atm=1.9e+06  nep_atm=7.1e+05  SNR_T=6.66e+05  net=2000  sig_a_rand=1.03e-11  [systematics cap]
+  11.40 um  vox_microbolometer     t=0.50s  P_toa=7.76e-07 W  P_atm=5.86e-07 W  shot_atm=3.6e+06  nep_atm=2.3e+04  SNR_T=2.3e+04  net=1992  sig_a_rand=2.99e-10  [systematics cap]
+  11.40 um  vox_microbolometer     t=0.17s  P_toa=7.76e-07 W  P_atm=5.86e-07 W  shot_atm=2.1e+06  nep_atm=1.3e+04  SNR_T=1.33e+04  net=1978  sig_a_rand=5.18e-10  [systematics cap]
+  11.40 um  vox_catalogue_1e-11    t=0.50s  P_toa=7.76e-07 W  P_atm=5.86e-07 W  shot_atm=3.6e+06  nep_atm=3.9e+03  SNR_T=3.91e+03  net=1780  sig_a_rand=1.76e-09  [systematics cap]
+  11.40 um  vox_catalogue_1e-11    t=0.17s  P_toa=7.76e-07 W  P_atm=5.86e-07 W  shot_atm=2.1e+06  nep_atm=2.3e+03  SNR_T=2.26e+03  net=1497  sig_a_rand=3.05e-09  [systematics cap]
+  11.40 um  thermopile             t=0.50s  P_toa=7.76e-07 W  P_atm=5.86e-07 W  shot_atm=3.6e+06  nep_atm=1.8e+04  SNR_T=1.84e+04  net=1988  sig_a_rand=3.74e-10  [systematics cap]
+  11.40 um  thermopile             t=0.17s  P_toa=7.76e-07 W  P_atm=5.86e-07 W  shot_atm=2.1e+06  nep_atm=1.1e+04  SNR_T=1.06e+04  net=1965  sig_a_rand=6.47e-10  [systematics cap]
+  11.40 um  dlatgs                 t=0.50s  P_toa=7.76e-07 W  P_atm=5.86e-07 W  shot_atm=3.6e+06  nep_atm=2.8e+04  SNR_T=2.76e+04  net=1995  sig_a_rand=2.49e-10  [systematics cap]
+  11.40 um  dlatgs                 t=0.17s  P_toa=7.76e-07 W  P_atm=5.86e-07 W  shot_atm=2.1e+06  nep_atm=1.6e+04  SNR_T=1.59e+04  net=1984  sig_a_rand=4.32e-10  [systematics cap]
+  11.40 um  hgcdte                 t=0.50s  P_toa=7.76e-07 W  P_atm=5.86e-07 W  shot_atm=3.6e+06  nep_atm=1.2e+06  SNR_T=1.1e+06  net=2000  sig_a_rand=6.27e-12  [systematics cap]
+  11.40 um  hgcdte                 t=0.17s  P_toa=7.76e-07 W  P_atm=5.86e-07 W  shot_atm=2.1e+06  nep_atm=6.7e+05  SNR_T=6.33e+05  net=2000  sig_a_rand=1.09e-11  [systematics cap]
+  20.40 um  vox_microbolometer     t=0.50s  P_toa=7.95e-08 W  P_atm=7.17e-08 W  shot_atm=1.7e+06  nep_atm=2.8e+03  SNR_T=2.81e+03  net=1629  sig_a_rand=2.45e-09  [systematics cap]
+  20.40 um  vox_microbolometer     t=0.17s  P_toa=7.95e-08 W  P_atm=7.17e-08 W  shot_atm=9.8e+05  nep_atm=1.6e+03  SNR_T=1.62e+03  net=1260  sig_a_rand=4.24e-09  [detector NEP]
+  20.40 um  vox_catalogue_1e-11    t=0.50s  P_toa=7.95e-08 W  P_atm=7.17e-08 W  shot_atm=1.7e+06  nep_atm=4.8e+02  SNR_T=478  net=465  sig_a_rand=1.44e-08  [detector NEP]
+  20.40 um  vox_catalogue_1e-11    t=0.17s  P_toa=7.95e-08 W  P_atm=7.17e-08 W  shot_atm=9.8e+05  nep_atm=2.8e+02  SNR_T=276  net=273  sig_a_rand=2.49e-08  [detector NEP]
+  20.40 um  thermopile             t=0.50s  P_toa=7.95e-08 W  P_atm=7.17e-08 W  shot_atm=1.7e+06  nep_atm=2.3e+03  SNR_T=2.25e+03  net=1494  sig_a_rand=3.06e-09  [systematics cap]
+  20.40 um  thermopile             t=0.17s  P_toa=7.95e-08 W  P_atm=7.17e-08 W  shot_atm=9.8e+05  nep_atm=1.3e+03  SNR_T=1.3e+03  net=1089  sig_a_rand=5.30e-09  [detector NEP]
+  20.40 um  dlatgs                 t=0.50s  P_toa=7.95e-08 W  P_atm=7.17e-08 W  shot_atm=1.7e+06  nep_atm=3.4e+03  SNR_T=3.37e+03  net=1720  sig_a_rand=2.04e-09  [systematics cap]
+  20.40 um  dlatgs                 t=0.17s  P_toa=7.95e-08 W  P_atm=7.17e-08 W  shot_atm=9.8e+05  nep_atm=2.0e+03  SNR_T=1.95e+03  net=1395  sig_a_rand=3.53e-09  [detector NEP]
+  20.40 um  si_as                  t=0.50s  P_toa=7.95e-08 W  P_atm=7.17e-08 W  shot_atm=1.7e+06  nep_atm=2.8e+05  SNR_T=2.77e+05  net=2000  sig_a_rand=2.48e-11  [systematics cap]
+  20.40 um  si_as                  t=0.17s  P_toa=7.95e-08 W  P_atm=7.17e-08 W  shot_atm=9.8e+05  nep_atm=1.6e+05  SNR_T=1.6e+05  net=2000  sig_a_rand=4.29e-11  [systematics cap]
   window edge 7.80 um tau=6.42 t=0.50s  SNR_T=215
   window edge 7.80 um tau=6.42 t=0.17s  SNR_T=124
   window edge parametric 8.90 um tau=2.0 t=0.50s  SNR_T=1.08e+04  net=1966

@@ -38,7 +38,7 @@ for p in (_ROOT, _HERE):
         sys.path.insert(0, str(p))
 
 from calibrated_background_thresholds import (  # noqa: E402
-    ALT, iz, RMED_SIL_NM, SIGMA_SIL, CAL_QUIET, TwoComponentBackground,
+    ALT, iz, RMED_SIL_NM, SIGMA_SIL, CAL_QUIET, TwoComponentBackground, GrayComponent,
     glossac_2025N_quiet_profile, member_ri, tangent_to_slant_paths)
 from saimon.materials import SilicaRefractiveIndex  # noqa: E402
 from saimon.sai import create_silica_sai_layer  # noqa: E402
@@ -104,7 +104,13 @@ def main():
     cols = bg.columns()
     tot = {"n20_cm3": 0.0, "n20_cm3_above_015um": 0.0, "column_cm2": 0.0,
            "column_cm2_above_015um": 0.0, "mass_tg": 0.0}
-    for (r0, s0, f), c in zip(CAL_QUIET, cols):
+    for comp, c in zip(CAL_QUIET, cols):
+        r0, s0, f = comp
+        if isinstance(comp, GrayComponent):      # round 127: the gray term carries optical depth and no sulfate particles
+            d = ods(c)
+            d.update(share_525=f, n20_cm3=0.0, column_cm2=0.0, frac_above_015um=0.0, mass_tg=0.0)
+            out["background"]["gray"] = d
+            continue
         ncol, n = column_number_m2(c)
         fa = frac_above(r0, s0, R_CUT_M)
         d = ods(c)

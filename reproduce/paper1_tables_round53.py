@@ -45,10 +45,10 @@ def element_width_table():
     b0 = R["results"]["band"]["0.1"]["mmin_phase0"]
     w0 = R["results"]["window"]["0.1"]["mmin_phase0"]
     cap = (r"Single-sounding threshold $M_{\min}^{(3\sigma)}$ [Tg] against the spectral element width $\Delta\lambda$, "
-           r"for the $7.8$--$13~\mu$m band and its $7.8$--$9.3~\mu$m window (heritage triplet, seven background parameters free): "
+           r"for the $7.8$--$13~\mu$m band and its $7.8$--$9.3~\mu$m window (heritage triplet, five background parameters free): "
            r"number of elements $N_\mathrm{el}$, the linearized threshold with independent per-element floors and with floors correlated over "
            r"$\ell_\lambda=0.25~\mu$m (medians over five placements of the element grid), and the ACE null test (median and range over the "
-           r"same five placements, per-shell convention). Dashes: the window cannot support the seven-parameter fit. "
+           r"same five placements, per-shell convention). Dashes: the window cannot support the fit. "
            + (r"Grid placement 0 of the scan is the design grid centred on $8.80~\mu$m, for which the $0.1$-$\mu$m row gives "
                   + f"${b0:.3f}$ and ${w0:.3f}$~Tg, the baselines of Table~\\ref{{tab:robust_summary}} to $1\\,\\%$ "
                   + r"(fine-grid box averaging of the Mie columns here against the design's per-element quadrature); "
@@ -91,10 +91,10 @@ def conventions_table():
          f3(n['win01']['mmin_emp_slant']) + " / " + f3(n['win01']['mmin_formal_slant']),
          f3(n['win01']['mmin_emp_shell']) + " / " + f3(n['win01']['mmin_formal_shell'])),
     ]
-    for key, label in [("band 8-13 @0.1 | band01 alone", r"Diagonal-floor comparison, linearized $7.8$--$13~\mu$m band alone at $0.1~\mu$m, seven parameters"),
-                       ("window alone | full 7-param", r"Diagonal-floor comparison, linearized window alone, seven parameters"),
+    for key, label in [("band 8-13 @0.1 | band01 alone", r"Diagonal-floor comparison, linearized $7.8$--$13~\mu$m band alone at $0.1~\mu$m, six parameters"),
+                       ("window alone | full fit", r"Diagonal-floor comparison, linearized window alone, six parameters"),
                        ("band 8-13 @0.1 | triplet + band01", r"Diagonal-floor comparison, linearized heritage triplet plus $7.8$--$13~\mu$m band (the design)"),
-                       ("heritage triplet (448,756,1544) | full 7-param", r"Diagonal-floor comparison, linearized heritage triplet plus window")]:
+                       ("heritage triplet (448,756,1544) | full fit", r"Diagonal-floor comparison, linearized heritage triplet plus window")]:
         rows.append((label, f3(g[key]['mmin_slant']), f3(g[key]['mmin_shell'])))
     cap = (r"The ACE-FTS null tests and the linearized thresholds side by side, in both conventions: $M_{\min}^{(3\sigma)}$ [Tg] "
                r"for the slant fit at the median $20.5$-km tangent (the convention of the fits of Sect.~\ref{sec:scisat_nulltest}) and per "

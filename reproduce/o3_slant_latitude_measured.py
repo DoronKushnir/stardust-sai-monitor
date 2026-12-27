@@ -87,8 +87,8 @@ def main():
     tau_budget_20 = float(row["tau_gas_target"])
     thr = json.load(open(OUT / "calibrated_background_thresholds.json"))
     cq = thr["results"]["CALIBRATED quiet (LM65T223, 2-comp)"]
-    base = {"band": cq["band 8-13 @0.1: measured floors"]["full 7-param"]["triplet + band01"]["mmin_tg"],
-            "window": cq["window 7.8-9.3 @0.1: measured floors"]["full 7-param"]["triplet + window"]["mmin_tg"]}
+    base = {"band": cq["band 8-13 @0.1: measured floors"]["full fit"]["triplet + band01"]["mmin_tg"],
+            "window": cq["window 7.8-9.3 @0.1: measured floors"]["full fit"]["triplet + window"]["mmin_tg"]}
 
     def floor_factor(R):
         return float(np.hypot(s_line * R, s_oe) / s_tot)

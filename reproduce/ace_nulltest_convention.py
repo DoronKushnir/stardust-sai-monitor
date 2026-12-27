@@ -56,7 +56,7 @@ from saimon.sai import create_silica_sai_layer  # noqa: E402
 
 OUT = _ROOT / "outputs" / "ace_v52"
 # OD_PER_M1 imported from saimon.onion_peel (round 53; was 2.04e-3/SIG_874_ABS = 136 km)
-NAMES = ("f", "c", "jrf", "jsf", "jrc", "jsc", "sil")
+NAMES = ("f", "jrf", "jsf", "sil")      # round 127: fine sulfate mode; the gray term is the constant
 
 
 def sigma_sil(A, isil):
@@ -139,8 +139,8 @@ def main():
     J = slant_cols(h_med)
     Jel = element_avg(J)
     like = {}
-    full = np.ones(7, bool)
-    std = np.array([1, 1, 1, 1, 0, 0, 1], bool)
+    full = np.ones(len(NAMES), bool)
+    std = full.copy()
     checks = [
         ("win01", Jel, sig_win_od, full, True),
         ("win01 (no constant, 7-param)", Jel, sig_win_od, full, False),
@@ -189,7 +189,7 @@ def main():
     for r_lab in ("full roster (448,756,869,1021,1250,1544)",
                   "heritage triplet (448,756,1544)", "521 only",
                   "window alone"):
-        for ns in ("full 7-param", "A2+rs (5-param)"):
+        for ns in ("full fit", "A2+rs (5-param)"):
             m = res[r_lab][ns]["mmin_tg"]
             design[f"{r_lab} | {ns}"] = dict(
                 mmin_shell=m, mmin_slant=(m / rho) if m else None)
@@ -203,13 +203,13 @@ def main():
         if key is None:
             print(f"  (no '{tag}: ...' entry in the threshold archive; skipped)")
             continue
-        band = resq[key]["full 7-param"]
+        band = resq[key]["full fit"]
         for k, v in band.items():
             m = v["mmin_tg"]
             if not m or not np.isfinite(m):
                 continue
             design[f"{tag} | {k}"] = dict(mmin_shell=m, mmin_slant=m / rho)
-            print(f"  design {tag}, {k:22s} full 7-param: "
+            print(f"  design {tag}, {k:22s} full fit: "
                   f"{m:.3f} -> {m/rho:.3f} Tg")
 
     out = dict(od_per_m1=OD_PER_M1, h_ref_km=h_ref, h_median_km=h_med,

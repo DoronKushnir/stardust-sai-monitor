@@ -4,9 +4,9 @@
  "mean_particle_mass_pg": 0.24627176180886085,
  "sigma_ext_525_um2": 0.9112023985841525,
  "chord_km": 159.88746042138513,
- "sensitivity_tg": 0.11628491536254365,
- "sensitivity_density_cm3": 0.10845962301912034,
- "sensitivity_mass_density_ng_m3": 26.710542446043647,
+ "sensitivity_tg": 0.10507237130949532,
+ "sensitivity_density_cm3": 0.09800161737593421,
+ "sensitivity_mass_density_ng_m3": 24.135030971289194,
  "cases": {
   "A": {
    "label": "Reference layer: global, $16$--$24$~km, constant mixing ratio",
@@ -15,7 +15,7 @@
    "ext525_km1_for_0p1Tg": 8.498838248833517e-05,
    "chord_tau525_for_0p1Tg": 0.013588576641381231,
    "chord_transmission525_for_0p1Tg": 0.9865033312958563,
-   "mass_tg_at_sensitivity_density": 0.11628491536254365,
+   "mass_tg_at_sensitivity_density": 0.10507237130949532,
    "mass_tg_at_1_cm3": 1.0721493596012572,
    "density_ratio_to_reference": 1.0
   },
@@ -26,7 +26,7 @@
    "ext525_km1_for_0p1Tg": 0.00024848940668213785,
    "chord_tau525_for_0p1Tg": 0.03973034017602379,
    "chord_transmission525_for_0p1Tg": 0.9610485603990879,
-   "mass_tg_at_sensitivity_density": 0.03977178341891043,
+   "mass_tg_at_sensitivity_density": 0.03593686749484147,
    "mass_tg_at_1_cm3": 0.3666966776373459,
    "density_ratio_to_reference": 2.9238044001630876
   },
@@ -37,7 +37,7 @@
    "ext525_km1_for_0p1Tg": 0.001441726009059116,
    "chord_tau525_for_0p1Tg": 0.23051391021192094,
    "chord_transmission525_for_0p1Tg": 0.7941253884729569,
-   "mass_tg_at_sensitivity_density": 0.006854885604030404,
+   "mass_tg_at_sensitivity_density": 0.006193916753735697,
    "mass_tg_at_1_cm3": 0.0632021891024087,
    "density_ratio_to_reference": 16.963801014297406
   },
@@ -48,7 +48,7 @@
    "ext525_km1_for_0p1Tg": 0.002107662421333793,
    "chord_tau525_for_0p1Tg": 0.3369887919726476,
    "chord_transmission525_for_0p1Tg": 0.7139168414573656,
-   "mass_tg_at_sensitivity_density": 0.004689017920716811,
+   "mass_tg_at_sensitivity_density": 0.004236888598201903,
    "mass_tg_at_1_cm3": 0.043232843616745606,
    "density_ratio_to_reference": 24.799417986606276
   }

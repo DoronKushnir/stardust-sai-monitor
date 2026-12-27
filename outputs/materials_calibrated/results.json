@@ -5,14 +5,14 @@
     "wl_um": 8.8,
     "ext_m1": 6.274074646316907e-07
    },
-   "band/quiet": 0.09906482939664162,
-   "band/postHT": 0.09832589914697812,
+   "band/quiet": 0.09855111521100487,
+   "band/postHT": 0.09926330759353265,
    "peak_tau_per_Tg_20km_window": {
     "wl_um": 8.8,
     "ext_m1": 6.274074646316907e-07
    },
-   "window/quiet": 0.13839452434908175,
-   "window/postHT": 0.14300128384169683,
+   "window/quiet": 0.10224036868398931,
+   "window/postHT": 0.1022324265937802,
    "farir": {
     "centers_um": [
      18.05,
@@ -121,25 +121,25 @@
     "note": "silica 20.4-um band (18-23 um), per-element H2O+HNO3 OE floors; bounded below by the SNR-2000 floor 3.4e-09 m^-1",
     "peak_wl_um": 20.35,
     "peak_ext_m1": 1.7909962495331316e-07,
-    "band_plus_farir_quiet": 0.03547918361288488,
-    "triplet_plus_farir_quiet": 0.04653485354529841,
-    "one_minus_R2_all": 0.3036680675620661,
+    "band_plus_farir_quiet": 0.03396605329058956,
+    "triplet_plus_farir_quiet": 0.04744634428869521,
+    "one_minus_R2_all": 0.3399007069111031,
     "floor_scan": {
      "1.0": {
-      "band_plus_farir": 0.03547918361288488,
-      "triplet_plus_farir": 0.04653485354529841
+      "band_plus_farir": 0.03396605329058956,
+      "triplet_plus_farir": 0.04744634428869521
      },
      "3.0": {
-      "band_plus_farir": 0.07335152115580962,
-      "triplet_plus_farir": 0.13959546396521794
+      "band_plus_farir": 0.07050902460562476,
+      "triplet_plus_farir": 0.14233892505066714
      },
      "10.0": {
-      "band_plus_farir": 0.09324105649163439,
-      "triplet_plus_farir": 0.4653147632740798
+      "band_plus_farir": 0.0919552308375689,
+      "triplet_plus_farir": 0.4744630426185542
      },
      "30.0": {
-      "band_plus_farir": 0.09682558350561286,
-      "triplet_plus_farir": 1.3959433799239573
+      "band_plus_farir": 0.09744124461788073,
+      "triplet_plus_farir": 1.4233891170730466
      }
     }
    }
@@ -149,14 +149,14 @@
     "wl_um": 11.4,
     "ext_m1": 9.888979140765359e-08
    },
-   "band/quiet": 0.7665027825801722,
-   "band/postHT": 0.7646946237635027,
+   "band/quiet": 0.7687793016019309,
+   "band/postHT": 0.7680989308329942,
    "peak_tau_per_Tg_20km_window": {
     "wl_um": 7.8,
     "ext_m1": 1.748841565882067e-09
    },
-   "window/quiet": 24.33171410436337,
-   "window/postHT": 19.777701693128158,
+   "window/quiet": 9.720564546537974,
+   "window/postHT": 31.84347218823824,
    "farir": {
     "centers_um": [
      26.05,
@@ -265,25 +265,25 @@
     "note": "calcite lattice band (26-31 um), per-element H2O+O3+N2O OE floors; bounded below by the SNR-2000 floor 3.4e-09 m^-1",
     "peak_wl_um": 28.55,
     "peak_ext_m1": 3.010844313331951e-07,
-    "band_plus_farir_quiet": 0.023580303050294175,
-    "triplet_plus_farir_quiet": 0.03229654818290419,
-    "one_minus_R2_all": 0.4175464216599928,
+    "band_plus_farir_quiet": 0.02343141950562945,
+    "triplet_plus_farir_quiet": 0.02365765279763192,
+    "one_minus_R2_all": 0.42893667201640595,
     "floor_scan": {
      "1.0": {
-      "band_plus_farir": 0.023580303050294175,
-      "triplet_plus_farir": 0.03229654818290419
+      "band_plus_farir": 0.02343141950562945,
+      "triplet_plus_farir": 0.02365765279763192
      },
      "3.0": {
-      "band_plus_farir": 0.07026391343953008,
-      "triplet_plus_farir": 0.09688964442410407
+      "band_plus_farir": 0.06798717090141149,
+      "triplet_plus_farir": 0.07097295826348214
      },
      "10.0": {
-      "band_plus_farir": 0.2202575923087913,
-      "triplet_plus_farir": 0.322965481366418
+      "band_plus_farir": 0.19194970005245593,
+      "triplet_plus_farir": 0.23657652749587155
      },
      "30.0": {
-      "band_plus_farir": 0.4802488385179393,
-      "triplet_plus_farir": 0.9688964440867955
+      "band_plus_farir": 0.4418451096956256,
+      "triplet_plus_farir": 0.7097295824746732
      }
     }
    }
@@ -293,14 +293,14 @@
     "wl_um": 11.3,
     "ext_m1": 9.62221776972123e-08
    },
-   "band/quiet": 0.7313634074485215,
-   "band/postHT": 0.7351975893192475,
+   "band/quiet": 0.7262347682884707,
+   "band/postHT": 0.7239815737516847,
    "peak_tau_per_Tg_20km_window": {
     "wl_um": 8.1,
     "ext_m1": 2.9938190970076167e-09
    },
-   "window/quiet": 22.35461488029795,
-   "window/postHT": 18.90150802609541,
+   "window/quiet": 9.015515688551673,
+   "window/postHT": 19.044400186199447,
    "farir": {
     "centers_um": [
      22.55,
@@ -409,25 +409,25 @@
     "note": "dolomite lattice band (22.5-27.5 um), per-element H2O+O3+N2O OE floors; bounded below by the SNR-2000 floor 3.4e-09 m^-1",
     "peak_wl_um": 24.85,
     "peak_ext_m1": 2.628693071343385e-07,
-    "band_plus_farir_quiet": 0.02644394290177096,
-    "triplet_plus_farir_quiet": 0.04000098619321357,
-    "one_minus_R2_all": 0.38230478966128956,
+    "band_plus_farir_quiet": 0.026116445365133766,
+    "triplet_plus_farir_quiet": 0.026333465721577354,
+    "one_minus_R2_all": 0.39872713341542265,
     "floor_scan": {
      "1.0": {
-      "band_plus_farir": 0.02644394290177096,
-      "triplet_plus_farir": 0.04000098619321357
+      "band_plus_farir": 0.026116445365133766,
+      "triplet_plus_farir": 0.026333465721577354
      },
      "3.0": {
-      "band_plus_farir": 0.07857795820133709,
-      "triplet_plus_farir": 0.12000292816729219
+      "band_plus_farir": 0.07568570000747223,
+      "triplet_plus_farir": 0.07900038937618203
      },
      "10.0": {
-      "band_plus_farir": 0.2421997133359392,
-      "triplet_plus_farir": 0.40000974902627817
+      "band_plus_farir": 0.21145023384586828,
+      "triplet_plus_farir": 0.2633346283007812
      },
      "30.0": {
-      "band_plus_farir": 0.4971715120459195,
-      "triplet_plus_farir": 1.2000292440376168
+      "band_plus_farir": 0.46319021592333465,
+      "triplet_plus_farir": 0.7900038841234881
      }
     }
    }
@@ -437,14 +437,14 @@
     "wl_um": 12.9,
     "ext_m1": 8.4209958397343e-07
    },
-   "band/quiet": 0.14666934324346786,
-   "band/postHT": 0.14722760562786763,
+   "band/quiet": 0.12028640672393673,
+   "band/postHT": 0.1205395169118624,
    "peak_tau_per_Tg_20km_window": {
     "wl_um": 9.1,
     "ext_m1": 5.082329778775962e-09
    },
-   "window/quiet": 14.85413743252661,
-   "window/postHT": 12.615055384957955,
+   "window/quiet": 11.41531903195822,
+   "window/postHT": 13.914349327337977,
    "farir": {
     "centers_um": [
      18.3,
@@ -553,25 +553,25 @@
     "note": "alumina W band (18.25-23.25 um), per-element H2O+HNO3+O3 OE floors; bounded below by the SNR-2000 floor 3.4e-09 m^-1",
     "peak_wl_um": 20.6,
     "peak_ext_m1": 6.361901292155411e-08,
-    "band_plus_farir_quiet": 0.07494300958867979,
-    "triplet_plus_farir_quiet": 0.12800492755538243,
-    "one_minus_R2_all": 0.20340165996133608,
+    "band_plus_farir_quiet": 0.07441309980360857,
+    "triplet_plus_farir_quiet": 0.12429361362709143,
+    "one_minus_R2_all": 0.20663747413863953,
     "floor_scan": {
      "1.0": {
-      "band_plus_farir": 0.07494300958867979,
-      "triplet_plus_farir": 0.12800492755538243
+      "band_plus_farir": 0.07441309980360857,
+      "triplet_plus_farir": 0.12429361362709143
      },
      "3.0": {
-      "band_plus_farir": 0.10791448691777344,
-      "triplet_plus_farir": 0.3839974706168376
+      "band_plus_farir": 0.10764375421251256,
+      "triplet_plus_farir": 0.37287970810251925
      },
      "10.0": {
-      "band_plus_farir": 0.11711444303610266,
-      "triplet_plus_farir": 1.2799850035965639
+      "band_plus_farir": 0.11704715068155752,
+      "triplet_plus_farir": 1.242931930806543
      },
      "30.0": {
-      "band_plus_farir": 0.1260618886069431,
-      "triplet_plus_farir": 3.83995327929927
+      "band_plus_farir": 0.11971754543382537,
+      "triplet_plus_farir": 3.7287956791349117
      }
     }
    }
@@ -650,10 +650,10 @@
   ],
   "floor_m1": 9.526e-08,
   "quiet": {
-   "silica": 0.09885418044092636,
-   "calcite": 0.7662911106321088,
-   "dolomite": 0.7307369111632189,
-   "alumina": 0.14306803941292345
+   "silica": 0.09854409072548917,
+   "calcite": 0.7684819503443336,
+   "dolomite": 0.7260366257693147,
+   "alumina": 0.12015072761951787
   }
  }
 }

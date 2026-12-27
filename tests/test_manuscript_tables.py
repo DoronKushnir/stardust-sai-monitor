@@ -2,7 +2,7 @@
 
 ``manuscript_tables/`` holds the tables exactly as the submitted manuscript inputs them. Several were
 edited by hand after generation: captions, approximate signs, and, after the window option and the
-diagonal-floor scenario were removed (paper rounds 81-82), only the band columns were kept. The
+diagonal-floor scenario were removed (paper rounds 81-82), only the band columns were kept (round 127 added the 7.8-9.3 um column to the robustness table again). The
 producers in ``reproduce/`` still write every configuration to ``tables/``.
 
 This test checks, for each table that has a producer, that every number of the manuscript table body
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GENERATED = ["ace_residual_floors", "altitude_scan", "element_closure", "element_width_scan",
              "mass_density_conversion", "optical_constants_provenance", "radiometric_budget",
              "robust_summary", "sage3_level2_errors"]
-LABELS = {"element_closure": {"7.8", "9.3"}}
+LABELS = {"element_closure": {"7.8", "9.3"}, "robust_summary": {"7.8", "9.3"}}
 NUM = re.compile(r"(?<![A-Za-z{\\])\d+(?:\.\d+)?(?:\\times10\^\{?-?\d+\}?)?")
 
 

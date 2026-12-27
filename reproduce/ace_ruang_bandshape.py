@@ -12,9 +12,10 @@ Method (slant space, as everywhere in this series):
     build median self-calibrated slant-OD spectra (760-1250 cm^-1) at
     tangent heights 19-22 km for the pre- and post-eruption groups;
   * form the increment Delta-tau(nu) = tau_post - tau_pre and fit it two
-    ways: sulfate shape only [A_f, A_c, const], and sulfate + silica shapes
-    [A_f, A_c, const, M_sil]; then with the PSD shape terms of both
-    modes freed (shapes from the cached CALIBRATED two-component slant
+    ways: sulfate shape only [A_f, const], and sulfate + silica shapes
+    [A_f, const, M_sil] (round 127: one sulfate mode; the gray term of the
+    background is the constant); then with the PSD shape terms of the
+    mode freed (shapes from the cached CALIBRATED slant
     bases of scripts/ace_fullspectrum_retrieval.py -- round 27, Doron:
     the fits are linearized around the calibrated background of Paper 1
     Sect. 2.2, not the superseded single-mode elevated one);
@@ -104,9 +105,8 @@ def main():
         return np.array([np.interp(H_FIT, h_km, b[:, j]) -
                          np.interp(H_REF, h_km, b[:, j])
                          for j in range(len(nu_grid))])
-    b_f, b_c, b_sil = basis("f"), basis("c"), basis("sil")
+    b_f, b_sil = basis("f"), basis("sil")
     b_jrf, b_jsf = basis("jrf"), basis("jsf")
-    b_jrc, b_jsc = basis("jrc"), basis("jsc")
 
     # 2024 tropical occultations, split at the eruption
     geo = {}
@@ -150,12 +150,12 @@ def main():
     # each with and without a silica component.  The silica-mass column is
     # always LAST.
     one = np.ones_like(nu_grid)
-    psd = [b_jrf, b_jsf, b_jrc, b_jsc]
+    psd = [b_jrf, b_jsf]      # round 127: the gray term of the background is the constant column
     VARIANTS = {
-        "sulfate-only":        [b_f, b_c, one],
-        "sulfate+silica":      [b_f, b_c, one, b_sil],
-        "sulfate+PSD":         [b_f, b_c] + psd + [one],
-        "sulfate+PSD+silica":  [b_f, b_c] + psd + [one, b_sil],
+        "sulfate-only":        [b_f, one],
+        "sulfate+silica":      [b_f, one, b_sil],
+        "sulfate+PSD":         [b_f] + psd + [one],
+        "sulfate+PSD+silica":  [b_f] + psd + [one, b_sil],
     }
     results = {}
     for tag, cols in VARIANTS.items():
@@ -171,7 +171,7 @@ def main():
         chi2 = float(np.sum((y - J @ th)**2) / SIG_BIN_COMPOSITE**2
                      / (ok.sum() - len(cols)))
         results[tag] = (th, cov, chi2, Jf)
-        msg = f"{tag:20s}: A_f = {th[0]:+.3f}, A_c = {th[1]:+.3f}"
+        msg = f"{tag:20s}: A_f = {th[0]:+.3f}, gray (constant) = {th[[c is one for c in cols].index(True)]:+.4f} OD"
         if tag.endswith("silica"):
             msg += (f", M_ash-as-silica = {th[-1]:+.4f} "
                     f"+- {np.sqrt(cov[-1,-1]):.4f} Tg")
