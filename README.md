@@ -262,7 +262,8 @@ by the factor 1/0.9805 and are restated here from their rounded values.
   spatial distributions (new step `mdc`, `mass_density_conversion.py`).
   `manuscript_tables/` holds the 21 tables of this manuscript; the
   residual-floor exporter writes its table without comment lines, as the
-  manuscript inputs it. No sensitivity changed. Candidate `rc15-round125`.
+  manuscript inputs it. No sensitivity changed. Tag `rc15-round125`; released as
+  `rc16-round126`, which only records the archive DOI of this version.
 * **Round 118 (December 2026).** Internal referee report 15. The sharp edges
   of the reference silica layer are represented on the altitude grid by the
   filled fraction of the cells they cut (`saimon/sai.py`); the 500-m grid had
@@ -308,8 +309,9 @@ by file in `data/THIRD_PARTY.md`, with the citations of `data/PROVENANCE.md`.
 
 The RC9 candidate `rc9-round80` adds the comparison/provenance corrections and
 stable chronological ordering of the quick persistence diagnostic. The scientific
-retrieval and its headline sensitivities are unchanged. The current candidate is `rc15-round125`, to be archived at Zenodo,
-https://doi.org/10.5281/zenodo.24723226; historical release notes above do not assert a new run of
+retrieval and its headline sensitivities are unchanged. The current release is `rc16-round126`, archived at Zenodo,
+https://doi.org/10.5281/zenodo.25682252 (the arXiv version of the paper cites `rc14-round118`,
+https://doi.org/10.5281/zenodo.24723226; https://doi.org/10.5281/zenodo.24723225 resolves to the latest version); historical release notes above do not assert a new run of
 every heavy analysis.
 
 The Atmospheric Chemistry Experiment (ACE), also known as SCISAT, is a Canadian-led

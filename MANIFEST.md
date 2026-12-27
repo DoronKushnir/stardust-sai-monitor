@@ -8,9 +8,9 @@ provenance), the files it writes, whether `make_all.py --fast` regenerates it
 or only `--full` does, and which of its inputs are themselves derived products
 shipped with the repository.
 
-**Current candidate.** `rc15-round125` (Zenodo doi:10.5281/zenodo.24723226, reserved) is the manuscript as submitted to AMT. It adds Table 1
+**Current release.** `rc16-round126` (Zenodo doi:10.5281/zenodo.25682252) is the manuscript as submitted to AMT; it is `rc15-round125` with the archive DOI recorded. It adds Table 1
 (`mass_density_conversion.tex`, step `mdc`), the conversion between an assumed aerosol mass and the local particle number density at 20 km,
-and no sensitivity changed. It builds on `rc14-round118`, which answers internal referee report 15.
+and no sensitivity changed. It builds on `rc14-round118` (Zenodo doi:10.5281/zenodo.24723226, the release cited by the arXiv version), which answers internal referee report 15.
 The sharp edges of the reference silica layer are represented on the altitude grid by the filled fraction of the cells
 they cut (`saimon/sai.py`); before, the 500-m grid added 7.5 % to the layer's vertical column and 2.7 % to its slant
 column at a 20-km tangent. The thresholds per 0.5-km shell at 20 km are unchanged (band with the triplet 0.116 Tg).
@@ -34,7 +34,7 @@ December 2026 that removed the ACE-FTS release extracts.
 Section 0 maps every figure and table of that manuscript to its producer. The
 numbered sections after it keep the provenance record of earlier candidates
 under the manuscript numbering of their time. The archive is deposited at Zenodo
-(doi:10.5281/zenodo.24723226, reserved; it resolves once the deposit is published).
+(doi:10.5281/zenodo.25682252 for this release; doi:10.5281/zenodo.24723225 resolves to the latest version).
 
 ## 0. Manuscript map (RC11)
 
@@ -120,7 +120,7 @@ contribution is 0.563e-3 OD, and the input marginal SD is 0.346e-3 OD.
 Use file names and TeX labels to identify objects; manuscript numbering can
 change when tables are added. The immutable preceding public release is
 `rc9-round80`; RC10 (`rc10-round97`) adds the restructured manuscript (Sect. 15).
-The Zenodo deposit is doi:10.5281/zenodo.24723226.
+The Zenodo deposit of this release is doi:10.5281/zenodo.25682252.
 
 ## 1. Vocabulary
 
@@ -416,9 +416,10 @@ line-list download itself.
 
 ## 8. Persistent archive
 
-* **Zenodo deposit**: doi:10.5281/zenodo.24723226 (reserved December 2026; it resolves once published). The deposit
+* **Zenodo deposit**: doi:10.5281/zenodo.25682252 (this release, `rc16-round126`); doi:10.5281/zenodo.24723226 holds `rc14-round118`, the release cited by the
+  arXiv version of the paper, and doi:10.5281/zenodo.24723225 resolves to the latest version. The deposit
   captures the tagged release of this repository at the tag the paper's Code and data availability statement
-  names (`rc15-round125`). The deposit will contain the repository tree (code, `data/`,
+  names (`rc16-round126`). The deposit contains the repository tree (code, `data/`,
   `outputs/`, `figures/`, `tables/`, `reference_outputs/`) with this
   manifest and `CHECKSUMS.sha256`.
 * **Licences**: code MIT (`LICENSE`, Doron Kushnir, Stardust Solutions
