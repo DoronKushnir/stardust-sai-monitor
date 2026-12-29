@@ -8,7 +8,13 @@ provenance), the files it writes, whether `make_all.py --fast` regenerates it
 or only `--full` does, and which of its inputs are themselves derived products
 shipped with the repository.
 
-**Current release.** `rc17-round127` changes the calibrated background to one sulfate mode at the GloSSAC 525-nm
+**Current candidate.** `rc18-round129` is `rc17-round127` plus the settling-speed script of rounds 128-129
+(step `settle`, `reproduce/coarse_droplet_settling.py`, `outputs/coarse_droplet_settling.json`). It gives the two fall
+speeds quoted in the manuscript: 0.13 km per day for a sulfate droplet of 2-um radius at 20 km (App. I) and 0.1 km per
+month for a droplet of 0.25-um radius at 12 km (App. J). The label of one row of the robustness table changed and
+`manuscript_tables/` was synced with the manuscript. No sensitivity changed.
+
+`rc17-round127` changes the calibrated background to one sulfate mode at the GloSSAC 525-nm
 extinction and a gray term (step `calbg`, `reproduce/calibrate_background_fine_gray.py`,
 `outputs/ace_v52/background_fine_gray.json`, `figures/ace_gray_term.png`), in answer to the comment that the coarse
 sulfate mode of the earlier model (1.5 um, 18 % of the 525-nm extinction) is not physical. The state vector has 45

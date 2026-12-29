@@ -339,6 +339,12 @@ by the factor 1/0.9805 and are restated here from their rounded values.
   another background, `fig4` runs after `closure` (both write the atlas
   figure), and `closure_stability.py` allows 2000 function evaluations in the
   refit. Candidate `rc17-round127`.
+* **Rounds 128-129 (author review, December 2026).** New step `settle`
+  (`reproduce/coarse_droplet_settling.py`, Stokes settling with the slip
+  correction in the U.S. Standard Atmosphere) for the two fall speeds quoted in
+  App. I and App. J. One row label of the robustness table reworded;
+  `manuscript_tables/` synced with the manuscript. No sensitivity changed.
+  Candidate `rc18-round129`.
 
 ## Licence
 
@@ -349,7 +355,7 @@ by file in `data/THIRD_PARTY.md`, with the citations of `data/PROVENANCE.md`.
 
 The RC9 candidate `rc9-round80` adds the comparison/provenance corrections and
 stable chronological ordering of the quick persistence diagnostic. The scientific
-retrieval and its headline sensitivities are unchanged. The current candidate is `rc17-round127` (not yet deposited; the last archived release is `rc16-round126`,
+retrieval and its headline sensitivities are unchanged. The current candidate is `rc18-round129` (not yet deposited; the last archived release is `rc16-round126`,
 https://doi.org/10.5281/zenodo.25682252, the manuscript as first submitted to AMT; the arXiv version of the paper cites `rc14-round118`,
 https://doi.org/10.5281/zenodo.24723226; https://doi.org/10.5281/zenodo.24723225 resolves to the latest version); historical release notes above do not assert a new run of
 every heavy analysis.
