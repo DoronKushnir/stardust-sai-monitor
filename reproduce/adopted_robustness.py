@@ -381,7 +381,7 @@ def write_table(res):
     arow("Gray term at $20\\,\\%$ of the $525$-nm extinction (cloud-affected sounding)", "gray_0.20")
     arow("Gray term with a free slope across the infrared band (seven aerosol parameters)", "gray_slope")
     arow("Gray term as one offset common to all channels (five aerosol parameters)", "gray_common")
-    arow("Fine and coarse sulfate modes of the former calibration (seven aerosol parameters)", "two_sulfate_modes")
+    arow("Two sulfate modes, fine and coarse, with no gray term (seven aerosol parameters)", "two_sulfate_modes")
     row("Sulfate member optics: Biermann $70$~wt\\,\\%, $215$~K", f(r["member_biermann"]["band"]), f(r["member_biermann"]["window"]), sb["optics_swap"], sw["optics_swap"])
     row("Uniform floors (adopted: discrepancy term at the $8.80$-$\\mu$m level everywhere)", f(r["uniform_level"]["band"]), f(r["uniform_level"]["window"]), sb["uniform"], sw["uniform"])
     row("MIR floors $\\times2$ / $\\times0.5$ (adopted: discrepancy term; all terms in parentheses)",

@@ -34,6 +34,7 @@ STEPS = [
     ("figA1",  ["fit_segev_psd.py"],                     "figures/segev_psd_fit.png (Fig. A1)", "s", False),
     ("figA2",  ["reproduce_glossac_tropical_saod.py", "--paper"], "figures/glossac_tropical_saod.png (Fig. A2)", "s", False),
     ("calbg",  ["calibrate_background_fine_gray.py"],    "outputs/ace_v52/background_fine_gray.json, figures/ace_gray_term.png (Sect. 2.2, App. I: the calibrated background, one fine sulfate mode and a gray term; round 127)", "1 min", False),
+    ("settle", ["coarse_droplet_settling.py"],           "outputs/coarse_droplet_settling.json (App. I, App. J: fall speed of micron-sized and 150-250 nm sulfate droplets at 20 and 12 km)", "s", False),
     ("cbt",    ["calibrated_background_thresholds.py"],  "outputs/calibrated_background_thresholds.json (Sect. 3, Table 1)", "30-60 min", True),
     ("cbp",    ["calibrated_background_problem.py"],     "outputs/calibrated_background_problem.json (Sect. 2, Table C1)", "~1 h", True),
     ("fig1",   ["plot_slant_od_landscape_paper.py"],     "figures/slant_od_landscape.png (Fig. 1)", "1 min", False),
