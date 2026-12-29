@@ -1,0 +1,132 @@
+{
+ "script": "reproduce/referee17_background_objective.py",
+ "member": "Lt65T223",
+ "library": {
+  "n_members": 14,
+  "n_cold_members": 11,
+  "cold_members": [
+   "B57T213",
+   "B60T213",
+   "B64T213",
+   "B70T215",
+   "B75T215",
+   "B80T215",
+   "L48T213",
+   "L76T213",
+   "Bt64T203",
+   "Lt65T223",
+   "Lt72T213"
+  ]
+ },
+ "deep": {
+  "n": 45,
+  "n_with_452": 26,
+  "glossac_ratio_1020": 0.25867311814728616,
+  "glossac_ratio_452": 1.1747417502603246
+ },
+ "objective": {
+  "per_occultation": {
+   "best_rms": 0.0030163399952986758,
+   "best_mode": [
+    60,
+    1.9
+   ],
+   "n_modes": 170,
+   "n_within_5pct": 35,
+   "after_anchor_and_color_cuts": [
+    [
+     30,
+     2.1
+    ],
+    [
+     40,
+     2.0
+    ],
+    [
+     50,
+     1.9
+    ],
+    [
+     60,
+     1.8
+    ]
+   ]
+  },
+  "composite": {
+   "best_rms": 0.0018213085551096555,
+   "best_mode": [
+    70,
+    1.8
+   ],
+   "n_modes": 170,
+   "n_within_5pct": 31,
+   "after_anchor_and_color_cuts": [
+    [
+     30,
+     2.1
+    ],
+    [
+     40,
+     2.0
+    ],
+    [
+     50,
+     1.9
+    ],
+    [
+     60,
+     1.8
+    ]
+   ]
+  }
+ },
+ "high_minus_deep": {
+  "n_deep": 45,
+  "n_cut_off": 55,
+  "n_bins": 601,
+  "difference_mean": 0.029596993489331893,
+  "spectral_sd_over_bins": 0.003418143276543505,
+  "bootstrap_sd": 0.003968593536884481,
+  "bootstrap_ci95": [
+   0.021384716132718914,
+   0.037226974088328174
+  ],
+  "n_boot": 2000,
+  "seed": 17
+ },
+ "counts": {
+  "n_cutoff_18_to_below_21": 54,
+  "n_cutoff_at_or_above_18": 55,
+  "n_cutoff_at_or_above_21": 1,
+  "cutoff_max_km": 21.0,
+  "n_cutoff_below_14": 45,
+  "n_cutoff_below_12": 40
+ },
+ "modes": {
+  "member": "Lt65T223",
+  "element_um": [
+   8.75,
+   8.85
+  ],
+  "60_1.8": {
+   "r_eff_nm": 142.31991851561975,
+   "mass_g_m2_per_od525": 0.2955014753082275,
+   "ext_880_per_ext_525": 0.1415610855889699
+  },
+  "80_1.8": {
+   "r_eff_nm": 189.75989135415966,
+   "mass_g_m2_per_od525": 0.25913161938894036,
+   "ext_880_per_ext_525": 0.12618847669835692
+  },
+  "100_1.6": {
+   "r_eff_nm": 173.71720436075884,
+   "mass_g_m2_per_od525": 0.25310363166094646,
+   "ext_880_per_ext_525": 0.1213725779590709
+  },
+  "ratio_60_1p8_over_100_1p6": {
+   "r_eff": 0.8192620819528255,
+   "mass_per_od525": 1.1675117949475988,
+   "ext_880_per_ext_525": 1.1663349989707472
+  }
+ }
+}

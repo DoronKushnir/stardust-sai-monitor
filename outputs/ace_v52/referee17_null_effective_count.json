@@ -1,0 +1,43 @@
+{
+ "script": "reproduce/referee17_null_effective_count.py",
+ "n": 101,
+ "n_seasons": 21,
+ "season_sizes": [
+  5,
+  4,
+  5,
+  4,
+  2,
+  8,
+  5,
+  2,
+  3,
+  1,
+  2,
+  6,
+  4,
+  4,
+  6,
+  7,
+  6,
+  9,
+  8,
+  3,
+  7
+ ],
+ "season_size_min": 1,
+ "season_size_max": 9,
+ "median_M": 0.012500065486488009,
+ "robust_scatter": 0.027098514407894972,
+ "max_excursion": {
+  "formal_about_median": 2.370020334008191,
+  "robust_about_median": 1.7967235724943358,
+  "formal_about_zero": 3.044088554767768
+ },
+ "icc": 0.7314219142520141,
+ "mean_season_size": 4.809523809523809,
+ "n_eff_mean_season_size": 26.67463069264576,
+ "observation_weighted_season_size": 5.792079207920792,
+ "n_eff_equal_weight_mean": 22.41937585810423,
+ "n_eff_archived": 26.67463069264576
+}

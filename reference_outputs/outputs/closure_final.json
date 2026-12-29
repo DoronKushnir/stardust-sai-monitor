@@ -7,8 +7,8 @@
  "rho": 2.5446544351368607,
  "estimator": {
   "rows": "47 design elements (15 window with the gas state, 32 outer with the aerosol columns) + heritage triplet",
-  "covariance": "Table 2 primary model: radiometric e^{y/2}/2000, per-line scatter sigma_eta = 0.02, discrepancy term at the measured scatter with Gaussian correlation l = 0.142 um",
-  "prior": "round-70 gas, temperature, CFC, source-group and response priors; flat (1e6) on the seven aerosol parameters",
+  "covariance": "Table 2 primary model: radiometric e^{y/2}/2000, per-line scatter sigma_eta = 0.02, discrepancy term at the measured scatter with Gaussian correlation l = 0.1896 um",
+  "prior": "round-70 gas, temperature, CFC, source-group and response priors; flat (1e6) on the six aerosol parameters",
   "posterior_3sig_band_tg": 0.10507237130949532,
   "posterior_3sig_window_tg": 0.10804754278028304,
   "generative": "line scatter drawn per line through the line profiles; radiometric noise per element; discrepancy term drawn from its declared Gaussian covariance (implementation closure, not an independent discrepancy model)"

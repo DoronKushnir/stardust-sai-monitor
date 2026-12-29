@@ -1,0 +1,14 @@
+# Environment lock for the packages of requirements.txt (referee report 17, comment 8).
+# These are the versions installed in the authors' working environment, in which the test
+# suite passes (python -m pytest -q, 77 tests, 2026-12-29): CPython 3.14.6, macOS 14.5, arm64.
+# Install with:  pip install -r requirements-lock.txt
+# netCDF4 is installed from its binary wheel at this version; a source build needs the
+# netCDF and HDF5 headers. The referee reports that Python 3.12 with netCDF4 1.7.2 also works.
+numpy==2.5.2
+scipy==1.18.1
+matplotlib==3.11.1
+netCDF4==1.7.4
+pyyaml==6.0.3
+hitran-api==1.3.0.0  # HAPI: only needed for the full (raw-data) chain, see fetch/README.md
+pytest==9.1.1        # tests
+pandas==3.0.5        # reproduce/ace_null_baseline.py

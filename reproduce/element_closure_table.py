@@ -21,9 +21,10 @@ V = json.load(open(ROOT / "outputs/closure_variants.json"))
 G = json.load(open(ROOT / "outputs/grid_convergence.json"))
 B76 = json.load(open(ROOT / "outputs/gas_budget_conditioning.json"))      # round 76: conditioning and decomposition
 F76 = json.load(open(ROOT / "outputs/closure_final.json"))                 # round 76: closure of the final retrieval
+R17 = json.load(open(ROOT / "outputs/referee17_closure_alt_member.json"))  # referee 17: alternate member on all rows
 M = U["models"]
 b = C["removal_budget_880"]["0.02"]
-rho = U["rho_slant_to_shell_20km"]
+rho = F76["rho"]    # referee 17, T3: the factor the adopted numbers use (2.54465), not the 2.5475 of the earlier module
 
 
 def f3(x):
@@ -58,7 +59,7 @@ L.append(r"Source-group intensity scalings, 15 (five O$_3$, two N$_2$O, two CH$_
 PW = U["audit"]["prior_width_scan"]   # round 82: the window option was removed; the band with the triplet is the adopted configuration
 L.append(r"Silica amplitude (Tg of the prescribed profile); sulfate amplitude and gray-term amplitude (dimensionless), sulfate median radius (nm) and geometric width (dimensionless), further gray offset of the visible/NIR channels (dimensionless) & the final retrieval uses an effectively flat prior on the six aerosol parameters. A prior of width $10^{3}$ in these units on all six, a comparison that quantifies the sensitivity to regularization, changes the band value by less than $" + f"{max(0.1, round(100 * abs(1 - PW['aerosol_prior_1e3']['band_triplet'] / PW['baseline']['band_triplet']), 1)):g}" + r"\,\%$ under the adopted covariance ($\approx" + f"{PW['aerosol_prior_1e3']['band_triplet']:.4f}" + r"$ against $\approx" + f"{PW['baseline']['band_triplet']:.4f}" + r"$~Tg) \\")
 L.append(r"Wavelength registration; edge softness ($\mu$m) & $0.005~\mu$m; $0.002~\mu$m about the declared $0.005~\mu$m \\")
-L.append(r"Measurement covariance (Table~\ref{tab:error_budget}) & radiometric term $e^{y/2}/S_\mathrm{ref}$ per element; per-line scatter $\sigma_\eta^{2}\sum_l a_{li}a_{lj}$ on the window elements; discrepancy term $\sigma_{\mathrm{disc},i} \sigma_{\mathrm{disc},j}\exp[-(\lambda_i-\lambda_j)^2/\ell_\lambda^2]$ with the measured $\sigma_{\mathrm{disc},i}$ and $\ell_\lambda=0.14~\mu$m; triplet rows with the Level-2 fractional errors \\")
+L.append(r"Measurement covariance (Table~\ref{tab:error_budget}) & radiometric term $e^{y/2}/S_\mathrm{ref}$ per element; per-line scatter $\sigma_\eta^{2}\sum_l a_{li}a_{lj}$ on the window elements; discrepancy term $\sigma_{\mathrm{disc},i} \sigma_{\mathrm{disc},j}\exp[-(\lambda_i-\lambda_j)^2/\ell_\lambda^2]$ with the measured $\sigma_{\mathrm{disc},i}$ and $\ell_\lambda=0.19~\mu$m; triplet rows with the Level-2 fractional errors \\")
 L.append(r"Rows & 47 mid-infrared elements as slant optical depths at the $20$-km tangent (the 15 window elements with the gas state, the 32 outer elements with the aerosol columns only) and the three visible/NIR channels as per-shell extinctions; Jacobians, covariances, gain and averaging kernel archived with the analysis code \\")
 L.append(r"Degrees of freedom for signal; averaging kernel of the silica amplitude & " + f"{U['audit']['dofs_total']:.1f}" + r" of 45; $1.00$ (the largest cross-term, $0.14$, is the edge softness) \\")
 L.append(r"\midrule")
@@ -138,7 +139,7 @@ L.append("")
 V76 = T["misspecification_final_band"]
 L.append(r"\begin{table*}[t]")
 L.append(r"\centering")
-L.append(r"\caption{Model-misspecification tests of the final band estimator of Table~\ref{tab:element_mc} ($33$ draws per row; the number satisfying the initial stopping rule in the last column; all draws included). Truths drawn at twice the prior widths, the Biermann $70$~wt\,\% member optics in the truth, air-broadening widths $1.1$ times the database's in the truth, and three fixed realizations of the spectroscopic database held over all draws. Columns as in Table~\ref{tab:element_mc}; the two rows of each test are the null and the $0.1$-Tg injection.}")
+L.append(r"\caption{Model-misspecification tests of the final band estimator of Table~\ref{tab:element_mc} ($33$ draws per row; the number satisfying the initial stopping rule in the last column; all draws included). Truths drawn at twice the prior widths, the Biermann $70$~wt\,\% member optics in every row of the truth, air-broadening widths of the O$_3$ and N$_2$O lines $1.1$ times the database's in the truth, and three fixed realizations of the spectroscopic database held over all draws. Columns as in Table~\ref{tab:element_mc}; the two rows of each test are the null and the $0.1$-Tg injection.}")
 L.append(r"\label{tab:element_mc_variants}")
 L.append(r"\scriptsize")
 L.append(r"\setlength{\tabcolsep}{2.5pt}")
@@ -149,7 +150,9 @@ L.append(r"\midrule")
 names76 = {"out_of_prior_x2": "truths at $2\\times$ the prior widths", "alt_sulfate_member_B70T215": "Biermann member in the truth", "alt_line_widths_x1p1": "air-broadening widths $\\times1.1$"}
 for k, lab in names76.items():
     for m in ("0.0", "0.1"):
-        L.append(row(lab if m == "0.0" else "", m, V76[k][m]))
+        # referee 17, comment 3: the alternate member on all 47 elements (referee17_closure_alt_member.py)
+        src = R17["complete_perturbation"] if k == "alt_sulfate_member_B70T215" else V76[k]
+        L.append(row(lab if m == "0.0" else "", m, src[m]))
 fd = V76["fixed_database"]
 for i, (k, d) in enumerate(fd["per_database"].items()):
     for m in ("0.0", "0.1"):

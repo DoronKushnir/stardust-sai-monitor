@@ -13,7 +13,7 @@ Shared temperature offset (K); CFC-12 amplitude (dimensionless) & $2$~K; $3\,\%$
 Source-group intensity scalings, 15 (five O$_3$, two N$_2$O, two CH$_4$, six H$_2$O; dimensionless) & HITRAN code midpoint per group (O$_3$ $7.5\,\%$ for the dominant group; N$_2$O $3.5\,\%$) \\
 Silica amplitude (Tg of the prescribed profile); sulfate amplitude and gray-term amplitude (dimensionless), sulfate median radius (nm) and geometric width (dimensionless), further gray offset of the visible/NIR channels (dimensionless) & the final retrieval uses an effectively flat prior on the six aerosol parameters. A prior of width $10^{3}$ in these units on all six, a comparison that quantifies the sensitivity to regularization, changes the band value by less than $0.1\,\%$ under the adopted covariance ($\approx0.1052$ against $\approx0.1052$~Tg) \\
 Wavelength registration; edge softness ($\mu$m) & $0.005~\mu$m; $0.002~\mu$m about the declared $0.005~\mu$m \\
-Measurement covariance (Table~\ref{tab:error_budget}) & radiometric term $e^{y/2}/S_\mathrm{ref}$ per element; per-line scatter $\sigma_\eta^{2}\sum_l a_{li}a_{lj}$ on the window elements; discrepancy term $\sigma_{\mathrm{disc},i} \sigma_{\mathrm{disc},j}\exp[-(\lambda_i-\lambda_j)^2/\ell_\lambda^2]$ with the measured $\sigma_{\mathrm{disc},i}$ and $\ell_\lambda=0.14~\mu$m; triplet rows with the Level-2 fractional errors \\
+Measurement covariance (Table~\ref{tab:error_budget}) & radiometric term $e^{y/2}/S_\mathrm{ref}$ per element; per-line scatter $\sigma_\eta^{2}\sum_l a_{li}a_{lj}$ on the window elements; discrepancy term $\sigma_{\mathrm{disc},i} \sigma_{\mathrm{disc},j}\exp[-(\lambda_i-\lambda_j)^2/\ell_\lambda^2]$ with the measured $\sigma_{\mathrm{disc},i}$ and $\ell_\lambda=0.19~\mu$m; triplet rows with the Level-2 fractional errors \\
 Rows & 47 mid-infrared elements as slant optical depths at the $20$-km tangent (the 15 window elements with the gas state, the 32 outer elements with the aerosol columns only) and the three visible/NIR channels as per-shell extinctions; Jacobians, covariances, gain and averaging kernel archived with the analysis code \\
 Degrees of freedom for signal; averaging kernel of the silica amplitude & 12.7 of 45; $1.00$ (the largest cross-term, $0.14$, is the edge softness) \\
 \midrule
@@ -30,7 +30,7 @@ Measured ACE scatter at the element (the discrepancy term) & $1.86\times10^{-3}$
 
 \begin{table*}[t]
 \centering
-\caption{The joint retrieval of Table~\ref{tab:element_closure}, continued. The marginal silica uncertainty under the adopted measurement model of Table~\ref{tab:error_budget} and under the spectroscopic model alone, the two-stage comparison, the signal-to-noise scan, the prior-width scan and the registration sensitivity. Masses are $3\sigma$ per $0.5$-km shell at $20$~km, the slant amplitude of the prescribed profile times the slant-to-shell factor 2.55 (a shell-equivalent normalization for that profile, Appendix~\ref{app:tracegas_geometry}).}
+\caption{The joint retrieval of Table~\ref{tab:element_closure}, continued. The marginal silica uncertainty under the adopted measurement model of Table~\ref{tab:error_budget} and under the spectroscopic model alone, the two-stage comparison, the signal-to-noise scan, the prior-width scan and the registration sensitivity. Masses are $3\sigma$ per $0.5$-km shell at $20$~km, the slant amplitude of the prescribed profile times the slant-to-shell factor 2.54 (a shell-equivalent normalization for that profile, Appendix~\ref{app:tracegas_geometry}).}
 \label{tab:element_closure_sens}
 \footnotesize
 \begin{tabular}{p{6.4cm}p{10.2cm}}
@@ -86,7 +86,7 @@ spectroscopic-only diagnostic, window, flat aerosol prior & 0.0 & -0.0014 & 0.04
 
 \begin{table*}[t]
 \centering
-\caption{Model-misspecification tests of the final band estimator of Table~\ref{tab:element_mc} ($33$ draws per row; the number satisfying the initial stopping rule in the last column; all draws included). Truths drawn at twice the prior widths, the Biermann $70$~wt\,\% member optics in the truth, air-broadening widths $1.1$ times the database's in the truth, and three fixed realizations of the spectroscopic database held over all draws. Columns as in Table~\ref{tab:element_mc}; the two rows of each test are the null and the $0.1$-Tg injection.}
+\caption{Model-misspecification tests of the final band estimator of Table~\ref{tab:element_mc} ($33$ draws per row; the number satisfying the initial stopping rule in the last column; all draws included). Truths drawn at twice the prior widths, the Biermann $70$~wt\,\% member optics in every row of the truth, air-broadening widths of the O$_3$ and N$_2$O lines $1.1$ times the database's in the truth, and three fixed realizations of the spectroscopic database held over all draws. Columns as in Table~\ref{tab:element_mc}; the two rows of each test are the null and the $0.1$-Tg injection.}
 \label{tab:element_mc_variants}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
@@ -96,8 +96,8 @@ Closure test & $M$ [Tg] & bias [Tg] & SD [Tg] & post.\ $\sigma$ [Tg] & $\le1\sig
 \midrule
 truths at $2\times$ the prior widths & 0.0 & -0.0084 & 0.0380 & 0.0360 & 70$^{+15}_{-18}$ & 88$^{+9}_{-16}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 31/33 \\
  & 0.1 & -0.0083 & 0.0418 & 0.0363 & 70$^{+15}_{-18}$ & 91$^{+7}_{-15}$ & 33$^{+18}_{-15}$ & 6$^{+14}_{-5}$ & 32/33 \\
-Biermann member in the truth & 0.0 & +0.0013 & 0.0429 & 0.0359 & 61$^{+16}_{-18}$ & 91$^{+7}_{-15}$ & 3$^{+13}_{-3}$ & 0$^{+11}_{-0}$ & 32/33 \\
- & 0.1 & +0.0035 & 0.0372 & 0.0356 & 70$^{+15}_{-18}$ & 94$^{+5}_{-14}$ & 48$^{+18}_{-18}$ & 6$^{+14}_{-5}$ & 33/33 \\
+Biermann member in the truth & 0.0 & +0.0002 & 0.0429 & 0.0358 & 61$^{+16}_{-18}$ & 91$^{+7}_{-15}$ & 3$^{+13}_{-3}$ & 0$^{+11}_{-0}$ & 32/33 \\
+ & 0.1 & +0.0033 & 0.0373 & 0.0355 & 76$^{+13}_{-18}$ & 94$^{+5}_{-14}$ & 48$^{+18}_{-18}$ & 6$^{+14}_{-5}$ & 33/33 \\
 air-broadening widths $\times1.1$ & 0.0 & +0.0279 & 0.0261 & 0.0359 & 82$^{+11}_{-17}$ & 100$^{+0}_{-11}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 32/33 \\
  & 0.1 & +0.0353 & 0.0266 & 0.0359 & 61$^{+16}_{-18}$ & 94$^{+5}_{-14}$ & 79$^{+12}_{-18}$ & 6$^{+14}_{-5}$ & 31/33 \\
 fixed database 1 & 0.0 & -0.0078 & 0.0400 & 0.0353 & 61$^{+16}_{-18}$ & 97$^{+3}_{-13}$ & 0$^{+11}_{-0}$ & 0$^{+11}_{-0}$ & 32/33 \\

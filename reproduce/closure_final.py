@@ -12,7 +12,7 @@ Generative model of each draw: gas profiles, temperature offset, CFC amplitude, 
 sulfate state and response perturbations drawn as in round 70; the independent per-line scatter drawn
 physically through the line profiles (its covariance is term 2 of the fit); the radiometric noise drawn
 per element; the discrepancy term drawn from its declared covariance (measured per-element scatter,
-Gaussian inter-element correlation of length 0.14 um), i.e. an implementation closure test of the
+Gaussian inter-element correlation of length 0.19 um), i.e. an implementation closure test of the
 declared covariance, not a physically independent discrepancy model.  Retrieval: damped Gauss-Newton
 optimal estimation with the nonlinear element model on the window rows and the linear outer and triplet
 rows, from the prior state.
@@ -189,8 +189,8 @@ def main():
     rng = np.random.default_rng(args.seed)
     arch = dict(script="reproduce/closure_final.py", round=76, seed=args.seed, ndraw=args.ndraw, nvar=args.nvar, rho=RHO,
                 estimator=dict(rows="47 design elements (15 window with the gas state, 32 outer with the aerosol columns) + heritage triplet",
-                               covariance="Table 2 primary model: radiometric e^{y/2}/2000, per-line scatter sigma_eta = 0.02, discrepancy term at the measured scatter with Gaussian correlation l = 0.142 um",
-                               prior="round-70 gas, temperature, CFC, source-group and response priors; flat (1e6) on the seven aerosol parameters",
+                               covariance=f"Table 2 primary model: radiometric e^{{y/2}}/2000, per-line scatter sigma_eta = 0.02, discrepancy term at the measured scatter with Gaussian correlation l = {E.ELL:.4f} um",
+                               prior="round-70 gas, temperature, CFC, source-group and response priors; flat (1e6) on the six aerosol parameters",
                                posterior_3sig_band_tg=3 * E.joint_sigma(REF) * RHO, posterior_3sig_window_tg=3 * E.joint_sigma(REF, rows="window") * RHO,
                                generative="line scatter drawn per line through the line profiles; radiometric noise per element; discrepancy term drawn from its declared Gaussian covariance (implementation closure, not an independent discrepancy model)"),
                 tests={})

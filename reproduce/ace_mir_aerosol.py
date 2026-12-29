@@ -659,7 +659,7 @@ def draw_panel_e(axE, title=None):
     optional panel title (it is now panel (a) of the paper figure)."""
     ens = panel_e_ensemble()
     if title:
-        axE.set_title(title, fontsize=13)
+        axE.set_title(title, fontsize=19)
     wlE = 1e4 / ens["grid"]
     strictE = ens["strict"]
     for key, color, lab in [("q", "k", "2016.5-2018.5"),
@@ -689,7 +689,7 @@ def draw_panel_e(axE, title=None):
     axE.set_xlabel(r"wavelength [$\mu$m]")
     axE.set_ylabel("slant optical depth")
     axE.grid(alpha=0.3)
-    axE.legend(fontsize=11, loc="upper right")
+    axE.legend(fontsize=14, loc="upper right")
 
 
 # Match the Copernicus (Times) text of the paper; STIX math gives an
@@ -700,11 +700,11 @@ PAPER_RC = {
                    "STIXGeneral"],
     "mathtext.fontset": "stix",
     # round-20 (Doron, caption comment): larger fonts throughout
-    "font.size": 16,        # round 44 (Doron): larger fonts, heavier lines
-    "axes.titlesize": 15,
-    "axes.labelsize": 16,
-    "xtick.labelsize": 14,
-    "ytick.labelsize": 14,
+    "font.size": 19,        # round 44 (Doron): larger fonts, heavier lines
+    "axes.titlesize": 19,
+    "axes.labelsize": 20,
+    "xtick.labelsize": 17,
+    "ytick.labelsize": 17,
 }
 
 
@@ -948,10 +948,10 @@ def main():
     ax.set_xlabel(r"wavelength [$\mu$m]")
     ax.set_ylabel("slant optical depth")
     ax.set_title(f"(b) Composites and decomposition, {SILICA_UM:.2f} $\\mu$m region",
-                 fontsize=15)
+                 fontsize=19)
     ax.set_xlim(8.0, 9.5)   # match the atlas figure scisat_ace_atlas_874
-    ax.set_ylim(0.0, 0.20)                      # round 101: room for the model + silica curve under the legend
-    ax.legend(fontsize=10.5, loc="upper center", ncol=2)
+    ax.set_ylim(0.0, 0.27)                      # round 101: room for the model + silica curve under the legend
+    ax.legend(fontsize=12.5, loc="upper center", ncol=2, columnspacing=0.8, handlelength=1.6, borderaxespad=0.3)
     ax.grid(alpha=0.3)
 
     # (c) profiles against the anchor-constrained model of panels (a)/(b)
@@ -971,10 +971,10 @@ def main():
     ax.set_xlabel(rf"$\tau_{{{SILICA_UM:.2f}}}$")
     ax.set_ylabel("tangent height [km]")
     ax.set_title("(c) Slant OD profiles vs the constrained model",
-                 fontsize=15)
+                 fontsize=19)
     ax.set_xlim(-0.01, 0.25)
     ax.set_ylim(15, 34)
-    ax.legend(fontsize=12)
+    ax.legend(fontsize=15)
     ax.grid(alpha=0.3)
 
     # (d) the Appendix app:acefloor floor: held-year full-element
@@ -987,7 +987,7 @@ def main():
     ax.set_ylabel("count")
     ax.set_title(f"(d) {SILICA_UM:.2f} $\\mu$m element held-year errors, "
                  f"SD $\\approx$ {sd_floor*1e3:.2f}$\\times10^{{-3}}$ OD",
-                 fontsize=15)
+                 fontsize=16.5)
     ax.grid(alpha=0.3)
 
     # panel (a), round-18/19: full ACE range, two-mode ensemble

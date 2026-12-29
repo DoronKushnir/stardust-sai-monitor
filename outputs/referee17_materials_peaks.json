@@ -1,0 +1,244 @@
+{
+ "script": "reproduce/referee17_materials_peaks.py",
+ "referee_report": 17,
+ "comment": 5,
+ "convention": "lambda_peak = band element with the largest modelled per-shell extinction per Tg at 20 km (boxcar mean over the 0.1-um element, adopted optics); alpha_peak = that value",
+ "silica_8p80": {
+  "alpha_m1_per_Tg": 6.282271299444407e-07,
+  "s_measured_od": 0.0018581180259443035,
+  "s_adopted_od": 0.002465677953348184
+ },
+ "materials": {
+  "silica": {
+   "threshold_band_triplet_tg": 0.10507237130949507,
+   "primary": {
+    "max_element_um": 8.8,
+    "max_alpha_m1_per_Tg": 6.282271299444407e-07,
+    "ratio_to_silica_8p80": 1.0,
+    "silica_over_material": 1.0,
+    "fixed_element_um": 8.8,
+    "fixed_alpha_m1_per_Tg": 6.282271299444407e-07,
+    "fixed_ratio_to_silica_8p80": 1.0,
+    "elements_above_half_max_um": [
+     8.7,
+     8.9
+    ],
+    "n_elements_above_half_max": 3
+   },
+   "discrepancy_at_max": {
+    "s_measured_od": 0.0018581180259443035,
+    "s_adopted_od": 0.002465677953348184,
+    "ratio_to_8p80": 1.0
+   },
+   "discrepancy_at_fixed": {
+    "s_measured_od": 0.0018581180259443035,
+    "ratio_to_8p80": 1.0
+   },
+   "farir_b": {
+    "far_peak_um": 20.35,
+    "far_peak_alpha_m1_per_Tg": 1.7909962495331316e-07,
+    "band_max_um": 8.8,
+    "band_max_alpha_m1_per_Tg": 6.274074646316907e-07,
+    "far_over_band_max": 0.28545982483401067
+   }
+  },
+  "calcite": {
+   "threshold_band_triplet_tg": 0.2714664558629993,
+   "primary": {
+    "max_element_um": 11.4,
+    "max_alpha_m1_per_Tg": 9.955864884419567e-08,
+    "ratio_to_silica_8p80": 0.1584755641689662,
+    "silica_over_material": 6.310121091815788,
+    "fixed_element_um": 11.4,
+    "fixed_alpha_m1_per_Tg": 9.955864884419567e-08,
+    "fixed_ratio_to_silica_8p80": 0.1584755641689662,
+    "elements_above_half_max_um": [
+     11.4,
+     11.4
+    ],
+    "n_elements_above_half_max": 1
+   },
+   "discrepancy_at_max": {
+    "s_measured_od": 0.0029915908859287667,
+    "s_adopted_od": 0.003969769191127273,
+    "ratio_to_8p80": 1.610011228650789
+   },
+   "discrepancy_at_fixed": {
+    "s_measured_od": 0.0029915908859287667,
+    "ratio_to_8p80": 1.610011228650789
+   },
+   "uniaxial_a": {
+    "max_element_um": 11.4,
+    "max_alpha_m1_per_Tg": 9.888979140765361e-08,
+    "fixed_element_um": 11.4,
+    "fixed_alpha_m1_per_Tg": 9.888979140765361e-08
+   },
+   "uniaxial_b": {
+    "max_element_um": 11.4,
+    "max_alpha_m1_per_Tg": 1.0429012720742091e-07,
+    "fixed_element_um": 11.4,
+    "fixed_alpha_m1_per_Tg": 1.0429012720742091e-07
+   },
+   "uniaxial_c": {
+    "max_element_um": 11.4,
+    "max_alpha_m1_per_Tg": 1.0306510513759267e-07,
+    "fixed_element_um": 11.4,
+    "fixed_alpha_m1_per_Tg": 1.0306510513759267e-07
+   },
+   "scattering_at_max": {
+    "element_um": 11.4,
+    "rayleigh_sca_shortfall": 0.4629380560084789,
+    "sca_fraction_b": 0.0317345400880807,
+    "sca_fraction_c": 0.06202276046914017,
+    "ext_c_over_b_minus_1": 0.08764826650220492
+   },
+   "scattering_at_fixed": {
+    "element_um": 11.4,
+    "rayleigh_sca_shortfall": 0.4629380560084789,
+    "sca_fraction_b": 0.0317345400880807,
+    "sca_fraction_c": 0.06202276046914017,
+    "ext_c_over_b_minus_1": 0.08764826650220492
+   },
+   "farir_b": {
+    "far_peak_um": 28.55,
+    "far_peak_alpha_m1_per_Tg": 2.4948401961226803e-07,
+    "band_max_um": 11.4,
+    "band_max_alpha_m1_per_Tg": 1.0429012720742091e-07,
+    "far_over_band_max": 2.392211288764404,
+    "far_over_band_fixed": 2.392211288764404
+   }
+  },
+  "dolomite": {
+   "threshold_band_triplet_tg": 0.5455969705694749,
+   "primary": {
+    "max_element_um": 11.2,
+    "max_alpha_m1_per_Tg": 7.15850478887597e-08,
+    "ratio_to_silica_8p80": 0.11394771807306468,
+    "silica_over_material": 8.775954594885242,
+    "fixed_element_um": 11.3,
+    "fixed_alpha_m1_per_Tg": 3.7979221534601344e-08,
+    "fixed_ratio_to_silica_8p80": 0.06045460268161319,
+    "elements_above_half_max_um": [
+     11.2,
+     11.3
+    ],
+    "n_elements_above_half_max": 2
+   },
+   "discrepancy_at_max": {
+    "s_measured_od": 0.003401406882195189,
+    "s_adopted_od": 0.004513585166654453,
+    "ratio_to_8p80": 1.830565569410791
+   },
+   "discrepancy_at_fixed": {
+    "s_measured_od": 0.0031300630111409746,
+    "ratio_to_8p80": 1.6845340109922582
+   },
+   "uniaxial_a": {
+    "max_element_um": 11.3,
+    "max_alpha_m1_per_Tg": 9.62221776972123e-08,
+    "fixed_element_um": 11.3,
+    "fixed_alpha_m1_per_Tg": 9.62221776972123e-08
+   },
+   "uniaxial_b": {
+    "max_element_um": 11.2,
+    "max_alpha_m1_per_Tg": 6.232101082112928e-08,
+    "fixed_element_um": 11.3,
+    "fixed_alpha_m1_per_Tg": 5.1626820082919376e-08
+   },
+   "uniaxial_c": {
+    "max_element_um": 11.2,
+    "max_alpha_m1_per_Tg": 5.7254142409166475e-08,
+    "fixed_element_um": 11.3,
+    "fixed_alpha_m1_per_Tg": 5.3977762272797356e-08
+   },
+   "scattering_at_max": {
+    "element_um": 11.2,
+    "rayleigh_sca_shortfall": 0.8971579235690472,
+    "sca_fraction_b": 0.002763821583157461,
+    "sca_fraction_c": 0.025680699063619222,
+    "ext_c_over_b_minus_1": -0.054051749794209125
+   },
+   "scattering_at_fixed": {
+    "element_um": 11.3,
+    "rayleigh_sca_shortfall": 0.3644102352490648,
+    "sca_fraction_b": 0.023227008168259452,
+    "sca_fraction_c": 0.03897447641966304,
+    "ext_c_over_b_minus_1": 0.0007219388379562375
+   },
+   "farir_b": {
+    "far_peak_um": 24.55,
+    "far_peak_alpha_m1_per_Tg": 1.8427807518320413e-07,
+    "band_max_um": 11.2,
+    "band_max_alpha_m1_per_Tg": 6.232101082112928e-08,
+    "far_over_band_max": 2.956917302129615,
+    "far_over_band_fixed": 3.5694252500392163
+   }
+  },
+  "alumina": {
+   "threshold_band_triplet_tg": 0.1390159075757703,
+   "primary": {
+    "max_element_um": 12.6,
+    "max_alpha_m1_per_Tg": 6.68875095286834e-07,
+    "ratio_to_silica_8p80": 1.0647026583299388,
+    "silica_over_material": 0.9392293634060898,
+    "fixed_element_um": 12.9,
+    "fixed_alpha_m1_per_Tg": 3.15459262181979e-07,
+    "fixed_ratio_to_silica_8p80": 0.5021420552306897,
+    "elements_above_half_max_um": [
+     12.5,
+     12.8
+    ],
+    "n_elements_above_half_max": 4
+   },
+   "discrepancy_at_max": {
+    "s_measured_od": 0.005069551254993482,
+    "s_adopted_od": 0.006727172649032106,
+    "ratio_to_8p80": 2.728325749069204
+   },
+   "discrepancy_at_fixed": {
+    "s_measured_od": 0.006280001878478149,
+    "ratio_to_8p80": 3.3797647893150518
+   },
+   "uniaxial_a": {
+    "max_element_um": 12.9,
+    "max_alpha_m1_per_Tg": 8.4209958397343e-07,
+    "fixed_element_um": 12.9,
+    "fixed_alpha_m1_per_Tg": 8.4209958397343e-07
+   },
+   "uniaxial_b": {
+    "max_element_um": 12.6,
+    "max_alpha_m1_per_Tg": 6.602651269442718e-07,
+    "fixed_element_um": 12.9,
+    "fixed_alpha_m1_per_Tg": 3.1854198078346273e-07
+   },
+   "uniaxial_c": {
+    "max_element_um": 12.7,
+    "max_alpha_m1_per_Tg": 6.918546095382943e-07,
+    "fixed_element_um": 12.9,
+    "fixed_alpha_m1_per_Tg": 3.3044973540503156e-07
+   },
+   "scattering_at_max": {
+    "element_um": 12.6,
+    "rayleigh_sca_shortfall": 0.27455907304518945,
+    "sca_fraction_b": 0.03274724222638424,
+    "sca_fraction_c": 0.04308692827127956,
+    "ext_c_over_b_minus_1": -0.021035368642305263
+   },
+   "scattering_at_fixed": {
+    "element_um": 12.9,
+    "rayleigh_sca_shortfall": 0.5445675781758397,
+    "sca_fraction_b": 0.022043133697320024,
+    "sca_fraction_c": 0.05338927535712915,
+    "ext_c_over_b_minus_1": 0.036301763645399054
+   },
+   "farir_b": {
+    "far_peak_um": 20.0,
+    "far_peak_alpha_m1_per_Tg": 9.620261596363141e-08,
+    "band_max_um": 12.6,
+    "band_max_alpha_m1_per_Tg": 6.602651269442718e-07,
+    "far_over_band_max": 0.1457030093484722,
+    "far_over_band_fixed": 0.3020092225427193
+   }
+  }
+ }
+}

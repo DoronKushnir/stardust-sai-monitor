@@ -44,6 +44,10 @@ pip install -r requirements.txt
 pytest -q                      # ~1 min: package + shipped data sanity checks
 ```
 
+`requirements-lock.txt` pins the versions of an environment in which the test
+suite passes (CPython 3.14). Use it if an unpinned install tries to build
+netCDF4 from source.
+
 Python >= 3.10, pure Python (numpy, scipy, matplotlib, netCDF4, pyyaml);
 `hitran-api` is needed only for the full raw-data chain (`fetch/README.md`).
 The repository is about 180 MB, almost all of it the derived data in
@@ -345,6 +349,16 @@ by the factor 1/0.9805 and are restated here from their rounded values.
   App. I and App. J. One row label of the robustness table reworded;
   `manuscript_tables/` synced with the manuscript. No sensitivity changed.
   Candidate `rc18-round129`.
+* **Round 131 (referee report 17, December 2026).** Ten checks
+  `reproduce/referee17_*.py` with their archives (`MANIFEST.md` Sect. 16):
+  the ash control per spectrum with occultation-clustered intervals, a
+  fixed-gain stress test of the discrepancy correlation (0.129 Tg against the
+  adopted 0.105 Tg), the alternate-member closure on all 47 elements, the
+  sampled extinction maxima of the other materials, and the decision-rule
+  arithmetic. Two descriptive strings of `outputs/closure_final.json`
+  corrected, Fig. 3 redrawn with larger lettering, `requirements-lock.txt`
+  added, object numbers of `MANIFEST.md` Sects. 2 and 3 brought to the
+  manuscript. No adopted sensitivity changed. Candidate `rc19-round131`.
 
 ## Licence
 
@@ -355,7 +369,7 @@ by file in `data/THIRD_PARTY.md`, with the citations of `data/PROVENANCE.md`.
 
 The RC9 candidate `rc9-round80` adds the comparison/provenance corrections and
 stable chronological ordering of the quick persistence diagnostic. The scientific
-retrieval and its headline sensitivities are unchanged. The current candidate is `rc18-round129` (not yet deposited; the last archived release is `rc16-round126`,
+retrieval and its headline sensitivities are unchanged. The current candidate is `rc19-round131` (not yet deposited; the last archived release is `rc16-round126`,
 https://doi.org/10.5281/zenodo.25682252, the manuscript as first submitted to AMT; the arXiv version of the paper cites `rc14-round118`,
 https://doi.org/10.5281/zenodo.24723226; https://doi.org/10.5281/zenodo.24723225 resolves to the latest version); historical release notes above do not assert a new run of
 every heavy analysis.

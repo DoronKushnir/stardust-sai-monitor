@@ -1,0 +1,68 @@
+{
+ "script": "reproduce/referee17_triplet_sigma.py",
+ "referee_report": 17,
+ "items": [
+  "T1",
+  "T2"
+ ],
+ "wavelengths_nm": [
+  448.0,
+  756.0,
+  1544.0
+ ],
+ "fractional_uncertainty": [
+  0.04,
+  0.032,
+  0.088
+ ],
+ "aerosol_names": [
+  "sil",
+  "A_f",
+  "A_g",
+  "r_f",
+  "s_f",
+  "v_g"
+ ],
+ "sulfate_mode_m1": [
+  5.835157586282448e-07,
+  2.2418681522926594e-07,
+  3.22852711427058e-08
+ ],
+ "gray_m1": [
+  2.2767845075577497e-08,
+  2.2767845075577497e-08,
+  2.2767845075577497e-08
+ ],
+ "total_background_m1": [
+  6.062836037038223e-07,
+  2.4695466030484344e-07,
+  5.5053116218283296e-08
+ ],
+ "silica_m1_per_tg": [
+  8.797270585991894e-07,
+  5.79938642449105e-07,
+  1.2523637191583118e-07
+ ],
+ "sigma_m1": [
+  2.4251344148152892e-08,
+  7.90254912975499e-09,
+  4.84467422720893e-09
+ ],
+ "sigma_if_sulfate_only_m1": [
+  2.334063034512979e-08,
+  7.173978087336511e-09,
+  2.8411038605581102e-09
+ ],
+ "alpha_floor_m1": 3.4367566220442403e-09,
+ "manuscript_eq_sigma_k_before_m1": [
+  2.47e-08,
+  7.19e-09,
+  9.26e-09
+ ],
+ "note": "sigma = max(fractional uncertainty x (sulfate mode + gray), SNR-2000 floor); the errors apply to the total background",
+ "ratio_manuscript_over_code": [
+  1.0185002467948268,
+  0.9098330022306256,
+  1.911377229039152
+ ]
+}
