@@ -213,9 +213,27 @@ def basis_columns(h, h_ref, bases, nu_grid, names):
     return np.column_stack(cols)
 
 
+RCOND = 1.0e-10        # singular values below RCOND times the largest are dropped (none are, in any fit of the paper)
+COND_MAX = [0.0]       # largest condition number of a whitened unit-column design matrix met in this process
+RANK_DEFICIENT = [0]   # number of fits in which a singular value was dropped
+
+
+def svd_solve(Jw, yw):
+    """Least squares on a whitened design matrix by singular value decomposition.
+    Returns the solution and its covariance.  The decomposition works at the condition number of the design
+    matrix; the inverse of the normal matrix works at its square and depends on the linear-algebra library in
+    the last digits, which can move a bin across the 4-sigma clip (referee report 18, comment 3)."""
+    U, sv, Vt = np.linalg.svd(Jw, full_matrices=False)
+    keep = sv > RCOND * sv[0]
+    COND_MAX[0] = max(COND_MAX[0], float(sv[0] / sv[-1]))
+    RANK_DEFICIENT[0] += int(not keep.all())
+    inv = np.where(keep, 1.0 / np.where(keep, sv, 1.0), 0.0)
+    return Vt.T @ (inv * (U.T @ yw)), (Vt.T * inv**2) @ Vt
+
+
 def _solve(J_full, y, ok, sig, isil, clip=True):
-    """Weighted LSQ with unit-normalized columns; sig is scalar or per-row.
-    Returns theta, cov, used mask."""
+    """Weighted LSQ with unit-normalized columns, solved by singular value decomposition; sig is scalar or
+    per-row.  Returns theta, cov, used mask and the normal matrix of the last pass."""
     sig = np.broadcast_to(np.asarray(sig, float), y.shape)
     scales = np.linalg.norm(J_full[ok] / sig[ok][:, None], axis=0)
     Jn_full = J_full / scales
@@ -225,8 +243,7 @@ def _solve(J_full, y, ok, sig, isil, clip=True):
         Jn, yy, ss = Jn_full[use], y[use], sig[use]
         Jw = Jn / ss[:, None]
         F = Jw.T @ Jw
-        covn = np.linalg.inv(F)
-        thn = covn @ (Jw.T @ (yy / ss))
+        thn, covn = svd_solve(Jw, yy / ss)
         theta = thn / scales
         cov = covn / np.outer(scales, scales)
         if not clip:

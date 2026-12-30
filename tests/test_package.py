@@ -507,3 +507,26 @@ def test_round123_mass_density_conversion():
     assert abs(c["B"]["mass_tg_at_sensitivity_density"] - 0.0359) < 2e-4            # Sect. 2: about 0.036 Tg
     assert abs(c["C"]["mass_tg_at_sensitivity_density"] - 0.0062) < 1e-4            # about 0.006 Tg
     assert abs(c["C"]["n_cm3_for_0p1Tg"] - 1.58) < 0.01 and abs(c["C"]["density_ratio_to_reference"] - 17.0) < 0.1
+
+
+def test_null_solver_is_svd():
+    """Round 136: the null-test fits of Sect. 4.3 are solved by singular value decomposition of the whitened
+    design matrix, not by inverting the normal matrix.  On a well-conditioned problem the two agree; on a nearly
+    dependent pair of columns the solve stays finite and reports the condition number."""
+    import sys
+    import numpy as np
+    sys.path.insert(0, str(ROOT / "reproduce"))
+    import ace_fullspectrum_retrieval as F
+    assert F.RCOND == 1e-10
+    rng = np.random.default_rng(1)
+    J = rng.normal(size=(400, 4)); truth = np.array([1.0, -2.0, 0.5, 3.0])
+    y = J @ truth + 1e-3 * rng.normal(size=400)
+    ok = np.ones(400, bool)
+    th, cov, use, N = F._solve(J, y, ok, 1e-3, 3, clip=False)
+    ref = np.linalg.solve(J.T @ J, J.T @ y)
+    assert np.allclose(th, ref, rtol=1e-10) and np.allclose(cov, np.linalg.inv(J.T @ J) * 1e-6, rtol=1e-8)
+    assert use.all() and N.shape == (4, 4)
+    J2 = np.column_stack([J[:, 0], J[:, 0] * (1 + 1e-9) + 1e-9 * J[:, 1], J[:, 2]])
+    F.COND_MAX[0] = 0.0
+    th2, cov2, _, _ = F._solve(J2, y, ok, 1e-3, 2, clip=False)
+    assert np.isfinite(th2).all() and np.isfinite(cov2).all() and F.COND_MAX[0] > 1e8

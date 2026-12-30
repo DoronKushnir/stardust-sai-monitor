@@ -164,9 +164,9 @@ def _solve(J_full, y, ok, sig, clip=True):
     """Weighted least squares by singular value decomposition, with the null test's clipping rule (bins beyond
     4 sigma of the current fit dropped, at most three passes).
 
-    The null test (ace_fullspectrum_retrieval._solve) inverts the normal matrix.  With a second sulfate mode and
-    both solid columns the unit-column design matrix has a condition number of 5e6 to 1.4e7, so the normal matrix
-    has 2e13 to 2e14 and its inverse depends on the linear-algebra library in the last digits.  That is enough to
+    The same decomposition solves the null test (ace_fullspectrum_retrieval._solve, since round 136).  With a
+    second sulfate mode and both solid columns the unit-column design matrix has a condition number of 5e6 to
+    1.4e7, so the normal matrix has 2e13 to 2e14 and its inverse depends on the linear-algebra library in the last digits.  That is enough to
     move a bin across the 4-sigma clip and change the retained mask (referee report 18, comment 3).  The
     decomposition of the design matrix itself works at the square root of that condition number.
     Returns theta, cov, used mask."""

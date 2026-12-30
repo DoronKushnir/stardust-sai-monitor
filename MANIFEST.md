@@ -8,7 +8,7 @@ provenance), the files it writes, whether `make_all.py --fast` regenerates it
 or only `--full` does, and which of its inputs are themselves derived products
 shipped with the repository.
 
-**Current candidate.** `rc20-round135` answers referee report 18 (Sect. 17): the ash-control fits are solved by singular value decomposition and their archives regenerated, and the discriminator is run on unflagged spectra at the altitudes of the ash sample. No adopted sensitivity changed. The previous candidate, `rc19-round131`, answers referee report 17 (Sect. 16). No adopted sensitivity changed. It adds the
+**Current candidate.** `rc21-round136` changes the solver of the null-test fits of Sect. 4.3 to the singular value decomposition already used by the ash control (Sect. 18); no number of the paper changed. The previous candidate: `rc20-round135` answers referee report 18 (Sect. 17): the ash-control fits are solved by singular value decomposition and their archives regenerated, and the discriminator is run on unflagged spectra at the altitudes of the ash sample. No adopted sensitivity changed. The previous candidate, `rc19-round131`, answers referee report 17 (Sect. 16). No adopted sensitivity changed. It adds the
 `reproduce/referee17_*.py` checks, corrects two descriptive strings of `outputs/closure_final.json`, redraws Fig. 3 with
 larger lettering and brings the object numbers of Sects. 2 and 3 to the current manuscript.
 
@@ -673,3 +673,30 @@ release (Python 3.14.6, the versions of `requirements-lock.txt`).
 
 `manuscript_tables/ace_control_diagnostics.tex` and `element_closure.tex` follow the manuscript (Table J1 row of the
 ash control; the correlation length of Table F2 in one math expression).
+
+## 18. Round 136 (null-test solver; candidate `rc21-round136`)
+
+`reproduce/ace_fullspectrum_retrieval.py` gains `svd_solve` (singular value decomposition of the whitened,
+unit-column design matrix; singular values below 1e-10 of the largest are dropped, which happens in no fit of the
+paper) and `_solve` calls it in place of `np.linalg.inv` of the normal matrix. `reproduce/ace_ruang_bandshape.py`
+calls the same function. The steps `null`, `nulllat`, `spike`, `ruang`, `nullr`, `nulld` and `ash` were rerun.
+
+| Archive | Largest relative change of any entry |
+|---|---|
+| `outputs/ace_v52/fullspectrum_stats.json` | 2e-9 |
+| `outputs/ace_v52/fullspectrum.csv` | 2e-7 |
+| `outputs/ace_v52/nulltest_latitude.json` | 2e-9 |
+| `outputs/ace_v52/nulltest_latitude_fits.csv` | 2e-6 (on an entry of 7e-6) |
+| `outputs/ace_v52/nulltest_resolution.json` | 4e-8 |
+| `outputs/ace_v52/spike_test.json` | 7e-10 |
+| `outputs/ace_v52/nulltest_diagnostics.json` | 1.4e-6, apart from the entries below |
+| `outputs/ace_v52/ash_positive_control.{csv,json}` | none (own solver since round 135) |
+
+The entries `svd/*/trunc/*/{max,median}_abs_dM_over_sM` of the diagnostics compare the fit with a decomposition
+of the same matrix. They fell from 2e-9 to 5e-15, since the fit is now that decomposition.
+
+The step `nulld` reads cached bases `outputs/ace_v52/basis_diag_<case>.npz`, which are not shipped and are not
+rebuilt when the background model changes. Delete them before rerunning the step after such a change. A rerun on
+caches older than round 127 gave different values for three cases of `nonlinear_backgrounds`.
+
+Tests: `test_null_solver_is_svd` in `tests/test_package.py`.

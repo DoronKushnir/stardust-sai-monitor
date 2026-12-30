@@ -48,6 +48,10 @@ _HERE = Path(__file__).resolve().parent.parent
 if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 
+if str(_HERE / "reproduce") not in sys.path:
+    sys.path.insert(0, str(_HERE / "reproduce"))
+import ace_fullspectrum_retrieval as afr   # the shared least-squares solve
+
 DATA = _HERE / "data" / "ace" / "v52_subset"
 OUT = _HERE / "outputs" / "ace_v52"
 FIG = _HERE / "figures" / "ace_ruang_bandshape.png"
@@ -165,8 +169,8 @@ def main():
         scales = np.linalg.norm(J, axis=0)          # unit-normalize columns
         Jn = J / scales
         F = Jn.T @ Jn / SIG_BIN_COMPOSITE**2
-        covn = np.linalg.inv(F)
-        th = (covn @ (Jn.T @ y) / SIG_BIN_COMPOSITE**2) / scales
+        thn, covn = afr.svd_solve(Jn / SIG_BIN_COMPOSITE, y / SIG_BIN_COMPOSITE)
+        th = thn / scales
         cov = covn / np.outer(scales, scales)
         chi2 = float(np.sum((y - J @ th)**2) / SIG_BIN_COMPOSITE**2
                      / (ok.sum() - len(cols)))

@@ -366,6 +366,11 @@ by the factor 1/0.9805 and are restated here from their rounded values.
   (`referee18_ash_low_tangent.py`: ash above three formal errors in 28 of 35, none near 20.5 km), and the leakage
   of a source-group error into the silica amplitude (`referee18_group_leakage.py`). See `MANIFEST.md` Sect. 17.
   No adopted sensitivity changed. Candidate `rc20-round135`.
+* **Round 136 (December 2026).** The null-test fits of Sect. 4.3 (`ace_fullspectrum_retrieval._solve`, also used by the
+  latitude, resolution, spike and diagnostics steps) and the Ruang composite fit are solved by the same singular value
+  decomposition as the ash control, in place of the inverse of the normal matrix. Every archived number of these steps
+  agrees with the previous archive to better than 2 parts in 10^6; their archives and references are regenerated.
+  No number of the paper changed. Candidate `rc21-round136`.
 
 ## Licence
 
@@ -376,7 +381,7 @@ by file in `data/THIRD_PARTY.md`, with the citations of `data/PROVENANCE.md`.
 
 The RC9 candidate `rc9-round80` adds the comparison/provenance corrections and
 stable chronological ordering of the quick persistence diagnostic. The scientific
-retrieval and its headline sensitivities are unchanged. The current candidate is `rc20-round135` (not yet deposited; the last archived release is `rc16-round126`,
+retrieval and its headline sensitivities are unchanged. The current candidate is `rc21-round136` (not yet deposited; the last archived release is `rc16-round126`,
 https://doi.org/10.5281/zenodo.25682252, the manuscript as first submitted to AMT; the arXiv version of the paper cites `rc14-round118`,
 https://doi.org/10.5281/zenodo.24723226; https://doi.org/10.5281/zenodo.24723225 resolves to the latest version); historical release notes above do not assert a new run of
 every heavy analysis.
