@@ -187,9 +187,9 @@ def test_ash_solver_and_retained_mask():
     assert d["solver"]["rcond"] == 1e-10 and d["solver"]["n_rank_deficient_fits"] == 0
     assert d["solver"]["max_condition_number"] < 1e8
     with open(OUT / "ace_v52" / "referee17_ash_enlarged_rows.csv") as f:
-        arch = {(r["family"], r["occ"], round(float(r["alt"]), 1)): int(r["nbin"]) for r in csv.DictReader(f)
-                if r["sample"] == "ash"}
-    assert sum(k[0] == "250_1.2" for k in arch) == 56 and min(v for k, v in arch.items() if k[0] == "250_1.2") == 167
+        arch = {(r["family"], r["occ"], round(float(r["alt"]), 1)): (int(r["nbin"]), int(r["mask_id"]))
+                for r in csv.DictReader(f) if r["sample"] == "ash"}
+    assert sum(k[0] == "250_1.2" for k in arch) == 56 and min(v[0] for k, v in arch.items() if k[0] == "250_1.2") == 167
     if not (DATA / "ace" / "v52_subset" / "residual").is_dir():
         return                                                       # extract not redistributed
     import sys
@@ -207,7 +207,7 @@ def test_ash_solver_and_retained_mask():
         for (f_, occ, alt), nbin in arch.items():
             if f_ == fam:
                 r = P.fit_family(P.self_calibrated(occ, alt, nu)[0], nu, cols, Js[:, nb], col_ash)
-                assert r["nbin"] == nbin, (fam, occ, alt, r["nbin"], nbin)
+                assert (r["nbin"], r["mask_id"]) == nbin, (fam, occ, alt, r["nbin"], r["mask_id"], nbin)   # count and bins
 
 
 def test_ash_occultations_shipped():
@@ -530,3 +530,36 @@ def test_null_solver_is_svd():
     F.COND_MAX[0] = 0.0
     th2, cov2, _, _ = F._solve(J2, y, ok, 1e-3, 2, clip=False)
     assert np.isfinite(th2).all() and np.isfinite(cov2).all() and F.COND_MAX[0] > 1e8
+
+
+def test_null_solver_solution_matches_returned_mask():
+    """Referee report 19, comment 1: the solution, covariance and normal matrix returned by the null-test solver
+    belong to the returned mask.  The data are built so that every clipping pass changes the mask, which the
+    earlier loop left one pass behind; the returned solution is compared with a fresh fit on the returned rows.
+    Masks are compared bin by bin, so an exchange of bins at equal count is a change."""
+    import sys
+    import numpy as np
+    sys.path.insert(0, str(ROOT / "reproduce"))
+    import ace_fullspectrum_retrieval as F
+    n = 40
+    J = np.ones((n, 1))
+    y = np.round(5 + np.random.default_rng(18).standard_t(1.2, size=n), 2)   # heavy tails: the third pass moves the mask
+    ok = np.ones(n, bool)
+    lag_use = ok.copy()                                   # the earlier loop: three fits, mask updated after each
+    for _ in range(3):
+        lag = y[lag_use].mean()
+        new = np.abs(y - lag) < 4
+        if new.sum() == lag_use.sum():
+            break
+        lag_use = new
+    assert abs(lag - y[lag_use].mean()) > 0.05            # the case exposes the defect (4.894 against 4.793)
+    th, cov, use, N = F._solve(J, y, ok, 1.0, 0, clip=True)
+    fresh = np.linalg.lstsq(J[use], y[use], rcond=None)[0]
+    assert np.array_equal(use, lag_use) and abs(th[0] - fresh[0]) < 1e-12, (th, fresh)
+    assert abs(cov[0, 0] - 1.0 / use.sum()) < 1e-12 and abs(N[0, 0] - use.sum() / n) < 1e-12   # column normalized on all rows
+    rng = np.random.default_rng(3)
+    for _ in range(200):                                  # random cases: always consistent
+        J2 = rng.normal(size=(40, 3)); y2 = J2 @ [1.0, 2.0, -1.0] + rng.standard_t(1.5, size=40)
+        t2, c2, u2, _ = F._solve(J2, y2, np.ones(40, bool), 1.0, 2, clip=True)
+        if u2.sum() > 3:
+            assert np.allclose(t2, np.linalg.lstsq(J2[u2], y2[u2], rcond=None)[0], rtol=1e-9, atol=1e-10)

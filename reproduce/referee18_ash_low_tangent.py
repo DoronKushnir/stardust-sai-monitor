@@ -99,7 +99,7 @@ def main():
             return None
         z = r["N_ash"] / r["sN_ash"]
         zi = z / np.sqrt(max(r["chi2red_ash"], 1.0))
-        return dict(alt=alt, h_ref=got[1], nbin=r["nbin"], N_ash=r["N_ash"], sN_ash=r["sN_ash"], z_ash=z,
+        return dict(alt=alt, h_ref=got[1], nbin=r["nbin"], mask_id=r["mask_id"], N_ash=r["N_ash"], sN_ash=r["sN_ash"], z_ash=z,
                     z_ash_inflated=zi, chi2red_ash=r["chi2red_ash"], dchi2_ash=r["dchi2_ash"],
                     dchi2_sil=r["dchi2_sil"], prefer_ash=bool(r["dchi2_ash"] > r["dchi2_sil"]),
                     M_sil_b=r["M_sil_b"], sM_sil_b=r["sM_sil_b"])

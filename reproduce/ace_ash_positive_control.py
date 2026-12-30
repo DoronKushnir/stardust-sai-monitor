@@ -55,6 +55,7 @@ cache):  python reproduce/ace_ash_positive_control.py
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -169,6 +170,9 @@ def _solve(J_full, y, ok, sig, clip=True):
     1.4e7, so the normal matrix has 2e13 to 2e14 and its inverse depends on the linear-algebra library in the last digits.  That is enough to
     move a bin across the 4-sigma clip and change the retained mask (referee report 18, comment 3).  The
     decomposition of the design matrix itself works at the square root of that condition number.
+    Only the mask of this function is used (fit_family refits every model on it without clipping), so its
+    count-based stopping rule is kept: the retained bins of the ash fits, and with them every archived number
+    of the control, are those of round 135.  fit_family records the bins as mask_id.
     Returns theta, cov, used mask."""
     sig = np.broadcast_to(np.asarray(sig, float), y.shape)
     scales = np.linalg.norm(J_full[ok] / sig[ok][:, None], axis=0)
@@ -217,7 +221,9 @@ def fit_family(tau, nu_grid, cols_bg, col_sil, col_ash):
         dof = use.sum() - Jm.shape[1]
         res[tag] = dict(theta=th, cov=cov, chi2=chi2, chi2red=chi2 / dof)
     nb = len(cols_bg) + 1
-    out = dict(nbin=res["nbin"], chi2_S=res["S"]["chi2"],
+    # the retained bins themselves, as an integer digest: two masks of equal count can differ (report 19, comment 3)
+    mask_id = int(hashlib.sha1(np.packbits(use).tobytes()).hexdigest()[:12], 16)
+    out = dict(nbin=res["nbin"], mask_id=mask_id, chi2_S=res["S"]["chi2"],
                chi2red_S=res["S"]["chi2red"])
     # S+sil
     th, cov = res["Ssil"]["theta"], res["Ssil"]["cov"]

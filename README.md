@@ -371,6 +371,11 @@ by the factor 1/0.9805 and are restated here from their rounded values.
   decomposition as the ash control, in place of the inverse of the normal matrix. Every archived number of these steps
   agrees with the previous archive to better than 2 parts in 10^6; their archives and references are regenerated.
   No number of the paper changed. Candidate `rc21-round136`.
+* **Round 138 (referee report 19, December 2026).** The clipping loop of the null-test solver returned, when its third
+  pass changed the retained bins, that mask with the solution of the fit before it. It now compares masks bin by bin
+  and refits on the last mask without further clipping, so the solution, covariance, residual and degrees of freedom
+  share one set of bins. Fourteen of the 700 latitude rows of Appendix M change by more than 1e-9 Tg (largest: ss91915, 0.451 to 0.392 Tg); the 20-21 km summaries quoted in the paper and the 101-occultation
+  null sample do not change. The ash rows record their retained bins (`mask_id`). Candidate `rc22-round138`.
 
 ## Licence
 
@@ -381,7 +386,7 @@ by file in `data/THIRD_PARTY.md`, with the citations of `data/PROVENANCE.md`.
 
 The RC9 candidate `rc9-round80` adds the comparison/provenance corrections and
 stable chronological ordering of the quick persistence diagnostic. The scientific
-retrieval and its headline sensitivities are unchanged. The current candidate is `rc21-round136` (not yet deposited; the last archived release is `rc16-round126`,
+retrieval and its headline sensitivities are unchanged. The current candidate is `rc22-round138` (not yet deposited; the last archived release is `rc16-round126`,
 https://doi.org/10.5281/zenodo.25682252, the manuscript as first submitted to AMT; the arXiv version of the paper cites `rc14-round118`,
 https://doi.org/10.5281/zenodo.24723226; https://doi.org/10.5281/zenodo.24723225 resolves to the latest version); historical release notes above do not assert a new run of
 every heavy analysis.

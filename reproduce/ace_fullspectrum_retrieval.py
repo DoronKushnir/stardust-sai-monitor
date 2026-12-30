@@ -233,25 +233,28 @@ def svd_solve(Jw, yw):
 
 def _solve(J_full, y, ok, sig, isil, clip=True):
     """Weighted LSQ with unit-normalized columns, solved by singular value decomposition; sig is scalar or
-    per-row.  Returns theta, cov, used mask and the normal matrix of the last pass."""
+    per-row.  Bins beyond 4 sigma of the current fit are dropped, in at most three clipping passes; masks are
+    compared bin by bin, and a fourth fit without clipping follows if the third pass changed the mask.  The
+    returned theta, cov and normal matrix therefore always belong to the returned mask (referee report 19,
+    comment 1: the loop used to return the mask of the third pass with the solution of the fit before it)."""
     sig = np.broadcast_to(np.asarray(sig, float), y.shape)
     scales = np.linalg.norm(J_full[ok] / sig[ok][:, None], axis=0)
     Jn_full = J_full / scales
     use = ok.copy()
     theta = cov = None
-    for _ in range(3):
+    for it in range(4):
         Jn, yy, ss = Jn_full[use], y[use], sig[use]
         Jw = Jn / ss[:, None]
         F = Jw.T @ Jw
         thn, covn = svd_solve(Jw, yy / ss)
         theta = thn / scales
         cov = covn / np.outer(scales, scales)
-        if not clip:
-            break
+        if not clip or it == 3:
+            break               # the fourth fit is a refit on the last mask, without further clipping
         resid = y - J_full @ theta
         new = ok & (np.abs(resid) < 4 * sig)
-        if new.sum() == use.sum():
-            break
+        if np.array_equal(new, use):
+            break               # masks compared bin by bin: an exchange of bins at equal count is a change
         use = new
     return theta, cov, use, F
 

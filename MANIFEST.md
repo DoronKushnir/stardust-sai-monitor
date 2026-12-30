@@ -8,7 +8,7 @@ provenance), the files it writes, whether `make_all.py --fast` regenerates it
 or only `--full` does, and which of its inputs are themselves derived products
 shipped with the repository.
 
-**Current candidate.** `rc21-round136` changes the solver of the null-test fits of Sect. 4.3 to the singular value decomposition already used by the ash control (Sect. 18); no number of the paper changed. The previous candidate: `rc20-round135` answers referee report 18 (Sect. 17): the ash-control fits are solved by singular value decomposition and their archives regenerated, and the discriminator is run on unflagged spectra at the altitudes of the ash sample. No adopted sensitivity changed. The previous candidate, `rc19-round131`, answers referee report 17 (Sect. 16). No adopted sensitivity changed. It adds the
+**Current candidate.** `rc22-round138` makes the solution of the null-test solver consistent with its returned bins (referee report 19, Sect. 19); the latitude rows of Appendix M are regenerated and no number of the paper changed. The previous candidate: `rc21-round136` changes the solver of the null-test fits of Sect. 4.3 to the singular value decomposition already used by the ash control (Sect. 18); no number of the paper changed. The previous candidate: `rc20-round135` answers referee report 18 (Sect. 17): the ash-control fits are solved by singular value decomposition and their archives regenerated, and the discriminator is run on unflagged spectra at the altitudes of the ash sample. No adopted sensitivity changed. The previous candidate, `rc19-round131`, answers referee report 17 (Sect. 16). No adopted sensitivity changed. It adds the
 `reproduce/referee17_*.py` checks, corrects two descriptive strings of `outputs/closure_final.json`, redraws Fig. 3 with
 larger lettering and brings the object numbers of Sects. 2 and 3 to the current manuscript.
 
@@ -700,3 +700,23 @@ rebuilt when the background model changes. Delete them before rerunning the step
 caches older than round 127 gave different values for three cases of `nonlinear_backgrounds`.
 
 Tests: `test_null_solver_is_svd` in `tests/test_package.py`.
+
+## 19. Round 138 (referee report 19; candidate `rc22-round138`)
+
+| Comment | Change | Archive |
+|---|---|---|
+| 1 (solver) | `ace_fullspectrum_retrieval._solve`: masks compared bin by bin; a fourth fit without clipping when the third pass changed the mask | `outputs/ace_v52/nulltest_latitude.{json,_fits.csv}` regenerated; reference and checksum updated |
+| 1 (test) | `test_null_solver_solution_matches_returned_mask`: a 40-point case on which the earlier loop returns 4.894 for rows of mean 4.793, and 200 random cases, each compared with a fresh fit on the returned rows | `tests/test_package.py` |
+| 3 (bins) | `fit_family` records the retained bins as `mask_id` (first 48 bits of the SHA-1 of the packed mask); `test_ash_solver_and_retained_mask` compares count and bins | `outputs/ace_v52/{ash_positive_control,referee17_ash_enlarged_rows,referee18_ash_low_tangent}.csv` (new column only) |
+
+Steps rerun: `null`, `nulllat`, `spike`, `ruang`, `nullr`, `nulld`, `ash`, and the two `referee1[78]_ash_*` scripts.
+Changed: the latitude archive only. Fourteen of the 700 rows differ by more than 1e-9 Tg, 13 Antarctic and one tropical
+(the referee counts 13 with the final refit alone; the difference of one is not traced). The summaries of the 19-20 km Antarctic bin move (median 0.0456 to 0.0450 Tg, robust
+scatter 0.0330 to 0.0326 Tg, physical-height convention); no other summary moves. The 101-occultation null sample
+(`fullspectrum*`, `nulltest_diagnostics*`, `spike_test`, `nulltest_resolution`) is identical: eight of its fits
+drop one bin each, and none reaches a third pass that changes the mask.
+
+The clipping loop of the ash control keeps its count-based stopping rule. Its mask is only used to refit every
+model without clipping, so its solutions always matched their bins. Comparing its masks bin by bin as well would
+change the retained bins of some flagged spectra and with them the archived control (for example the joint
+silica median of the 250-nm family from -0.1428 to -0.1436 Tg); this was tried and not adopted.
