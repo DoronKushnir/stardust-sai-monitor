@@ -1,0 +1,156 @@
+{
+ "script": "reproduce/referee18_group_leakage.py",
+ "tangent_km": 20.0,
+ "rho": 2.5446544351368754,
+ "silica_sigma_shell_tg": 0.03502412376983186,
+ "silica_averaging_kernel": 1.0000000000000009,
+ "groups": [
+  {
+   "group": 0,
+   "gas": "o3",
+   "source_reference": 61,
+   "prior_sd": 0.15000000000000027,
+   "code_sd": 0.15000000000000027,
+   "averaging_kernel_diagonal": 0.02032306218690361,
+   "silica_response_tg": -0.000271969280375466
+  },
+  {
+   "group": 1,
+   "gas": "o3",
+   "source_reference": 62,
+   "prior_sd": 0.03500000000000003,
+   "code_sd": 0.03500000000000003,
+   "averaging_kernel_diagonal": 0.14858807634356067,
+   "silica_response_tg": -0.0011526480814481237
+  },
+  {
+   "group": 2,
+   "gas": "o3",
+   "source_reference": 63,
+   "prior_sd": 0.07476653172689793,
+   "code_sd": 0.07476653172689794,
+   "averaging_kernel_diagonal": 0.6987840859905788,
+   "silica_response_tg": 0.0011260925185703013
+  },
+  {
+   "group": 3,
+   "gas": "o3",
+   "source_reference": 64,
+   "prior_sd": 0.07108508848489745,
+   "code_sd": 0.07108508848489745,
+   "averaging_kernel_diagonal": 3.93281452392184e-05,
+   "silica_response_tg": -0.00019898108926847769
+  },
+  {
+   "group": 4,
+   "gas": "o3",
+   "source_reference": 69,
+   "prior_sd": 0.15000000000000008,
+   "code_sd": 0.15000000000000008,
+   "averaging_kernel_diagonal": 0.0006418281620119307,
+   "silica_response_tg": -4.183182310641668e-05
+  },
+  {
+   "group": 5,
+   "gas": "n2o",
+   "source_reference": 10,
+   "prior_sd": 0.03500000039183679,
+   "code_sd": 0.03500000039183679,
+   "averaging_kernel_diagonal": 0.018580676593037943,
+   "silica_response_tg": 0.0015503773687685057
+  },
+  {
+   "group": 6,
+   "gas": "n2o",
+   "source_reference": 15,
+   "prior_sd": 0.03500000000011905,
+   "code_sd": 0.03500000000011905,
+   "averaging_kernel_diagonal": 0.14246888483922468,
+   "silica_response_tg": 0.0013774873116063127
+  },
+  {
+   "group": 7,
+   "gas": "ch4",
+   "source_reference": 20,
+   "prior_sd": 0.07533434255827076,
+   "code_sd": 0.07533434255827076,
+   "averaging_kernel_diagonal": 0.0003771248237011274,
+   "silica_response_tg": 9.707498846907387e-05
+  },
+  {
+   "group": 8,
+   "gas": "ch4",
+   "source_reference": 47,
+   "prior_sd": 0.25,
+   "code_sd": 0.25,
+   "averaging_kernel_diagonal": 0.7913143282045997,
+   "silica_response_tg": -0.0014462686350851805
+  },
+  {
+   "group": 9,
+   "gas": "h2o",
+   "source_reference": 32,
+   "prior_sd": 0.15000000000000002,
+   "code_sd": 0.15000000000000002,
+   "averaging_kernel_diagonal": 1.0203948674711906e-17,
+   "silica_response_tg": 9.302497120022398e-12
+  },
+  {
+   "group": 10,
+   "gas": "h2o",
+   "source_reference": 33,
+   "prior_sd": 0.015000000000000001,
+   "code_sd": 0.015000000000000001,
+   "averaging_kernel_diagonal": 1.7207208374133288e-17,
+   "silica_response_tg": -1.0805471156167496e-11
+  },
+  {
+   "group": 11,
+   "gas": "h2o",
+   "source_reference": 72,
+   "prior_sd": 0.01501047051444344,
+   "code_sd": 0.01501047051444344,
+   "averaging_kernel_diagonal": 0.0007025607865237437,
+   "silica_response_tg": 6.282370416305999e-05
+  },
+  {
+   "group": 12,
+   "gas": "h2o",
+   "source_reference": 73,
+   "prior_sd": 0.03500000000000002,
+   "code_sd": 0.03500000000000002,
+   "averaging_kernel_diagonal": 1.2757113743190937e-08,
+   "silica_response_tg": -1.140218101922709e-06
+  },
+  {
+   "group": 13,
+   "gas": "h2o",
+   "source_reference": 79,
+   "prior_sd": 0.15430754729148785,
+   "code_sd": 0.15430754729148785,
+   "averaging_kernel_diagonal": 1.0107834699103262e-14,
+   "silica_response_tg": -6.981067477567354e-10
+  },
+  {
+   "group": 14,
+   "gas": "h2o",
+   "source_reference": 87,
+   "prior_sd": 0.25000000000000006,
+   "code_sd": 0.25000000000000006,
+   "averaging_kernel_diagonal": 8.376534772314637e-17,
+   "silica_response_tg": -5.28288207655171e-11
+  }
+ ],
+ "largest": {
+  "group": 5,
+  "gas": "n2o",
+  "source_reference": 10,
+  "prior_sd": 0.03500000039183679,
+  "code_sd": 0.03500000039183679,
+  "averaging_kernel_diagonal": 0.018580676593037943,
+  "silica_response_tg": 0.0015503773687685057
+ },
+ "prior_contribution_all_states_tg": 0.016732473844313794,
+ "prior_contribution_groups_tg": 0.003019635497898846,
+ "note": "silica_response_tg = (G K)[silica, group] * prior_sd * rho; (I - G K)[silica, group] = -(G K)[silica, group] for a group column"
+}

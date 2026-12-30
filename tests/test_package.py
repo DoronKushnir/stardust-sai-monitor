@@ -178,6 +178,38 @@ def test_ash_positive_control_archive():
     assert e["ash"]["n_prefer_ash"] == 53 and abs(e["ash"]["M_sil_both_median"] + 0.143) < 0.005
 
 
+def test_ash_solver_and_retained_mask():
+    """Referee report 18, comment 3: the ash fits are solved by singular value decomposition with a recorded rank
+    tolerance, and the bins retained by the 4-sigma clip are part of the archive.  With the local ACE extract the
+    flagged spectra are refitted and the retained-bin counts compared with the archived rows."""
+    import csv
+    d = json.loads((OUT / "ace_v52" / "ash_positive_control.json").read_text())
+    assert d["solver"]["rcond"] == 1e-10 and d["solver"]["n_rank_deficient_fits"] == 0
+    assert d["solver"]["max_condition_number"] < 1e8
+    with open(OUT / "ace_v52" / "referee17_ash_enlarged_rows.csv") as f:
+        arch = {(r["family"], r["occ"], round(float(r["alt"]), 1)): int(r["nbin"]) for r in csv.DictReader(f)
+                if r["sample"] == "ash"}
+    assert sum(k[0] == "250_1.2" for k in arch) == 56 and min(v for k, v in arch.items() if k[0] == "250_1.2") == 167
+    if not (DATA / "ace" / "v52_subset" / "residual").is_dir():
+        return                                                       # extract not redistributed
+    import sys
+    sys.path.insert(0, str(ROOT / "reproduce"))
+    import ace_ash_positive_control as P
+    import ace_fullspectrum_retrieval as F
+    nu = F.reference_grid()
+    bases = F.build_bases(nu)
+    nb = len(P.NAMES_BG)
+    Js = F.basis_columns(P.H_SHAPE, P.H_REF_SHAPE, bases, nu, P.NAMES_BG + ("sil",))
+    col_ash = P.ash_cross_section_cm2(nu, P.load_ri(P.ASH_RI["calbuco"]), P.RM_ASH_UM, P.S_ASH)
+    for fam, mode in (("250_1.2", (250.0, 1.2)), ("150_1.4", (150.0, 1.4))):
+        J2 = F.basis_columns(P.H_SHAPE, P.H_REF_SHAPE, P.second_mode_bases(nu, *mode), nu, ("c", "jrc", "jsc"))
+        cols = [Js[:, i] for i in range(nb)] + [J2[:, i] for i in range(3)]
+        for (f_, occ, alt), nbin in arch.items():
+            if f_ == fam:
+                r = P.fit_family(P.self_calibrated(occ, alt, nu)[0], nu, cols, Js[:, nb], col_ash)
+                assert r["nbin"] == nbin, (fam, occ, alt, r["nbin"], nbin)
+
+
 def test_ash_occultations_shipped():
     man = (DATA / "ace" / "ash_lecours2026" / "ash_manifest_v52.txt").read_text().split()
     assert len(man) == 42

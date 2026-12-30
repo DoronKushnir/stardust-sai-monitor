@@ -359,6 +359,13 @@ by the factor 1/0.9805 and are restated here from their rounded values.
   corrected, Fig. 3 redrawn with larger lettering, `requirements-lock.txt`
   added, object numbers of `MANIFEST.md` Sects. 2 and 3 brought to the
   manuscript. No adopted sensitivity changed. Candidate `rc19-round131`.
+* **Round 135 (referee report 18, December 2026).** The ash positive control. Its fits are now solved by singular
+  value decomposition (the inverse of the normal matrix was not stable for the nine-parameter joint fit, and the
+  shipped summary did not match a rerun); archives and reference regenerated, quoted values unchanged at the
+  quoted precision. New checks: the discriminator on unflagged tropical spectra at the altitudes of the ash sample
+  (`referee18_ash_low_tangent.py`: ash above three formal errors in 28 of 35, none near 20.5 km), and the leakage
+  of a source-group error into the silica amplitude (`referee18_group_leakage.py`). See `MANIFEST.md` Sect. 17.
+  No adopted sensitivity changed. Candidate `rc20-round135`.
 
 ## Licence
 
@@ -369,7 +376,7 @@ by file in `data/THIRD_PARTY.md`, with the citations of `data/PROVENANCE.md`.
 
 The RC9 candidate `rc9-round80` adds the comparison/provenance corrections and
 stable chronological ordering of the quick persistence diagnostic. The scientific
-retrieval and its headline sensitivities are unchanged. The current candidate is `rc19-round131` (not yet deposited; the last archived release is `rc16-round126`,
+retrieval and its headline sensitivities are unchanged. The current candidate is `rc20-round135` (not yet deposited; the last archived release is `rc16-round126`,
 https://doi.org/10.5281/zenodo.25682252, the manuscript as first submitted to AMT; the arXiv version of the paper cites `rc14-round118`,
 https://doi.org/10.5281/zenodo.24723226; https://doi.org/10.5281/zenodo.24723225 resolves to the latest version); historical release notes above do not assert a new run of
 every heavy analysis.

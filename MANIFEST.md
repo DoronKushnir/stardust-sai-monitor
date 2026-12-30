@@ -8,7 +8,7 @@ provenance), the files it writes, whether `make_all.py --fast` regenerates it
 or only `--full` does, and which of its inputs are themselves derived products
 shipped with the repository.
 
-**Current candidate.** `rc19-round131` answers referee report 17 (Sect. 16). No adopted sensitivity changed. It adds the
+**Current candidate.** `rc20-round135` answers referee report 18 (Sect. 17): the ash-control fits are solved by singular value decomposition and their archives regenerated, and the discriminator is run on unflagged spectra at the altitudes of the ash sample. No adopted sensitivity changed. The previous candidate, `rc19-round131`, answers referee report 17 (Sect. 16). No adopted sensitivity changed. It adds the
 `reproduce/referee17_*.py` checks, corrects two descriptive strings of `outputs/closure_final.json`, redraws Fig. 3 with
 larger lettering and brings the object numbers of Sects. 2 and 3 to the current manuscript.
 
@@ -643,3 +643,33 @@ Other changes of the round. `outputs/closure_final.json` and its reference copy:
 which the tests pass. Rows of Sect. 4 written before round 127 that quote ash-control and null-diagnostic values
 (53/56, 1/101, 54/56, -0.012 +- 0.100, n_eff 36) are superseded by the current archives
 (`outputs/ace_v52/ash_positive_control.json`, `nulltest_diagnostics.json`) and by the scripts above.
+
+## 17. Round 135 (referee report 18; candidate `rc20-round135`)
+
+| Referee comment | Script | Output | What it gives | Needs | Time |
+|---|---|---|---|---|---|
+| 1 (individual silica readings of the ash control, App. J, Sect. 4.3, Table J1, Conclusions) | `referee17_ash_enlarged_rows.py` (rerun) | `outputs/ace_v52/referee17_ash_enlarged_rows.{csv,json}` | 250-nm family: 8 of 56 joint silica estimates positive, 3 above three formal errors (ss38092 12.3 km, ss43527 10.1 km, ss65180 14.5 km), 2 after inflation by the joint reduced chi-square; silica-only 3 positive, none above three. 150-nm family: 6 positive, 2 above three | D-ACE42, D-ACE143 (local extract) | 3 min |
+| 2 (discriminator at the altitudes of the ash sample) | `referee18_ash_low_tangent.py` | `outputs/ace_v52/referee18_ash_low_tangent.{csv,json}` | the fixed 20.5/33-km templates and the 250-nm second mode on the 35 tropical occultations that are not in the ash list, have a spectrum at 9-14.5 km and pass the null selection: ash above three formal errors in 28 at the lower tangent (25 after inflation, 16 also preferring ash) and in none near 20.5 km; median reduced chi-square 3.35 and 0.27; 13 of 25 with at least 167 retained bins. Unlabelled spectra; not a false-positive rate | D-ACE143 (local extract) | 1 min |
+| 3 (ash archive against its producer) | `ace_ash_positive_control.py` (step `ash`, changed) | `outputs/ace_v52/ash_positive_control.{csv,json}`, `reference_outputs/outputs/ash_positive_control.json` | see below | D-ACE42, D-ACE143 | 5 min |
+| T3 (source-group error and the silica amplitude, App. F) | `referee18_group_leakage.py` | `outputs/referee18_group_leakage.json` | silica response to a one-prior-standard-deviation error of each of the 15 source groups through the joint gain: largest +0.00155 Tg (N2O, source reference 10, 3.5 % prior), 0.0030 Tg in quadrature, part of the 0.0167-Tg prior contribution | D-LINES (local HITRAN lists) | 1 min |
+
+**The ash archive (comment 3).** At `rc19-round131` the shipped `ash_positive_control.json` did not come from the shipped
+producer: a rerun moved ten fields of the two second-mode families (for example the joint silica robust spread of the
+150-nm family, 0.1240 shipped against 0.1111 rerun). How the shipped summary came to differ is not established; the
+per-spectrum file `referee17_ash_enlarged_rows.csv` matched its producer. The rerun itself was fragile. The fits inverted the
+normal matrix, whose condition number is 2e13 to 2e14 for the nine-parameter joint fit, so rounding moved bins across
+the 4-sigma clip. The producer now solves by singular value decomposition of the whitened unit-column design matrix
+(condition number up to 1.45e7, rank tolerance 1e-10, no singular value dropped; recorded under `solver` in the JSON).
+Both archives and the reference copy were regenerated with it. The nominal-background rows are unchanged to the last
+digit. In the 250-nm family every value quoted in the manuscript is unchanged at the quoted precision (silica with ash
+-0.143, offset -0.119, interval -0.158 to -0.079; counts 53/56, 0/101, 53/56). In the 150-nm family the joint silica
+median moves from -0.180 to -0.183 and the offset from -0.160 to -0.163 (interval -0.208 to -0.124). A new test,
+`test_ash_solver_and_retained_mask`, checks the recorded tolerance and, when the local extract is present, refits the
+56 spectra of both families and compares the number of retained bins with the archived rows.
+
+A comparison of the clean tag (`compare_reference.py` on the shipped files) and a comparison after regenerating the
+ACE products from the local extract are different checks. Both now pass for all 60 products on the machine of the
+release (Python 3.14.6, the versions of `requirements-lock.txt`).
+
+`manuscript_tables/ace_control_diagnostics.tex` and `element_closure.tex` follow the manuscript (Table J1 row of the
+ash control; the correlation length of Table F2 in one math expression).

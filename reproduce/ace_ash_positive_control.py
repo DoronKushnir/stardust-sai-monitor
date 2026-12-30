@@ -36,7 +36,9 @@ Method (slant space, the null test's machinery imported bit-identically)
     et al. (2020) Calbuco optical constants (the set Lecours use; the
     Puyehue-Cordon Caulle set as a sensitivity), so the ash amplitude is
     N_l [particles cm^-2], directly comparable with their column;
-  * fits: S (sulfate only), S+sil, S+ash, S+sil+ash; robust weighted LSQ,
+  * fits: S (sulfate only), S+sil, S+ash, S+sil+ash; robust weighted LSQ
+    solved by singular value decomposition (round 135; the null test's
+    normal-equation inverse is not stable for the nine-parameter joint fit),
     sigma_bin = 8e-3, bins clipped at 4 sigma with the fullest model, then
     all four refit on that common mask so chi^2 differences are like for
     like;
@@ -153,6 +155,47 @@ def second_mode_bases(nu_grid, r_nm, s):
     return b
 
 
+RCOND = 1.0e-10          # singular values below RCOND x the largest are dropped (none is, for any fit of this script)
+COND_MAX = [0.0]         # largest condition number of a whitened, unit-column design matrix met in the run
+RANK_DEFICIENT = [0]     # fits in which a singular value was dropped
+
+
+def _solve(J_full, y, ok, sig, clip=True):
+    """Weighted least squares by singular value decomposition, with the null test's clipping rule (bins beyond
+    4 sigma of the current fit dropped, at most three passes).
+
+    The null test (ace_fullspectrum_retrieval._solve) inverts the normal matrix.  With a second sulfate mode and
+    both solid columns the unit-column design matrix has a condition number of 5e6 to 1.4e7, so the normal matrix
+    has 2e13 to 2e14 and its inverse depends on the linear-algebra library in the last digits.  That is enough to
+    move a bin across the 4-sigma clip and change the retained mask (referee report 18, comment 3).  The
+    decomposition of the design matrix itself works at the square root of that condition number.
+    Returns theta, cov, used mask."""
+    sig = np.broadcast_to(np.asarray(sig, float), y.shape)
+    scales = np.linalg.norm(J_full[ok] / sig[ok][:, None], axis=0)
+    Jn_full = J_full / scales
+    use = ok.copy()
+    theta = cov = None
+    for _ in range(3):
+        Jw = Jn_full[use] / sig[use][:, None]
+        U, sv, Vt = np.linalg.svd(Jw, full_matrices=False)
+        keep = sv > RCOND * sv[0]
+        COND_MAX[0] = max(COND_MAX[0], float(sv[0] / sv[-1]))
+        RANK_DEFICIENT[0] += int(not keep.all())
+        inv = np.where(keep, 1.0 / np.where(keep, sv, 1.0), 0.0)
+        thn = Vt.T @ (inv * (U.T @ (y[use] / sig[use])))
+        covn = (Vt.T * inv**2) @ Vt
+        theta = thn / scales
+        cov = covn / np.outer(scales, scales)
+        if not clip:
+            break
+        resid = y - J_full @ theta
+        new = ok & (np.abs(resid) < 4 * sig)
+        if new.sum() == use.sum():
+            break
+        use = new
+    return theta, cov, use
+
+
 def fit_family(tau, nu_grid, cols_bg, col_sil, col_ash):
     """S, S+sil, S+ash, S+sil+ash on a common 4-sigma-clipped mask."""
     rng = (nu_grid >= F.NU_LO) & (nu_grid <= F.NU_HI)
@@ -165,10 +208,10 @@ def fit_family(tau, nu_grid, cols_bg, col_sil, col_ash):
          "Sash": np.column_stack(cols_bg + [one, col_ash]),
          "Sboth": np.column_stack(cols_bg + [one, col_sil, col_ash])}
     # clip once with the fullest model
-    _, _, use, _ = F._solve(J["Sboth"], tau, ok, SIG, -1, clip=True)
+    _, _, use = _solve(J["Sboth"], tau, ok, SIG, clip=True)
     res = {"nbin": int(use.sum())}
     for tag, Jm in J.items():
-        th, cov, _, _ = F._solve(Jm, tau, use, SIG, -1, clip=False)
+        th, cov, _ = _solve(Jm, tau, use, SIG, clip=False)
         r = tau[use] - Jm[use] @ th
         chi2 = float(np.sum(r**2) / SIG**2)
         dof = use.sum() - Jm.shape[1]
@@ -458,6 +501,9 @@ def main():
               f"(null {e['null']['M_sil_both_median']:+.3f} +- {e['null']['M_sil_both_robust_sd']:.3f}), "
               f"chi2red S/ash/both {e['ash']['chi2red_S_median']:.2f}/{e['ash']['chi2red_ash_median']:.2f}/{e['ash']['chi2red_both_median']:.2f}; "
               f"column / published: median {e['lecours_compare']['ratio_median']:.2f} over {e['lecours_compare']['n']}, larger in {e['lecours_compare']['n_ours_larger']}; ash z median {e['ash']['z_ash_median']:.1f}")
+    summ["solver"] = dict(method="singular value decomposition of the whitened unit-column design matrix",
+                          rcond=RCOND, n_rank_deficient_fits=RANK_DEFICIENT[0],
+                          max_condition_number=float(f"{COND_MAX[0]:.3g}"))
     with open(OUT / "ash_positive_control.json", "w") as f:
         json.dump(summ, f, indent=1)
     print(json.dumps({k: v for k, v in summ.items() if k != "enlarged_background"}, indent=1))

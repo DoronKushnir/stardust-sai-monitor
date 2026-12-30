@@ -1,0 +1,67 @@
+{
+ "script": "reproduce/referee18_ash_low_tangent.py",
+ "second_mode": {
+  "r_med_nm": 250.0,
+  "sigma": 1.2
+ },
+ "template_geometry": {
+  "h_tangent_km": 20.5,
+  "h_reference_km": 33.0
+ },
+ "h_low_target_km": 10.25,
+ "low_range_km": [
+  9.0,
+  14.5
+ ],
+ "h_high_target_km": 20.5,
+ "n_sample_occultations": 143,
+ "n_unflagged": 143,
+ "n_unflagged_with_low_spectra": 50,
+ "n_low_spectra": 227,
+ "nearest": {
+  "low": {
+   "n": 35,
+   "n_ash_gt3": 28,
+   "n_ash_gt3_inflated": 25,
+   "n_inflated_and_prefer_ash": 16,
+   "chi2red_ash_median": 3.348379157073791,
+   "alt_median": 10.3,
+   "nbin_min": 45,
+   "nbin_median": 146.0
+  },
+  "high": {
+   "n": 35,
+   "n_ash_gt3": 0,
+   "n_ash_gt3_inflated": 0,
+   "n_inflated_and_prefer_ash": 0,
+   "chi2red_ash_median": 0.26617711470232713,
+   "alt_median": 20.5,
+   "nbin_min": 214,
+   "nbin_median": 214.0
+  }
+ },
+ "nbin_selected": {
+  "nbin_min_required": 167,
+  "low": {
+   "n": 25,
+   "n_ash_gt3": 20,
+   "n_ash_gt3_inflated": 16,
+   "n_inflated_and_prefer_ash": 13,
+   "chi2red_ash_median": 2.2739308921453842,
+   "alt_median": 12.3,
+   "nbin_min": 167,
+   "nbin_median": 183.0
+  },
+  "high": {
+   "n": 25,
+   "n_ash_gt3": 0,
+   "n_ash_gt3_inflated": 0,
+   "n_inflated_and_prefer_ash": 0,
+   "chi2red_ash_median": 0.26617711470232713,
+   "alt_median": 20.5,
+   "nbin_min": 214,
+   "nbin_median": 214.0
+  }
+ },
+ "note": "Unlabelled lower tangents (cloud, gas residuals, aerosol not excluded); not a false-positive rate."
+}
