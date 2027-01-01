@@ -41,7 +41,9 @@ CAPTION = (r'Measured residual floors for full $0.1$-$\mu$m elements at '
            r'five evaluable bands retain all 143 occultations and all 500 '
            r'bootstrap draws. A dash denotes insufficient complete '
            r'predictions, not a zero floor. '
-           r'All SD and interval entries are rounded measured statistics.')  # round 94: marker stripped (accepted by Doron)
+           r'All SD and interval entries are rounded measured statistics. '
+           r"The dolomite and alumina centers are those of the survey's target list. "
+           r'The band peaks are at $11.2$ and $12.6~\mu$m.')  # round 94: marker stripped (accepted by Doron)
 # Round 82 (Doron): the 0.25-um comparison column and its appendix quotes
 # were removed from the paper; the 0.25-um archive is still hashed below.
 
