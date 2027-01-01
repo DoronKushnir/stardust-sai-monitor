@@ -720,3 +720,18 @@ The clipping loop of the ash control keeps its count-based stopping rule. Its ma
 model without clipping, so its solutions always matched their bins. Comparing its masks bin by bin as well would
 change the retained bins of some flagged spectra and with them the archived control (for example the joint
 silica median of the 250-nm family from -0.1428 to -0.1436 Tg); this was tried and not adopted.
+
+## 20. Solution density of the mass diagnostic (1 Jan 2027; no candidate tag)
+
+`reproduce/calibrate_background_fine_gray.py` computed the mass per unit 525-nm optical depth of every sulfate
+member with one rounded solution density, 1650 kg m^-3. It now takes the density of the forward model at the
+member's weight per cent and temperature (`saimon.sulfate_background.sulfate_solution_density_kg_m3`; 1621 kg m^-3
+for 65 wt%, 223 K and 1718 kg m^-3 for 72 wt%, 213 K). The optics cache records the convention and is rebuilt once.
+The script also rebuilds `data/ace_floor/ensemble_geometry.csv` only when the extract holds the imager files, since a
+rebuild without them blanked the imager column of the stored file.
+
+Steps rerun: `calbg` and `referee17_background_objective.py`.
+Changed: the mass fields only. The adopted mode (60 nm, 1.8) has 0.290 g m^-2 per unit 525-nm optical depth
+(0.2955 before), and the manuscript's Appendix I quotes 0.29 (0.30 before). Mass ratios between modes of one member,
+the fits, the gray term, the adopted background, every threshold and `figures/ace_gray_term.png` are unchanged (other
+archived values move by less than 2e-13 relative).

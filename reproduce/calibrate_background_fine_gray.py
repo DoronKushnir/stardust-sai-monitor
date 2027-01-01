@@ -58,6 +58,7 @@ from revision_common import GRID, PRIM, regress, masks            # noqa: E402
 from saimon.geometry import tangent_to_slant_paths                # noqa: E402
 from saimon.glossac import GloSSACLoader                          # noqa: E402
 from saimon.psd import LognormalPSD                               # noqa: E402
+from saimon.sulfate_background import sulfate_solution_density_kg_m3  # noqa: E402
 
 RO.HRI = ROOT / "data" / "optics" / "h2so4_members"
 MATRIX = ROOT / "data" / "ace" / "revision20260909" / "matrix_19_22.npz"
@@ -79,7 +80,14 @@ VIS = np.array([452.0, 525.0, 1020.0])
 COLD = [m for m in RO.MEMBERS if m[2] <= 223]               # members at stratospheric temperatures
 ADOPTED_MEMBER = "Lt65T223"                                 # the member of the adopted model (LM65T223 elsewhere)
 EPOCH_MEMBER = {"quiet": "Lt65T223", "post_hunga": "Lt72T213"}  # post-Hunga: the 72 wt%, 213 K member (LM72T213 elsewhere)
-RHO = 1650.0                                                # kg m^-3, about 65 wt% H2SO4 near 220 K
+# The solution density of each member is that of the forward model at the member's weight per cent and temperature
+# (1621 kg m^-3 for 65 wt%, 223 K; 1718 for 72 wt%, 213 K).  Through round 138 a single rounded value of
+# 1650 kg m^-3 was used for every member; it entered only the mass diagnostic, not the fits.
+DENSITY_CONVENTION = "myhre_member"
+
+
+def member_density_kg_m3(mem):
+    return sulfate_solution_density_kg_m3(float(mem[1]), float(mem[2]))
 CLEAN_BELOW_KM = 14.0                                       # 'deep' occultations: lowest spectrum below this altitude
 TRUNC_ABOVE_KM = 18.0                                       # 'cut off' occultations: lowest spectrum at or above it
 # The mid-infrared and the two GloSSAC color ratios constrain the effective radius of the fine mode and not its median
@@ -151,17 +159,18 @@ def _member(mem):
     for j, lam in enumerate(wl):
         cs[:, j] = w @ RO.batch_qext(2 * np.pi * r / lam, complex(mv[j]))
     return (RO.member_id(mem), np.array([np.interp(GRID, thin, c[3:] / c[1]) for c in cs]), cs[:, :3] / cs[:, 1:2],
-            RHO * vol / cs[:, 1])
+            member_density_kg_m3(mem) * vol / cs[:, 1])
 
 
 def library():
     if CACHE.exists():
         d = np.load(CACHE)
-        if list(d["modes"].ravel()) == list(np.array(MODES, float).ravel()):
+        if (list(d["modes"].ravel()) == list(np.array(MODES, float).ravel())
+                and "density_convention" in d and str(d["density_convention"]) == DENSITY_CONVENTION):
             return dict(d)
     with Pool(min(6, len(COLD))) as p:
         res = p.map(_member, COLD)
-    out = dict(modes=np.array(MODES, float))
+    out = dict(modes=np.array(MODES, float), density_convention=np.array(DENSITY_CONVENTION))
     for k, spec, vis, mass in res:
         out[k + "_spec"] = spec; out[k + "_vis"] = vis; out[k + "_mass"] = mass
     CACHE.parent.mkdir(exist_ok=True)
@@ -193,7 +202,9 @@ def rms(x):
 def main():
     z = np.load(MATRIX, allow_pickle=True)
     M, years, occs, heights, sat = z["M"], z["years"], z["occs"].astype(str), z["heights"], z["sat"]
-    if (EXTRACT / "occultationlist.csv").exists():
+    # The geometry file is rebuilt only from a complete extract.  Without the imager files a rebuild would blank the
+    # imager column of the stored file.
+    if (EXTRACT / "occultationlist.csv").exists() and (EXTRACT / "imager").is_dir():
         build_geometry(occs, heights)
     geo = load_geometry(occs)
     lib = library()
@@ -207,7 +218,8 @@ def main():
                            latitude_range=[float(geo["lat"].min()), float(geo["lat"].max())]),
                conventions=dict(clean_below_km=CLEAN_BELOW_KM, truncated_from_km=TRUNC_ABOVE_KM, color_tolerance=COLOR_TOL,
                                 fine_grid_radii_nm=RADII, fine_grid_sigmas=SIGS, cold_members=members,
-                                coarse_radii_nm=[c[0] for c in COARSE]))
+                                coarse_radii_nm=[c[0] for c in COARSE],
+                                solution_density=DENSITY_CONVENTION))
     imode = {m: k for k, m in enumerate(MODES)}
 
     def spec(mem, mode):

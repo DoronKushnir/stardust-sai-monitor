@@ -64,7 +64,8 @@
    3000,
    5000,
    8000
-  ]
+  ],
+  "solution_density": "myhre_member"
  },
  "calibration": {
   "deep": {
@@ -78,110 +79,110 @@
     "member": "B70T215",
     "r_nm": 30,
     "sigma": 1.9,
-    "rms_pinned": 0.007255952508896215,
-    "rms_free": 0.0029791791583372116,
-    "gray_over_anchor": 0.001327580043041101,
-    "fine_over_anchor_free": 0.6753222372105587,
-    "gray_over_anchor_free": 0.043451464801425366,
-    "ratio_1020": 0.1760774748328766,
-    "ratio_452": 1.3730164406647463,
-    "mass_g_m2_per_od": 0.47338975150597196,
+    "rms_pinned": 0.0072559525088961695,
+    "rms_free": 0.0029791791583372125,
+    "gray_over_anchor": 0.0013275800430412883,
+    "fine_over_anchor_free": 0.67532223721056,
+    "gray_over_anchor_free": 0.04345146480142526,
+    "ratio_1020": 0.17607747483287672,
+    "ratio_452": 1.373016440664745,
+    "mass_g_m2_per_od": 0.4850829650058275,
     "r_eff_nm": 84.02701965232302,
-    "match": 0.32983852365983063
+    "match": 0.3298385236598295
    },
    "adopted": {
     "member": "Lt65T223",
     "r_nm": 60,
     "sigma": 1.8,
-    "rms_pinned": 0.004893802859287228,
-    "rms_free": 0.00310603177091889,
-    "gray_over_anchor": 0.04692483452277346,
-    "fine_over_anchor_free": 1.065049714172411,
-    "gray_over_anchor_free": 0.04088380289359409,
-    "ratio_1020": 0.239428351770255,
-    "ratio_452": 1.264485348085553,
-    "mass_g_m2_per_od": 0.29550147530822807,
+    "rms_pinned": 0.004893802859287237,
+    "rms_free": 0.0031060317709188903,
+    "gray_over_anchor": 0.046924834522773524,
+    "fine_over_anchor_free": 1.0650497141724138,
+    "gray_over_anchor_free": 0.04088380289359399,
+    "ratio_1020": 0.23942835177025518,
+    "ratio_452": 1.2644853480855516,
+    "mass_g_m2_per_od": 0.2902867613268989,
     "r_eff_nm": 142.31991851561975,
-    "match": 0.07157311763873614,
+    "match": 0.07157311763873632,
     "in_valley": true
    },
    "n_modes": 170,
    "n_modes_flat_rms": 35,
-   "rms_free_floor": 0.003016339995298676,
+   "rms_free_floor": 0.0030163399952986758,
    "valley": [
     {
      "r_nm": 30,
      "sigma": 2.1,
      "r_eff_nm": 118.79210404147571,
-     "match": 0.056134414785852293,
-     "mass_g_m2_per_od": 0.33680411712025937
+     "match": 0.05613441478585152,
+     "mass_g_m2_per_od": 0.33086053549622774
     },
     {
      "r_nm": 40,
      "sigma": 2.0,
      "r_eff_nm": 132.9551680291968,
-     "match": 0.041277041143830094,
-     "mass_g_m2_per_od": 0.31378374270432313
+     "match": 0.0412770411438303,
+     "mass_g_m2_per_od": 0.30824640158449546
     },
     {
      "r_nm": 50,
      "sigma": 1.9,
      "r_eff_nm": 140.0450327538717,
-     "match": 0.04454647748692729,
-     "mass_g_m2_per_od": 0.301515593089822
+     "match": 0.04454647748692756,
+     "mass_g_m2_per_od": 0.29619474798326473
     },
     {
      "r_nm": 60,
      "sigma": 1.8,
      "r_eff_nm": 142.31991851561975,
-     "match": 0.07157311763873614,
-     "mass_g_m2_per_od": 0.29550147530822807
+     "match": 0.07157311763873632,
+     "mass_g_m2_per_od": 0.2902867613268989
     }
    ],
    "members_at_adopted_mode": {
     "B57T213": {
-     "rms_free": 0.007885723583318368,
-     "fine_over_anchor_free": 1.1590040843626346
+     "rms_free": 0.007885723583318367,
+     "fine_over_anchor_free": 1.1590040843626368
     },
     "B60T213": {
-     "rms_free": 0.006822067160442029,
-     "fine_over_anchor_free": 1.2721978797334703
+     "rms_free": 0.006822067160442027,
+     "fine_over_anchor_free": 1.2721978797334728
     },
     "B64T213": {
      "rms_free": 0.00571277463183399,
-     "fine_over_anchor_free": 1.103762387797271
+     "fine_over_anchor_free": 1.1037623877972726
     },
     "B70T215": {
-     "rms_free": 0.003038225652441636,
-     "fine_over_anchor_free": 1.078667916751886
+     "rms_free": 0.0030382256524416375,
+     "fine_over_anchor_free": 1.0786679167518878
     },
     "B75T215": {
-     "rms_free": 0.0036982487014677453,
-     "fine_over_anchor_free": 0.9410023564097707
+     "rms_free": 0.003698248701467747,
+     "fine_over_anchor_free": 0.9410023564097726
     },
     "B80T215": {
-     "rms_free": 0.005250949332984218,
-     "fine_over_anchor_free": 0.8447231486308708
+     "rms_free": 0.005250949332984219,
+     "fine_over_anchor_free": 0.8447231486308718
     },
     "L48T213": {
      "rms_free": 0.00746414492674007,
-     "fine_over_anchor_free": 1.308176255074208
+     "fine_over_anchor_free": 1.3081762550742106
     },
     "L76T213": {
-     "rms_free": 0.0038961095101756006,
-     "fine_over_anchor_free": 0.8942974591848613
+     "rms_free": 0.003896109510175601,
+     "fine_over_anchor_free": 0.8942974591848624
     },
     "Bt64T203": {
      "rms_free": 0.0057837457527419875,
-     "fine_over_anchor_free": 1.0681640344800785
+     "fine_over_anchor_free": 1.0681640344800805
     },
     "Lt65T223": {
-     "rms_free": 0.00310603177091889,
-     "fine_over_anchor_free": 1.065049714172411
+     "rms_free": 0.0031060317709188903,
+     "fine_over_anchor_free": 1.0650497141724138
     },
     "Lt72T213": {
-     "rms_free": 0.003025050089049012,
-     "fine_over_anchor_free": 0.9501426991146305
+     "rms_free": 0.0030250500890490126,
+     "fine_over_anchor_free": 0.950142699114632
     }
    }
   },
@@ -196,80 +197,80 @@
     "member": "Lt65T223",
     "r_nm": 30,
     "sigma": 1.3,
-    "rms_pinned": 0.41162666999390607,
-    "rms_free": 0.002701307014185079,
+    "rms_pinned": 0.41162666999390496,
+    "rms_free": 0.0027013070141850776,
     "gray_over_anchor": 0.0,
-    "fine_over_anchor_free": 0.0485515000652662,
-    "gray_over_anchor_free": 0.060192641073993955,
-    "ratio_1020": 0.06784109762305597,
-    "ratio_452": 1.8066090944396933,
-    "mass_g_m2_per_od": 7.925648276484929,
+    "fine_over_anchor_free": 0.04855150006526634,
+    "gray_over_anchor_free": 0.06019264107399385,
+    "ratio_1020": 0.06784109762305598,
+    "ratio_452": 1.8066090944396922,
+    "mass_g_m2_per_od": 7.785784376193486,
     "r_eff_nm": 35.63345343473021,
-    "match": 1.9200951716612216
+    "match": 1.9200951716612198
    },
    "adopted": {
     "member": "Lt65T223",
     "r_nm": 60,
     "sigma": 1.7,
-    "rms_pinned": 0.00296255908258129,
-    "rms_free": 0.0028247548936075244,
-    "gray_over_anchor": 0.0694097654697248,
-    "fine_over_anchor_free": 1.1337113973515798,
-    "gray_over_anchor_free": 0.05675432783975219,
-    "ratio_1020": 0.18846821374087755,
-    "ratio_452": 1.3318597755782684,
-    "mass_g_m2_per_od": 0.33847980888144136,
+    "rms_pinned": 0.0029625590825812934,
+    "rms_free": 0.002824754893607524,
+    "gray_over_anchor": 0.06940976546972488,
+    "fine_over_anchor_free": 1.1337113973515818,
+    "gray_over_anchor_free": 0.05675432783975214,
+    "ratio_1020": 0.1884682137408776,
+    "ratio_452": 1.3318597755782666,
+    "mass_g_m2_per_od": 0.3325066563280383,
     "r_eff_nm": 121.2992234805623,
     "match": 0.19596143409032019
    },
    "n_modes": 170,
    "n_modes_flat_rms": 41,
-   "rms_free_floor": 0.002701307014185079,
+   "rms_free_floor": 0.0027013070141850776,
    "valley": [],
    "members_at_adopted_mode": {
     "B57T213": {
-     "rms_free": 0.005659736032108632,
-     "fine_over_anchor_free": 1.2723200236750591
+     "rms_free": 0.005659736032108629,
+     "fine_over_anchor_free": 1.272320023675062
     },
     "B60T213": {
-     "rms_free": 0.005088021930368367,
-     "fine_over_anchor_free": 1.3969076232288906
+     "rms_free": 0.005088021930368366,
+     "fine_over_anchor_free": 1.396907623228893
     },
     "B64T213": {
-     "rms_free": 0.004501609539453545,
-     "fine_over_anchor_free": 1.1934342480213254
+     "rms_free": 0.0045016095394535445,
+     "fine_over_anchor_free": 1.1934342480213274
     },
     "B70T215": {
-     "rms_free": 0.00306356554623535,
-     "fine_over_anchor_free": 1.1426787781623233
+     "rms_free": 0.003063565546235351,
+     "fine_over_anchor_free": 1.142678778162326
     },
     "B75T215": {
-     "rms_free": 0.003444019738595592,
-     "fine_over_anchor_free": 0.9915563711352712
+     "rms_free": 0.0034440197385955927,
+     "fine_over_anchor_free": 0.9915563711352728
     },
     "B80T215": {
-     "rms_free": 0.004443433857724876,
-     "fine_over_anchor_free": 0.8851322610571821
+     "rms_free": 0.004443433857724875,
+     "fine_over_anchor_free": 0.8851322610571843
     },
     "L48T213": {
-     "rms_free": 0.005073789007797127,
-     "fine_over_anchor_free": 1.386113054654966
+     "rms_free": 0.005073789007797126,
+     "fine_over_anchor_free": 1.3861130546549685
     },
     "L76T213": {
      "rms_free": 0.003582045184004463,
-     "fine_over_anchor_free": 0.9334957885060339
+     "fine_over_anchor_free": 0.9334957885060363
     },
     "Bt64T203": {
-     "rms_free": 0.004548481395408313,
-     "fine_over_anchor_free": 1.1574104270592107
+     "rms_free": 0.004548481395408314,
+     "fine_over_anchor_free": 1.1574104270592132
     },
     "Lt65T223": {
-     "rms_free": 0.0028247548936075244,
-     "fine_over_anchor_free": 1.1337113973515798
+     "rms_free": 0.002824754893607524,
+     "fine_over_anchor_free": 1.1337113973515818
     },
     "Lt72T213": {
-     "rms_free": 0.0029154285261966824,
-     "fine_over_anchor_free": 1.0021481747028689
+     "rms_free": 0.002915428526196682,
+     "fine_over_anchor_free": 1.0021481747028713
     }
    }
   },
@@ -284,117 +285,117 @@
     "member": "Lt65T223",
     "r_nm": 30,
     "sigma": 2.2,
-    "rms_pinned": 0.003513370964617625,
-    "rms_free": 0.0033311906692995107,
-    "gray_over_anchor": 0.2061325584817107,
-    "fine_over_anchor_free": 0.95259719306933,
-    "gray_over_anchor_free": 0.2025065757348627,
-    "ratio_1020": 0.32055726615709923,
-    "ratio_452": 1.2103638977679059,
-    "mass_g_m2_per_od": 0.31428715371957355,
+    "rms_pinned": 0.003513370964617622,
+    "rms_free": 0.0033311906692995077,
+    "gray_over_anchor": 0.20613255848171072,
+    "fine_over_anchor_free": 0.9525971930693311,
+    "gray_over_anchor_free": 0.20250657573486266,
+    "ratio_1020": 0.3205572661570995,
+    "ratio_452": 1.210363897767905,
+    "mass_g_m2_per_od": 0.3087409289065026,
     "r_eff_nm": 141.93367974368215,
-    "match": 0.12799559583749448
+    "match": 0.12799559583749484
    },
    "adopted": {
     "member": "Lt65T223",
     "r_nm": 60,
     "sigma": 1.8,
-    "rms_pinned": 0.003537901409285965,
-    "rms_free": 0.003352877890812478,
-    "gray_over_anchor": 0.2158598232634897,
-    "fine_over_anchor_free": 0.9863035651707162,
-    "gray_over_anchor_free": 0.20856576979567587,
-    "ratio_1020": 0.239428351770255,
-    "ratio_452": 1.264485348085553,
-    "mass_g_m2_per_od": 0.29550147530822807,
+    "rms_pinned": 0.0035379014092859627,
+    "rms_free": 0.003352877890812475,
+    "gray_over_anchor": 0.21585982326348974,
+    "fine_over_anchor_free": 0.986303565170718,
+    "gray_over_anchor_free": 0.20856576979567581,
+    "ratio_1020": 0.23942835177025518,
+    "ratio_452": 1.2644853480855516,
+    "mass_g_m2_per_od": 0.2902867613268989,
     "r_eff_nm": 142.31991851561975,
-    "match": 0.049350617848372386,
+    "match": 0.04935061784837157,
     "in_valley": true
    },
    "n_modes": 170,
    "n_modes_flat_rms": 93,
-   "rms_free_floor": 0.0033311906692995107,
+   "rms_free_floor": 0.0033311906692995077,
    "valley": [
     {
      "r_nm": 40,
      "sigma": 2.0,
      "r_eff_nm": 132.9551680291968,
-     "match": 0.046387447712484306,
-     "mass_g_m2_per_od": 0.31378374270432313
+     "match": 0.04638744771248399,
+     "mass_g_m2_per_od": 0.30824640158449546
     },
     {
      "r_nm": 50,
      "sigma": 1.9,
      "r_eff_nm": 140.0450327538717,
-     "match": 0.02269203558876849,
-     "mass_g_m2_per_od": 0.301515593089822
+     "match": 0.02269203558876761,
+     "mass_g_m2_per_od": 0.29619474798326473
     },
     {
      "r_nm": 60,
      "sigma": 1.8,
      "r_eff_nm": 142.31991851561975,
-     "match": 0.049350617848372386,
-     "mass_g_m2_per_od": 0.29550147530822807
+     "match": 0.04935061784837157,
+     "mass_g_m2_per_od": 0.2902867613268989
     },
     {
      "r_nm": 70,
      "sigma": 1.8,
      "r_eff_nm": 166.0399049348897,
-     "match": 0.05613732577326952,
-     "mass_g_m2_per_od": 0.2715304127902922
+     "match": 0.056137325773270456,
+     "mass_g_m2_per_od": 0.2667387161043225
     },
     {
      "r_nm": 80,
      "sigma": 1.7,
      "r_eff_nm": 161.73229797408308,
-     "match": 0.058666586447169586,
-     "mass_g_m2_per_od": 0.26930785034059274
+     "match": 0.05866658644717002,
+     "mass_g_m2_per_od": 0.26455537521001027
     }
    ],
    "members_at_adopted_mode": {
     "B57T213": {
-     "rms_free": 0.005353612336067667,
-     "fine_over_anchor_free": 1.0974663382598457
+     "rms_free": 0.005353612336067665,
+     "fine_over_anchor_free": 1.0974663382598477
     },
     "B60T213": {
-     "rms_free": 0.004950063232804507,
-     "fine_over_anchor_free": 1.1908461140321427
+     "rms_free": 0.004950063232804505,
+     "fine_over_anchor_free": 1.190846114032145
     },
     "B64T213": {
-     "rms_free": 0.004545056336983908,
-     "fine_over_anchor_free": 1.024260066896351
+     "rms_free": 0.0045450563369839065,
+     "fine_over_anchor_free": 1.0242600668963528
     },
     "B70T215": {
-     "rms_free": 0.0034753518873205853,
-     "fine_over_anchor_free": 0.9961046919596871
+     "rms_free": 0.0034753518873205836,
+     "fine_over_anchor_free": 0.9961046919596888
     },
     "B75T215": {
-     "rms_free": 0.003714198553986471,
-     "fine_over_anchor_free": 0.8627593973757328
+     "rms_free": 0.0037141985539864697,
+     "fine_over_anchor_free": 0.8627593973757341
     },
     "B80T215": {
-     "rms_free": 0.004258351841799434,
-     "fine_over_anchor_free": 0.7872102420296174
+     "rms_free": 0.004258351841799433,
+     "fine_over_anchor_free": 0.7872102420296183
     },
     "L48T213": {
-     "rms_free": 0.0050318642805721285,
-     "fine_over_anchor_free": 1.241579833883331
+     "rms_free": 0.005031864280572126,
+     "fine_over_anchor_free": 1.2415798338833324
     },
     "L76T213": {
-     "rms_free": 0.003655435778425165,
-     "fine_over_anchor_free": 0.8269356390996636
+     "rms_free": 0.003655435778425163,
+     "fine_over_anchor_free": 0.8269356390996647
     },
     "Bt64T203": {
      "rms_free": 0.004594263473564532,
-     "fine_over_anchor_free": 0.9917624161657886
+     "fine_over_anchor_free": 0.9917624161657903
     },
     "Lt65T223": {
-     "rms_free": 0.003352877890812478,
-     "fine_over_anchor_free": 0.9863035651707162
+     "rms_free": 0.003352877890812475,
+     "fine_over_anchor_free": 0.986303565170718
     },
     "Lt72T213": {
-     "rms_free": 0.0033836342152237762,
-     "fine_over_anchor_free": 0.8710973912646275
+     "rms_free": 0.003383634215223775,
+     "fine_over_anchor_free": 0.8710973912646287
     }
    }
   },
@@ -409,123 +410,123 @@
     "member": "Lt72T213",
     "r_nm": 60,
     "sigma": 1.9,
-    "rms_pinned": 0.0034615206176432244,
-    "rms_free": 0.0029702632237785923,
-    "gray_over_anchor": 0.02610942768990735,
-    "fine_over_anchor_free": 1.0169639606771734,
-    "gray_over_anchor_free": 0.02472262098294718,
-    "ratio_1020": 0.29921250279834394,
-    "ratio_452": 1.2082094556563454,
-    "mass_g_m2_per_od": 0.2772920354097143,
+    "rms_pinned": 0.003461520617643229,
+    "rms_free": 0.0029702632237785962,
+    "gray_over_anchor": 0.026109427689907434,
+    "fine_over_anchor_free": 1.0169639606771743,
+    "gray_over_anchor_free": 0.024722620982947162,
+    "ratio_1020": 0.29921250279834427,
+    "ratio_452": 1.2082094556563445,
+    "mass_g_m2_per_od": 0.2887568042755996,
     "r_eff_nm": 168.05403930464604,
-    "match": 0.06845185045775806
+    "match": 0.06845185045775734
    },
    "adopted": {
     "member": "Lt72T213",
     "r_nm": 50,
     "sigma": 2.0,
-    "rms_pinned": 0.0034779856454421284,
-    "rms_free": 0.002980121560412196,
-    "gray_over_anchor": 0.022610108145094926,
-    "fine_over_anchor_free": 0.9906850066238704,
-    "gray_over_anchor_free": 0.023404206596239895,
-    "ratio_1020": 0.3177394552931933,
-    "ratio_452": 1.1997296806213165,
-    "mass_g_m2_per_od": 0.2858590337846791,
+    "rms_pinned": 0.0034779856454421275,
+    "rms_free": 0.0029801215604121976,
+    "gray_over_anchor": 0.022610108145095013,
+    "fine_over_anchor_free": 0.9906850066238715,
+    "gray_over_anchor_free": 0.023404206596239877,
+    "ratio_1020": 0.3177394552931935,
+    "ratio_452": 1.1997296806213154,
+    "mass_g_m2_per_od": 0.29767800920430926,
     "r_eff_nm": 166.193960036496,
-    "match": 0.04101235350609475
+    "match": 0.04101235350609412
    },
    "n_modes": 170,
    "n_modes_flat_rms": 30,
-   "rms_free_floor": 0.0029702632237785923,
+   "rms_free_floor": 0.0029702632237785962,
    "valley": [
     {
      "r_nm": 30,
      "sigma": 2.2,
      "r_eff_nm": 141.93367974368215,
-     "match": 0.07165051453698625,
-     "mass_g_m2_per_od": 0.31428715371957355
+     "match": 0.07165051453698547,
+     "mass_g_m2_per_od": 0.3272815030509126
     },
     {
      "r_nm": 40,
      "sigma": 2.1,
      "r_eff_nm": 158.38947205530096,
-     "match": 0.043987871156764176,
-     "mass_g_m2_per_od": 0.29733136104371205
+     "match": 0.04398787115676342,
+     "mass_g_m2_per_od": 0.30962466519833187
     },
     {
      "r_nm": 50,
      "sigma": 2.0,
      "r_eff_nm": 166.193960036496,
-     "match": 0.04101235350609475,
-     "mass_g_m2_per_od": 0.2858590337846791
+     "match": 0.04101235350609412,
+     "mass_g_m2_per_od": 0.29767800920430926
     },
     {
      "r_nm": 60,
      "sigma": 1.9,
      "r_eff_nm": 168.05403930464604,
-     "match": 0.06845185045775806,
-     "mass_g_m2_per_od": 0.2772920354097143
+     "match": 0.06845185045775734,
+     "mass_g_m2_per_od": 0.2887568042755996
     },
     {
      "r_nm": 70,
      "sigma": 1.9,
      "r_eff_nm": 196.06304585542037,
-     "match": 0.04448471785306575,
-     "mass_g_m2_per_od": 0.26690557807865245
+     "match": 0.04448471785306625,
+     "mass_g_m2_per_od": 0.2779409140094732
     },
     {
      "r_nm": 80,
      "sigma": 1.8,
      "r_eff_nm": 189.75989135415966,
-     "match": 0.06871833830785873,
-     "mass_g_m2_per_od": 0.2591316193889408
+     "match": 0.06871833830785928,
+     "mass_g_m2_per_od": 0.26984553736262906
     }
    ],
    "members_at_adopted_mode": {
     "B57T213": {
      "rms_free": 0.011108636305822334,
-     "fine_over_anchor_free": 1.1593907209118777
+     "fine_over_anchor_free": 1.1593907209118792
     },
     "B60T213": {
      "rms_free": 0.009769221234870187,
-     "fine_over_anchor_free": 1.2796466777419429
+     "fine_over_anchor_free": 1.2796466777419453
     },
     "B64T213": {
-     "rms_free": 0.008091903037703465,
-     "fine_over_anchor_free": 1.1218110654500617
+     "rms_free": 0.008091903037703466,
+     "fine_over_anchor_free": 1.1218110654500635
     },
     "B70T215": {
-     "rms_free": 0.004066500924726858,
-     "fine_over_anchor_free": 1.1149050967096827
+     "rms_free": 0.004066500924726859,
+     "fine_over_anchor_free": 1.114905096709685
     },
     "B75T215": {
-     "rms_free": 0.004484751690741237,
-     "fine_over_anchor_free": 0.9741311689399448
+     "rms_free": 0.00448475169074124,
+     "fine_over_anchor_free": 0.9741311689399458
     },
     "B80T215": {
-     "rms_free": 0.006341490932709424,
-     "fine_over_anchor_free": 0.8867408213668668
+     "rms_free": 0.006341490932709427,
+     "fine_over_anchor_free": 0.8867408213668686
     },
     "L48T213": {
      "rms_free": 0.010550696050983476,
-     "fine_over_anchor_free": 1.3086248032470011
+     "fine_over_anchor_free": 1.308624803247003
     },
     "L76T213": {
-     "rms_free": 0.0041149656940219805,
-     "fine_over_anchor_free": 0.935163330859883
+     "rms_free": 0.004114965694021983,
+     "fine_over_anchor_free": 0.9351633308598832
     },
     "Bt64T203": {
-     "rms_free": 0.008228542113490014,
-     "fine_over_anchor_free": 1.0870195231571684
+     "rms_free": 0.008228542113490016,
+     "fine_over_anchor_free": 1.0870195231571698
     },
     "Lt65T223": {
-     "rms_free": 0.004016425452410025,
-     "fine_over_anchor_free": 1.104227576979338
+     "rms_free": 0.004016425452410027,
+     "fine_over_anchor_free": 1.1042275769793397
     },
     "Lt72T213": {
-     "rms_free": 0.002980121560412196,
-     "fine_over_anchor_free": 0.9906850066238704
+     "rms_free": 0.0029801215604121976,
+     "fine_over_anchor_free": 0.9906850066238715
     }
    }
   },
@@ -540,131 +541,131 @@
     "member": "Lt72T213",
     "r_nm": 30,
     "sigma": 2.2,
-    "rms_pinned": 0.0063089944488349215,
-    "rms_free": 0.003326347518740848,
-    "gray_over_anchor": 0.024657517396281844,
-    "fine_over_anchor_free": 0.7773732310397987,
-    "gray_over_anchor_free": 0.04782833298692846,
-    "ratio_1020": 0.32055726615709923,
-    "ratio_452": 1.2103638977679059,
-    "mass_g_m2_per_od": 0.31428715371957355,
+    "rms_pinned": 0.006308994448834897,
+    "rms_free": 0.0033263475187408475,
+    "gray_over_anchor": 0.02465751739628194,
+    "fine_over_anchor_free": 0.7773732310397996,
+    "gray_over_anchor_free": 0.04782833298692843,
+    "ratio_1020": 0.3205572661570995,
+    "ratio_452": 1.210363897767905,
+    "mass_g_m2_per_od": 0.3272815030509126,
     "r_eff_nm": 141.93367974368215,
-    "match": 0.1515809338765435
+    "match": 0.15158093387654267
    },
    "adopted": {
     "member": "Lt72T213",
     "r_nm": 80,
     "sigma": 1.8,
-    "rms_pinned": 0.004305856617035352,
-    "rms_free": 0.003351483394791374,
-    "gray_over_anchor": 0.04151537941018142,
-    "fine_over_anchor_free": 0.9330443846912035,
-    "gray_over_anchor_free": 0.04892796174503312,
-    "ratio_1020": 0.3080857015907554,
-    "ratio_452": 1.1903448726889463,
-    "mass_g_m2_per_od": 0.2591316193889408,
+    "rms_pinned": 0.004305856617035345,
+    "rms_free": 0.003351483394791373,
+    "gray_over_anchor": 0.04151537941018149,
+    "fine_over_anchor_free": 0.9330443846912051,
+    "gray_over_anchor_free": 0.04892796174503307,
+    "ratio_1020": 0.30808570159075555,
+    "ratio_452": 1.1903448726889456,
+    "mass_g_m2_per_od": 0.26984553736262906,
     "r_eff_nm": 189.75989135415966,
-    "match": 0.06305109678903656,
+    "match": 0.06305109678903567,
     "in_valley": true
    },
    "n_modes": 170,
    "n_modes_flat_rms": 36,
-   "rms_free_floor": 0.003326347518740848,
+   "rms_free_floor": 0.0033263475187408475,
    "valley": [
     {
      "r_nm": 70,
      "sigma": 1.9,
      "r_eff_nm": 196.06304585542037,
-     "match": 0.06276798189128738,
-     "mass_g_m2_per_od": 0.26690557807865245
+     "match": 0.06276798189128689,
+     "mass_g_m2_per_od": 0.2779409140094732
     },
     {
      "r_nm": 80,
      "sigma": 1.8,
      "r_eff_nm": 189.75989135415966,
-     "match": 0.06305109678903656,
-     "mass_g_m2_per_od": 0.2591316193889408
+     "match": 0.06305109678903567,
+     "mass_g_m2_per_od": 0.26984553736262906
     },
     {
      "r_nm": 90,
      "sigma": 1.8,
      "r_eff_nm": 213.4798777734296,
-     "match": 0.04066623731944094,
-     "mass_g_m2_per_od": 0.2538679018130971
+     "match": 0.04066623731944097,
+     "mass_g_m2_per_od": 0.2643641889222957
     },
     {
      "r_nm": 100,
      "sigma": 1.7,
      "r_eff_nm": 202.16537246760385,
-     "match": 0.05791998118400111,
-     "mass_g_m2_per_od": 0.24573069152873883
+     "match": 0.0579199811840001,
+     "mass_g_m2_per_od": 0.2558905418737677
     },
     {
      "r_nm": 110,
      "sigma": 1.7,
      "r_eff_nm": 222.38190971436424,
-     "match": 0.015716111829739365,
-     "mass_g_m2_per_od": 0.2419486974096513
+     "match": 0.015716111829738835,
+     "mass_g_m2_per_od": 0.25195217943936443
     },
     {
      "r_nm": 130,
      "sigma": 1.6,
      "r_eff_nm": 225.83236566898648,
-     "match": 0.04389549802427105,
-     "mass_g_m2_per_od": 0.23041329810418487
+     "match": 0.04389549802427102,
+     "mass_g_m2_per_od": 0.23993984365565593
     },
     {
      "r_nm": 140,
      "sigma": 1.6,
      "r_eff_nm": 243.20408610506237,
-     "match": 0.031460966903991396,
-     "mass_g_m2_per_od": 0.229354639049983
+     "match": 0.03146096690399256,
+     "mass_g_m2_per_od": 0.23883741384782875
     }
    ],
    "members_at_adopted_mode": {
     "B57T213": {
-     "rms_free": 0.010084564808585423,
-     "fine_over_anchor_free": 1.0787293674063965
+     "rms_free": 0.01008456480858542,
+     "fine_over_anchor_free": 1.0787293674063987
     },
     "B60T213": {
      "rms_free": 0.009035838378504118,
-     "fine_over_anchor_free": 1.1801831782997287
+     "fine_over_anchor_free": 1.1801831782997314
     },
     "B64T213": {
-     "rms_free": 0.00757477441025235,
-     "fine_over_anchor_free": 1.0414072434096449
+     "rms_free": 0.007574774410252351,
+     "fine_over_anchor_free": 1.0414072434096469
     },
     "B70T215": {
      "rms_free": 0.004143968761927256,
-     "fine_over_anchor_free": 1.0439543289152433
+     "fine_over_anchor_free": 1.0439543289152444
     },
     "B75T215": {
-     "rms_free": 0.004576199242274763,
-     "fine_over_anchor_free": 0.9063544916023699
+     "rms_free": 0.004576199242274764,
+     "fine_over_anchor_free": 0.9063544916023714
     },
     "B80T215": {
      "rms_free": 0.0061272432811219964,
-     "fine_over_anchor_free": 0.8152066527252295
+     "fine_over_anchor_free": 0.8152066527252306
     },
     "L48T213": {
-     "rms_free": 0.009592517694754516,
-     "fine_over_anchor_free": 1.2271699391213202
+     "rms_free": 0.009592517694754514,
+     "fine_over_anchor_free": 1.227169939121322
     },
     "L76T213": {
      "rms_free": 0.004214708056557329,
-     "fine_over_anchor_free": 0.8743438588643755
+     "fine_over_anchor_free": 0.8743438588643762
     },
     "Bt64T203": {
      "rms_free": 0.00769104394803607,
-     "fine_over_anchor_free": 1.007841123811578
+     "fine_over_anchor_free": 1.0078411238115796
     },
     "Lt65T223": {
-     "rms_free": 0.003999488440084075,
-     "fine_over_anchor_free": 1.0438617757437338
+     "rms_free": 0.003999488440084074,
+     "fine_over_anchor_free": 1.0438617757437352
     },
     "Lt72T213": {
-     "rms_free": 0.003351483394791374,
-     "fine_over_anchor_free": 0.9330443846912035
+     "rms_free": 0.003351483394791373,
+     "fine_over_anchor_free": 0.9330443846912051
     }
    }
   }
@@ -684,38 +685,38 @@
    ],
    "pair_former_fine_plus_coarse": {
     "700": {
-     "rms": 0.007199809451398903,
-     "coarse_share": 0.28714734030483297
+     "rms": 0.007199809451398902,
+     "coarse_share": 0.2871473403048327
     },
     "1000": {
-     "rms": 0.005216374748999071,
-     "coarse_share": 0.215193492541793
+     "rms": 0.0052163747489990695,
+     "coarse_share": 0.21519349254179274
     },
     "1500": {
-     "rms": 0.003485643137675389,
+     "rms": 0.0034856431376753872,
      "coarse_share": 0.17850403620502994
     },
     "2000": {
-     "rms": 0.0031690546887344936,
-     "coarse_share": 0.1672149371629405
+     "rms": 0.0031690546887344897,
+     "coarse_share": 0.16721493716294022
     },
     "3000": {
-     "rms": 0.0035988203748176565,
-     "coarse_share": 0.1625954439799676
+     "rms": 0.003598820374817651,
+     "coarse_share": 0.16259544397996775
     },
     "5000": {
-     "rms": 0.003917331274660614,
-     "coarse_share": 0.16591179553372912
+     "rms": 0.003917331274660608,
+     "coarse_share": 0.16591179553372953
     },
     "8000": {
-     "rms": 0.003841243544501287,
-     "coarse_share": 0.1711790122427771
+     "rms": 0.0038412435445012794,
+     "coarse_share": 0.17117901224277804
     }
    },
    "former_fine_plus_gray": {
-    "rms": 0.0044898059585141495,
-    "gray_od": 0.0347592454731729,
-    "gray_over_anchor": 0.16897262238429275
+    "rms": 0.004489805958514129,
+    "gray_od": 0.03475924547317294,
+    "gray_over_anchor": 0.16897262238429298
    },
    "adopted_fine_plus_gray": {
     "rms": 0.0027705247291076912,
@@ -723,8 +724,8 @@
     "gray_over_anchor": 0.20011137250102617
    },
    "adopted_fine_free_plus_gray": {
-    "fine_over_anchor": 0.9975573480332728,
-    "gray_od": 0.04120729693630809,
+    "fine_over_anchor": 0.9975573480332749,
+    "gray_od": 0.04120729693630808,
     "rms": 0.002770459362234546
    }
   },
@@ -742,48 +743,48 @@
    ],
    "pair_former_fine_plus_coarse": {
     "700": {
-     "rms": 0.004089669194788955,
-     "coarse_share": 0.0697615426533573
+     "rms": 0.004089669194788947,
+     "coarse_share": 0.06976154265335742
     },
     "1000": {
-     "rms": 0.003301295330149026,
-     "coarse_share": 0.05273932597086594
+     "rms": 0.00330129533014902,
+     "coarse_share": 0.052739325970865815
     },
     "1500": {
-     "rms": 0.0028928738877049614,
-     "coarse_share": 0.043759312719819816
+     "rms": 0.002892873887704959,
+     "coarse_share": 0.04375931271981969
     },
     "2000": {
-     "rms": 0.002986804842519155,
-     "coarse_share": 0.040919991994101734
+     "rms": 0.0029868048425191526,
+     "coarse_share": 0.04091999199410186
     },
     "3000": {
-     "rms": 0.003267267369893072,
-     "coarse_share": 0.03971313309922523
+     "rms": 0.0032672673698930705,
+     "coarse_share": 0.03971313309922547
     },
     "5000": {
-     "rms": 0.0033717745571174742,
-     "coarse_share": 0.04050229315324808
+     "rms": 0.0033717745571174708,
+     "coarse_share": 0.04050229315324845
     },
     "8000": {
-     "rms": 0.003288432336029731,
-     "coarse_share": 0.041790217543881056
+     "rms": 0.003288432336029726,
+     "coarse_share": 0.041790217543881424
     }
    },
    "former_fine_plus_gray": {
-    "rms": 0.0031380052367032426,
-    "gray_od": 0.01946855190200713,
-    "gray_over_anchor": 0.042982023634694874
+    "rms": 0.003138005236703226,
+    "gray_od": 0.019468551902007185,
+    "gray_over_anchor": 0.042982023634695
    },
    "adopted_fine_plus_gray": {
-    "rms": 0.0025011641271851562,
-    "gray_od": 0.019992567840750944,
-    "gray_over_anchor": 0.04413892865656871
+    "rms": 0.002501164127185156,
+    "gray_od": 0.019992567840750982,
+    "gray_over_anchor": 0.04413892865656879
    },
    "adopted_fine_free_plus_gray": {
-    "fine_over_anchor": 1.00594788227937,
-    "gray_od": 0.019785411427999958,
-    "rms": 0.002499136677252744
+    "fine_over_anchor": 1.0059478822793717,
+    "gray_od": 0.019785411427999933,
+    "rms": 0.002499136677252743
    }
   }
  },
@@ -794,13 +795,13 @@
   ],
   "member": "Lt65T223",
   "per_occultation": {
-   "gray_od_median": 0.021813399735360988,
+   "gray_od_median": 0.02181339973536102,
    "gray_od_p10_p90": [
-    0.009593506574298282,
-    0.057519943117504684
+    0.009593506574298305,
+    0.0575199431175047
    ],
-   "gray_over_anchor_median": 0.07805095626978684,
-   "fine_over_anchor_free_median": 0.9840055471437745,
+   "gray_over_anchor_median": 0.07805095626978695,
+   "fine_over_anchor_free_median": 0.9840055471437765,
    "spearman_fine_free_vs_glossac": [
     0.8936940782019853,
     6.269783744368374e-51
@@ -825,9 +826,9 @@
      12
     ],
     "n": 40,
-    "gray_od_median": 0.01210997596195717,
-    "gray_over_anchor_median": 0.04432192047880076,
-    "fine_over_anchor_free_median": 1.0615721232967408
+    "gray_od_median": 0.01210997596195719,
+    "gray_over_anchor_median": 0.04432192047880082,
+    "fine_over_anchor_free_median": 1.0615721232967434
    },
    {
     "cutoff_km": [
@@ -835,9 +836,9 @@
      14
     ],
     "n": 5,
-    "gray_od_median": 0.013120322026034253,
-    "gray_over_anchor_median": 0.0617196961780624,
-    "fine_over_anchor_free_median": 1.1133661185113928
+    "gray_od_median": 0.013120322026034265,
+    "gray_over_anchor_median": 0.06171969617806244,
+    "fine_over_anchor_free_median": 1.1133661185113952
    },
    {
     "cutoff_km": [
@@ -845,9 +846,9 @@
      16
     ],
     "n": 13,
-    "gray_od_median": 0.012774265207706479,
-    "gray_over_anchor_median": 0.05554042825814041,
-    "fine_over_anchor_free_median": 0.9817495497752695
+    "gray_od_median": 0.012774265207706487,
+    "gray_over_anchor_median": 0.05554042825814048,
+    "fine_over_anchor_free_median": 0.9817495497752721
    },
    {
     "cutoff_km": [
@@ -855,9 +856,9 @@
      17
     ],
     "n": 16,
-    "gray_od_median": 0.02055606109223756,
-    "gray_over_anchor_median": 0.07107659249401048,
-    "fine_over_anchor_free_median": 0.9753763296547566
+    "gray_od_median": 0.020556061092237583,
+    "gray_over_anchor_median": 0.07107659249401058,
+    "fine_over_anchor_free_median": 0.9753763296547587
    },
    {
     "cutoff_km": [
@@ -865,9 +866,9 @@
      18
     ],
     "n": 14,
-    "gray_od_median": 0.021066900126508074,
-    "gray_over_anchor_median": 0.07362415718928726,
-    "fine_over_anchor_free_median": 0.9384535453166178
+    "gray_od_median": 0.02106690012650809,
+    "gray_over_anchor_median": 0.07362415718928739,
+    "fine_over_anchor_free_median": 0.9384535453166198
    },
    {
     "cutoff_km": [
@@ -875,9 +876,9 @@
      21
     ],
     "n": 54,
-    "gray_od_median": 0.040757617765608475,
-    "gray_over_anchor_median": 0.15092409742154705,
-    "fine_over_anchor_free_median": 0.9002150545618745
+    "gray_od_median": 0.04075761776560851,
+    "gray_over_anchor_median": 0.1509240974215471,
+    "fine_over_anchor_free_median": 0.9002150545618766
    }
   ],
   "deep_vs_cut_off": {
@@ -997,8 +998,8 @@
    ],
    "imager_minus_glossac_1020_deep": 0.009621991345970367,
    "imager_minus_glossac_1020_cut_off": 0.040007147129231375,
-   "gray_od_deep": 0.012713069096800068,
-   "gray_od_cut_off": 0.040466038508618
+   "gray_od_deep": 0.012713069096800098,
+   "gray_od_cut_off": 0.04046603850861801
   }
  },
  "adopted": {
@@ -1007,14 +1008,14 @@
    "sigma": 1.8,
    "member": "Lt65T223",
    "gray_fraction": 0.05,
-   "gray_fraction_measured": 0.04692483452277346
+   "gray_fraction_measured": 0.046924834522773524
   },
   "post_hunga": {
    "r_nm": 80,
    "sigma": 1.8,
    "member": "Lt72T213",
    "gray_fraction": 0.04,
-   "gray_fraction_measured": 0.04151537941018142
+   "gray_fraction_measured": 0.04151537941018149
   },
   "cloud_affected_gray_fraction": 0.2
  }
