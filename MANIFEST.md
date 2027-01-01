@@ -735,3 +735,9 @@ Changed: the mass fields only. The adopted mode (60 nm, 1.8) has 0.290 g m^-2 pe
 (0.2955 before), and the manuscript's Appendix I quotes 0.29 (0.30 before). Mass ratios between modes of one member,
 the fits, the gray term, the adopted background, every threshold and `figures/ace_gray_term.png` are unchanged (other
 archived values move by less than 2e-13 relative).
+
+Text-only changes of 1 January 2027, with no value changed: the caption of the residual-floor table names the
+survey's target elements and the band peaks of dolomite and alumina (11.2 and 12.6 um), and the 20 % gray case of
+the robustness table is labelled "level of the ACE-FTS undisturbed-epoch composite" (was "cloud-affected sounding"),
+in the producers, in `tables/robust_summary.tex` and in `manuscript_tables/`. `manuscript_tables/` was synchronized
+with the manuscript (five files; three of them differ by white space only). `reference_outputs/` is unchanged.
