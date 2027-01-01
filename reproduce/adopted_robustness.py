@@ -141,7 +141,7 @@ JOBS = [
     # the neighboring points of the calibration valley (reproduce/calibrate_background_fine_gray.py)
     dict(name="valley_50_1.9", kind="background", comps=[(50.0, 1.9, 1.0), GRAY], member="LM65T223"),
     dict(name="valley_40_2.0", kind="background", comps=[(40.0, 2.0, 1.0), GRAY], member="LM65T223"),
-    # the gray term: the level of the cloud-affected soundings, a slope across the infrared, one common offset
+    # the gray term: the level of the ACE-FTS undisturbed-epoch composite, a slope across the infrared, one common offset
     dict(name="gray_0.20", kind="background", comps=[FINE, dict(fraction=0.20)], member="LM65T223"),
     dict(name="gray_slope", kind="background", comps=[FINE, dict(fraction=0.05, slope=True)], member="LM65T223"),
     dict(name="gray_common", kind="background", comps=[FINE, dict(fraction=0.05, vis=False)], member="LM65T223"),
@@ -378,7 +378,7 @@ def write_table(res):
     row("Background: post--Hunga calibration ($80$~nm, $\\sigma_\\mathrm{psd}=1.8$, gray term $4\\,\\%$)", f(r["post_hunga_tonga"]["band"]), f(r["post_hunga_tonga"]["window"]), sb["post_ht"], sw["post_ht"])
     v1, v2 = r["valley_50_1.9"], r["valley_40_2.0"]
     row("Sulfate mode along the calibration valley: $50$~nm and $1.9$ / $40$~nm and $2.0$", f"{f(v1['band'])} / {f(v2['band'])}", f"{f(v1['window'])} / {f(v2['window'])}", "--", "--")
-    arow("Gray term at $20\\,\\%$ of the $525$-nm extinction (cloud-affected sounding)", "gray_0.20")
+    arow("Gray term at $20\\,\\%$ of the $525$-nm extinction (level of the ACE-FTS undisturbed-epoch composite)", "gray_0.20")
     arow("Gray term with a free slope across the infrared band (seven aerosol parameters)", "gray_slope")
     arow("Gray term as one offset common to all channels (five aerosol parameters)", "gray_common")
     arow("Two sulfate modes, fine and coarse, with no gray term (seven aerosol parameters)", "two_sulfate_modes")
